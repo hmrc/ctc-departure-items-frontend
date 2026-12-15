@@ -34,31 +34,31 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CustomsUnionAndStatisticsCodeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  formProvider: CUSCodeFormProvider,
-  service: CUSCodeService,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CustomsUnionAndStatisticsCodeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    formProvider: CUSCodeFormProvider,
+    service: CUSCodeService,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CustomsUnionAndStatisticsCodeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("item.customsUnionAndStatisticsCode")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(CustomsUnionAndStatisticsCodePage(itemIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val boundForm = form.bindFromRequest()
       boundForm
         .fold(
@@ -67,11 +67,17 @@ class CustomsUnionAndStatisticsCodeController @Inject() (
             service.doesCUSCodeExist(value).flatMap {
               case true =>
                 val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                CustomsUnionAndStatisticsCodePage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+                CustomsUnionAndStatisticsCodePage(itemIndex)
+                  .writeToUserAnswers(value)
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateWith(navigator)
               case false =>
-                val formWithErrors = boundForm.withError(FormError("value", "item.customsUnionAndStatisticsCode.error.not.exists"))
+                val formWithErrors =
+                  boundForm.withError(FormError("value", "item.customsUnionAndStatisticsCode.error.not.exists"))
                 Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex)))
             }
         )
-  }
+    }
+
 }

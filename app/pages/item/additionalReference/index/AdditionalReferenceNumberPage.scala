@@ -23,12 +23,16 @@ import pages.sections.additionalReference.AdditionalReferenceSection
 import play.api.libs.json.JsPath
 import play.api.mvc.Call
 
-case class AdditionalReferenceNumberPage(itemIndex: Index, additionalReferenceIndex: Index) extends QuestionPage[String] {
+case class AdditionalReferenceNumberPage(itemIndex: Index, additionalReferenceIndex: Index)
+    extends QuestionPage[String] {
 
   override def path: JsPath = AdditionalReferenceSection(itemIndex, additionalReferenceIndex).path \ toString
 
   override def toString: String = "additionalReferenceNumber"
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
-    Some(routes.AdditionalReferenceNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex))
+    Some(
+      routes.AdditionalReferenceNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex)
+    )
+
 }

@@ -31,4 +31,5 @@ class IntFormProvider @Inject() extends Mappings {
           maximumValue(maximum, s"$prefix.error.maximum")
         )
     )
+
 }

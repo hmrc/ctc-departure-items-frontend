@@ -29,22 +29,24 @@ class AddCUSCodeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addCUSCodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This is a reference number to identify any chemicals in your transit, such as haemoglobin or insulin."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is a reference number to identify any chemicals in your transit, such as haemoglobin or insulin."
+    )
   )
 
-  behave like pageWithHint("Adding a Customs Union and Statistics (CUS) code is optional.")
+  behave.like(pageWithHint("Adding a Customs Union and Statistics (CUS) code is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

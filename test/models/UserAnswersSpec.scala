@@ -106,28 +106,28 @@ class UserAnswersSpec extends SpecBase with ScalaCheckPropertyChecks with Genera
               val result = userAnswers.removeConsignmentAdditionalInformation(isCountryOfDestinationInCL009)
 
               val expectedData = Json.parse("""
-                  |{
-                  |  "transportDetails" : {
-                  |    "additionalInformation" : [
-                  |      {
-                  |        "type" : {
-                  |          "code" : "20100"
-                  |        }
-                  |      },
-                  |      {
-                  |        "type" : {
-                  |          "code" : "20200"
-                  |        }
-                  |      },
-                  |      {
-                  |        "type" : {
-                  |          "code" : "20300"
-                  |        }
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                                              |{
+                                              |  "transportDetails" : {
+                                              |    "additionalInformation" : [
+                                              |      {
+                                              |        "type" : {
+                                              |          "code" : "20100"
+                                              |        }
+                                              |      },
+                                              |      {
+                                              |        "type" : {
+                                              |          "code" : "20200"
+                                              |        }
+                                              |      },
+                                              |      {
+                                              |        "type" : {
+                                              |          "code" : "20300"
+                                              |        }
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |}
+                                              |""".stripMargin)
 
               result.data mustEqual expectedData
             }
@@ -170,4 +170,5 @@ class UserAnswersSpec extends SpecBase with ScalaCheckPropertyChecks with Genera
       }
     }
   }
+
 }

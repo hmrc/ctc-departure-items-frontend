@@ -45,7 +45,7 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
   private val mode         = NormalMode
 
   private val mockPackagesService: PackagesService = mock[PackagesService]
-  private lazy val packageTypeRoute                = routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
+  private lazy val packageTypeRoute = routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -153,4 +153,5 @@ class PackageTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtures
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

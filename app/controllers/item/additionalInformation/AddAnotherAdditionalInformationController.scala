@@ -36,22 +36,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherAdditionalInformationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherAdditionalInformationView,
-  viewModelProvider: AddAnotherAdditionalInformationViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherAdditionalInformationView,
+    viewModelProvider: AddAnotherAdditionalInformationViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       viewModel.count match {
         case 0 =>
@@ -63,10 +64,10 @@ class AddAnotherAdditionalInformationController @Inject() (
           }
           Ok(view(preparedForm, lrn, viewModel, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       form(viewModel)
         .bindFromRequest()
@@ -89,5 +90,6 @@ class AddAnotherAdditionalInformationController @Inject() (
                 }
               }
         )
-  }
+    }
+
 }

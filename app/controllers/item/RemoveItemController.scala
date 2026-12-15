@@ -33,22 +33,21 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveItemController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveItemView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveItemView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(lrn: LocalReferenceNumber, itemIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, ItemSection(itemIndex), addAnother(lrn))
-    .andThen(getMandatoryPage(DescriptionPage(itemIndex))) {
-      implicit request =>
-        Ok(view(form(itemIndex), lrn, itemIndex, request.arg))
+    .andThen(getMandatoryPage(DescriptionPage(itemIndex))) { implicit request =>
+      Ok(view(form(itemIndex), lrn, itemIndex, request.arg))
     }
 
   private def form(itemIndex: Index): Form[Boolean] = formProvider("item.removeItem", itemIndex.display)
@@ -59,22 +58,22 @@ class RemoveItemController @Inject() (
   def onSubmit(lrn: LocalReferenceNumber, itemIndex: Index): Action[AnyContent] = actions
     .requireIndex(lrn, ItemSection(itemIndex), addAnother(lrn))
     .andThen(getMandatoryPage(DescriptionPage(itemIndex)))
-    .async {
-      implicit request =>
-        form(itemIndex)
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, itemIndex, request.arg))),
-            {
-              case true =>
-                ItemSection(itemIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn)))
-            }
-          )
+    .async { implicit request =>
+      form(itemIndex)
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, itemIndex, request.arg))),
+          {
+            case true =>
+              ItemSection(itemIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn)))
+          }
+        )
     }
+
 }

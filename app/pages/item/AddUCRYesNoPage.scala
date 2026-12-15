@@ -39,4 +39,5 @@ case class AddUCRYesNoPage(itemIndex: Index) extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(UniqueConsignmentReferencePage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

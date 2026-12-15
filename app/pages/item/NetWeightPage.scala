@@ -31,4 +31,5 @@ case class NetWeightPage(itemIndex: Index) extends QuestionPage[BigDecimal] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.NetWeightController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

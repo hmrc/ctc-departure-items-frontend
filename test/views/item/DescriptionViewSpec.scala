@@ -36,17 +36,22 @@ class DescriptionViewSpec extends SpecBase with CharacterCountViewBehaviours {
 
   override val prefix: String = "item.description"
 
-  behave like pageWithTitle(args = itemIndex.display)
+  behave.like(pageWithTitle(args = itemIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading(args = itemIndex.display)
+  behave.like(pageWithHeading(args = itemIndex.display))
 
-  behave like pageWithContent("p", "This should be clear and detailed enough for anyone involved in the transit movement to understand its contents.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This should be clear and detailed enough for anyone involved in the transit movement to understand its contents."
+    )
+  )
 
-  behave like pageWithCharacterCount(maxItemDescriptionLength)
+  behave.like(pageWithCharacterCount(maxItemDescriptionLength))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

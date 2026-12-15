@@ -81,7 +81,8 @@ class FrontendAppConfig @Inject() (configuration: Configuration, servicesConfig:
 
   def mandatoryPreviousDocumentUrl(lrn: LocalReferenceNumber): String = s"$documentsUrl/mandatory-previous/$lrn"
 
-  val transportDetailsUrl: String = configuration.get[String]("urls.manageTransitMovementsDepartureTransportDetailsFrontend")
+  val transportDetailsUrl: String =
+    configuration.get[String]("urls.manageTransitMovementsDepartureTransportDetailsFrontend")
 
   val allowedRedirectUrls: Seq[String] = configuration.get[Seq[String]]("urls.allowedRedirects")
 

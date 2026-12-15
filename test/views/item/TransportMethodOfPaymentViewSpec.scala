@@ -27,7 +27,9 @@ import uk.gov.hmrc.govukfrontend.views.viewmodels.radios.RadioItem
 import views.behaviours.EnumerableViewBehaviours
 import views.html.item.TransportMethodOfPaymentView
 
-class TransportMethodOfPaymentViewSpec extends EnumerableViewBehaviours[TransportChargesMethodOfPayment] with Generators {
+class TransportMethodOfPaymentViewSpec
+    extends EnumerableViewBehaviours[TransportChargesMethodOfPayment]
+    with Generators {
   private val mop1                                         = arbitrary[TransportChargesMethodOfPayment].sample.value
   private val mop2                                         = arbitrary[TransportChargesMethodOfPayment].sample.value
   private val mops                                         = Seq(mop1, mop2)
@@ -38,18 +40,21 @@ class TransportMethodOfPaymentViewSpec extends EnumerableViewBehaviours[Transpor
 
   override val prefix: String = "item.transportMethodOfPayment"
 
-  override def radioItems(fieldId: String, checkedValue: Option[TransportChargesMethodOfPayment] = None): Seq[RadioItem] =
+  override def radioItems(
+      fieldId: String,
+      checkedValue: Option[TransportChargesMethodOfPayment] = None
+  ): Seq[RadioItem] =
     values.toRadioItems(fieldId, checkedValue)
 
   override def values: Seq[TransportChargesMethodOfPayment] = mops
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

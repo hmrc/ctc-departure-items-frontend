@@ -33,5 +33,7 @@ package object cyaHelpers {
         case Left(value) :: Nil if predicate  => Seq(Left(value.copy(removeUrl = None)))
         case _                                => value
       }
+
   }
+
 }

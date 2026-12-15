@@ -29,26 +29,28 @@ class SupplementaryUnitsViewSpec extends InputTextViewBehaviours[BigDecimal] {
 
   override val prefix: String = "item.supplementaryUnits"
 
-  private val decimalPlace: Int       = positiveInts.sample.value
-  private val characterCount: Int     = positiveInts.sample.value
-  override def form: Form[BigDecimal] = app.injector.instanceOf[BigDecimalFormProvider].apply(prefix, decimalPlace, characterCount)
+  private val decimalPlace: Int   = positiveInts.sample.value
+  private val characterCount: Int = positiveInts.sample.value
+
+  override def form: Form[BigDecimal] =
+    app.injector.instanceOf[BigDecimalFormProvider].apply(prefix, decimalPlace, characterCount)
 
   override def applyView(form: Form[BigDecimal]): HtmlFormat.Appendable =
     injector.instanceOf[SupplementaryUnitsView].apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("This number can include up to 6 decimal places.")
+  behave.like(pageWithHint("This number can include up to 6 decimal places."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

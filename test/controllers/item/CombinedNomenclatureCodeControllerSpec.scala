@@ -33,11 +33,13 @@ import scala.concurrent.Future
 
 class CombinedNomenclatureCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                       = new CombinedNomenclatureCodeFormProvider()
-  private val form                               = formProvider("item.combinedNomenclatureCode")
-  private val mode                               = NormalMode
-  private val validString                        = "A2"
-  private lazy val combinedNomenclatureCodeRoute = routes.CombinedNomenclatureCodeController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new CombinedNomenclatureCodeFormProvider()
+  private val form         = formProvider("item.combinedNomenclatureCode")
+  private val mode         = NormalMode
+  private val validString  = "A2"
+
+  private lazy val combinedNomenclatureCodeRoute =
+    routes.CombinedNomenclatureCodeController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -143,4 +145,5 @@ class CombinedNomenclatureCodeControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

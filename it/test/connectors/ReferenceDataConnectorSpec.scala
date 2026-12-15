@@ -30,7 +30,11 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private val baseUrl                                = "customs-reference-data/test-only"
   private lazy val connector: ReferenceDataConnector = app.injector.instanceOf[ReferenceDataConnector]
@@ -67,17 +71,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
   private val packageTypeJson: String =
     s"""
-      |[
-      | {
-      |    "key": "VA",
-      |    "value": "Vat"
-      |  },
-      |  {
-      |    "key": "UC",
-      |    "value": "Uncaged"
-      |  }
-      |]
-      |""".stripMargin
+       |[
+       | {
+       |    "key": "VA",
+       |    "value": "Vat"
+       |  },
+       |  {
+       |    "key": "UC",
+       |    "value": "Uncaged"
+       |  }
+       |]
+       |""".stripMargin
 
   private val additionalReferenceJson: String =
     """
@@ -235,13 +239,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getHSCode(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getHSCode(code))
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getHSCode(code))
-      }
     }
 
     "getDocumentTypeExcise" - {
@@ -262,13 +264,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getDocumentTypeExcise(code).futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getDocumentTypeExcise(code))
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getDocumentTypeExcise(code))
-      }
     }
 
     "getDeclarationTypeItemLevel" - {
@@ -281,7 +281,10 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         )
 
         val expectedResult = NonEmptySet.of(
-          DeclarationTypeItemLevel("T2", "Goods having the customs status of Union goods, which are placed under the common transit procedure"),
+          DeclarationTypeItemLevel(
+            "T2",
+            "Goods having the customs status of Union goods, which are placed under the common transit procedure"
+          ),
           DeclarationTypeItemLevel("TIR", "TIR carnet")
         )
 
@@ -290,13 +293,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         res mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getDeclarationTypeItemLevel())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getDeclarationTypeItemLevel())
-      }
     }
 
     "getCountries" - {
@@ -317,13 +318,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCountries().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getCountries())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getCountries())
-      }
 
     }
 
@@ -345,13 +344,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCountryCodesForAddress().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getCountryCodesForAddress())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getCountryCodesForAddress())
-      }
     }
 
     "getCountryCodeCommonTransit" - {
@@ -405,7 +402,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       "must throw a NoReferenceDataFoundException for an empty response" in {
         val countryId = "FR"
-        checkNoReferenceDataFoundResponse(url(countryId), emptyResponseJson, connector.getCountriesWithoutZipCountry(countryId))
+        checkNoReferenceDataFoundResponse(
+          url(countryId),
+          emptyResponseJson,
+          connector.getCountriesWithoutZipCountry(countryId)
+        )
       }
 
       "must return an exception when an error response is returned" in {
@@ -432,13 +433,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPackageTypes().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getPackageTypes())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getPackageTypes())
-      }
 
     }
 
@@ -460,13 +459,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPackageTypesBulk().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getPackageTypesBulk())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getPackageTypesBulk())
-      }
     }
 
     "getPackageTypesUnpacked" - {
@@ -486,13 +483,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getPackageTypesUnpacked().futureValue.value mustEqual expectResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getPackageTypesUnpacked())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getPackageTypesUnpacked())
-      }
     }
 
     "getAdditionalReferences" - {
@@ -514,13 +509,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getAdditionalReferences().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getAdditionalReferences())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getAdditionalReferences())
-      }
     }
 
     "getAdditionalInformationTypes" - {
@@ -542,13 +535,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getAdditionalInformationTypes())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getAdditionalInformationTypes())
-      }
     }
 
     "getMethodOfPaymentTypes" - {
@@ -569,13 +560,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getTransportChargesMethodOfPaymentTypes().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getTransportChargesMethodOfPaymentTypes())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getTransportChargesMethodOfPaymentTypes())
-      }
     }
 
     "getSupplyChainActorTypes" - {
@@ -596,16 +585,18 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getSupplyChainActorTypes().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, emptyResponseJson, connector.getSupplyChainActorTypes())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getSupplyChainActorTypes())
-      }
     }
 
-    def checkNoReferenceDataFoundResponse(url: String, json: String, result: => Future[Either[Exception, ?]]): Assertion = {
+    def checkNoReferenceDataFoundResponse(
+        url: String,
+        json: String,
+        result: => Future[Either[Exception, ?]]
+    ): Assertion = {
       server.stubFor(
         get(urlEqualTo(url))
           .willReturn(okJson(json))
@@ -617,17 +608,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
     def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
       val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-      forAll(errorResponses) {
-        errorResponse =>
-          server.stubFor(
-            get(urlEqualTo(url))
-              .willReturn(
-                aResponse()
-                  .withStatus(errorResponse)
-              )
-          )
-          result.futureValue.left.value mustBe an[Exception]
+      forAll(errorResponses) { errorResponse =>
+        server.stubFor(
+          get(urlEqualTo(url))
+            .willReturn(
+              aResponse()
+                .withStatus(errorResponse)
+            )
+        )
+        result.futureValue.left.value mustBe an[Exception]
       }
     }
   }
+
 }

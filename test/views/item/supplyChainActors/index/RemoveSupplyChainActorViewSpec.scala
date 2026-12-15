@@ -27,21 +27,23 @@ class RemoveSupplyChainActorViewSpec extends YesNoViewBehaviours {
   private val insetText = "test"
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[RemoveSupplyChainActorView].apply(form, lrn, NormalMode, itemIndex, actorIndex, insetText)(fakeRequest, messages)
+    injector
+      .instanceOf[RemoveSupplyChainActorView]
+      .apply(form, lrn, NormalMode, itemIndex, actorIndex, insetText)(fakeRequest, messages)
 
   override val prefix: String = "item.supplyChainActors.index.removeSupplyChainActor"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

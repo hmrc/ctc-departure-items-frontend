@@ -26,19 +26,19 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewmodels.ListItem
 
-class SupplyChainActorsAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class SupplyChainActorsAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(SupplyChainActorsSection(itemIndex)) {
-      actorIndex =>
-        buildListItem[SupplyChainActorDomain](
-          nameWhenComplete = _.asString,
-          nameWhenInProgress = userAnswers.get(SupplyChainActorTypePage(itemIndex, actorIndex)).map(_.toString),
-          removeRoute = Some(routes.RemoveSupplyChainActorController.onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex))
-        )(SupplyChainActorDomain.userAnswersReader(itemIndex, actorIndex).apply(Nil))
+    buildListItems(SupplyChainActorsSection(itemIndex)) { actorIndex =>
+      buildListItem[SupplyChainActorDomain](
+        nameWhenComplete = _.asString,
+        nameWhenInProgress = userAnswers.get(SupplyChainActorTypePage(itemIndex, actorIndex)).map(_.toString),
+        removeRoute =
+          Some(routes.RemoveSupplyChainActorController.onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex))
+      )(SupplyChainActorDomain.userAnswersReader(itemIndex, actorIndex).apply(Nil))
     }
 
 }

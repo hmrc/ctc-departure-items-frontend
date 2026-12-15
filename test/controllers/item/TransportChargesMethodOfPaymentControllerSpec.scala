@@ -37,14 +37,17 @@ import scala.concurrent.Future
 
 class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val mops                               = arbitrary[Seq[TransportChargesMethodOfPayment]].sample.value
-  private val mop1                               = mops.head
-  private val formProvider                       = new EnumerableFormProvider()
-  private val form                               = formProvider("item.transportMethodOfPayment", mops)
-  private val mode                               = NormalMode
-  private lazy val transportMethodOfPaymentRoute = routes.TransportChargesMethodOfPaymentController.onPageLoad(lrn, mode, index).url
+  private val mops         = arbitrary[Seq[TransportChargesMethodOfPayment]].sample.value
+  private val mop1         = mops.head
+  private val formProvider = new EnumerableFormProvider()
+  private val form         = formProvider("item.transportMethodOfPayment", mops)
+  private val mode         = NormalMode
 
-  private val mockMethodOfPaymentService: TransportChargesMethodOfPaymentService = mock[TransportChargesMethodOfPaymentService]
+  private lazy val transportMethodOfPaymentRoute =
+    routes.TransportChargesMethodOfPaymentController.onPageLoad(lrn, mode, index).url
+
+  private val mockMethodOfPaymentService: TransportChargesMethodOfPaymentService =
+    mock[TransportChargesMethodOfPaymentService]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -55,7 +58,8 @@ class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWit
   "TransportMethodOfPayment Controller" - {
 
     "must return OK and the correct view for a GET" in {
-      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any())).thenReturn(Future.successful(mops))
+      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any()))
+        .thenReturn(Future.successful(mops))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -72,7 +76,8 @@ class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWit
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
-      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any())).thenReturn(Future.successful(mops))
+      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any()))
+        .thenReturn(Future.successful(mops))
 
       val userAnswers = emptyUserAnswers.setValue(TransportChargesMethodOfPaymentPage(index), mop1)
       setExistingUserAnswers(userAnswers)
@@ -92,7 +97,8 @@ class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWit
     }
 
     "must redirect to the next page when valid data is submitted" in {
-      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any())).thenReturn(Future.successful(mops))
+      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any()))
+        .thenReturn(Future.successful(mops))
 
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
@@ -111,9 +117,10 @@ class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWit
     "must return a Bad Request and errors when invalid data is submitted" in {
 
       setExistingUserAnswers(emptyUserAnswers)
-      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any())).thenReturn(Future.successful(mops))
+      when(mockMethodOfPaymentService.getTransportChargesMethodOfPaymentTypes()(any()))
+        .thenReturn(Future.successful(mops))
 
-      val request   = FakeRequest(POST, transportMethodOfPaymentRoute).withFormUrlEncodedBody(("value", "invalid value"))
+      val request = FakeRequest(POST, transportMethodOfPaymentRoute).withFormUrlEncodedBody(("value", "invalid value"))
       val boundForm = form.bind(Map("value" -> "invalid value"))
 
       val result = route(app, request).value
@@ -152,4 +159,5 @@ class TransportChargesMethodOfPaymentControllerSpec extends SpecBase with AppWit
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -40,9 +40,9 @@ class DeclarationTypeControllerSpec extends SpecBase with AppWithDefaultMockFixt
     DeclarationTypeItemLevel("T2F", "Goods required to move under the...")
   )
 
-  private val formProvider              = new EnumerableFormProvider()
-  private val form                      = formProvider[DeclarationTypeItemLevel]("item.declarationType")(declarationTypeValues)
-  private val mode                      = NormalMode
+  private val formProvider = new EnumerableFormProvider()
+  private val form         = formProvider[DeclarationTypeItemLevel]("item.declarationType")(declarationTypeValues)
+  private val mode         = NormalMode
   private lazy val declarationTypeRoute = routes.DeclarationTypeController.onPageLoad(lrn, mode, itemIndex).url
   private val mockDeclarationService    = mock[DeclarationTypeService]
 
@@ -157,4 +157,5 @@ class DeclarationTypeControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

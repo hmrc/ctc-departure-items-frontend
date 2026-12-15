@@ -28,4 +28,5 @@ class NamePageSpec extends PageBehaviours {
 
     beRemovable[String](NamePage(itemIndex))
   }
+
 }

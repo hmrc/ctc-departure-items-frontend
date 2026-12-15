@@ -82,6 +82,7 @@ trait SpecBase
 
     def removeValue(page: QuestionPage[?]): UserAnswers =
       userAnswers.remove(page).success.value
+
   }
 
   implicit class RichContent(c: Content) {

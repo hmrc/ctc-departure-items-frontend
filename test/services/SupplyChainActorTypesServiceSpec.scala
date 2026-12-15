@@ -59,4 +59,5 @@ class SupplyChainActorTypesServiceSpec extends SpecBase with BeforeAndAfterEach 
       }
     }
   }
+
 }

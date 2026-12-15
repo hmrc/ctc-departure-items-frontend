@@ -24,42 +24,43 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewmodels.item.supplyChainActors.AddAnotherSupplyChainActorViewModel.AddAnotherSupplyChainActorViewModelProvider
 
-class AddAnotherSupplyChainActorViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherSupplyChainActorViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one supply chain actor" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitrarySupplyChainActorAnswers(emptyUserAnswers, itemIndex, actorIndex).sample.value
+    "when there is one supply chain actor" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitrarySupplyChainActorAnswers(emptyUserAnswers, itemIndex, actorIndex).sample.value
 
-          val result = new AddAnotherSupplyChainActorViewModelProvider()(userAnswers, mode, itemIndex)
+        val result = new AddAnotherSupplyChainActorViewModelProvider()(userAnswers, mode, itemIndex)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 supply chain actor for this item"
-          result.heading mustEqual "You have added 1 supply chain actor for this item"
-          result.legend mustEqual "Do you want to add another supply chain actor for this item?"
-          result.maxLimitLabel mustEqual "You cannot add any more supply chain actors. To add another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 supply chain actor for this item"
+        result.heading mustEqual "You have added 1 supply chain actor for this item"
+        result.legend mustEqual "Do you want to add another supply chain actor for this item?"
+        result.maxLimitLabel mustEqual "You cannot add any more supply chain actors. To add another, you need to remove one first."
       }
-    }
 
     "when there are multiple supply chain actors" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxSupplyChainActors)) {
-        (mode, supplyChainActors) =>
-          val userAnswers = (0 until supplyChainActors).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitrarySupplyChainActorAnswers(acc, itemIndex, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxSupplyChainActors)) { (mode, supplyChainActors) =>
+        val userAnswers = (0 until supplyChainActors).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitrarySupplyChainActorAnswers(acc, itemIndex, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherSupplyChainActorViewModelProvider()(userAnswers, mode, itemIndex)
-          result.listItems.length mustEqual supplyChainActors
-          result.title mustEqual s"You have added ${formatter.format(supplyChainActors)} supply chain actors for this item"
-          result.heading mustEqual s"You have added ${formatter.format(supplyChainActors)} supply chain actors for this item"
-          result.legend mustEqual "Do you want to add another supply chain actor for this item?"
-          result.maxLimitLabel mustEqual "You cannot add any more supply chain actors. To add another, you need to remove one first."
+        val result = new AddAnotherSupplyChainActorViewModelProvider()(userAnswers, mode, itemIndex)
+        result.listItems.length mustEqual supplyChainActors
+        result.title mustEqual s"You have added ${formatter.format(supplyChainActors)} supply chain actors for this item"
+        result.heading mustEqual s"You have added ${formatter.format(supplyChainActors)} supply chain actors for this item"
+        result.legend mustEqual "Do you want to add another supply chain actor for this item?"
+        result.maxLimitLabel mustEqual "You cannot add any more supply chain actors. To add another, you need to remove one first."
       }
     }
   }
+
 }

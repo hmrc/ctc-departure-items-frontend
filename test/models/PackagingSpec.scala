@@ -29,22 +29,19 @@ class PackagingSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
     "for Remove Display" - {
       "must return quantity and type when quantity is defined" in {
         val numberOfPackages = intsLargerThanMaxValue.sample.get
-        forAll(arbitrary[PackageType]) {
-          packageType =>
-            val packaging = new Packaging(packageType, Some(numberOfPackages))
-            val result    = packaging.forRemoveDisplay
-            result mustEqual s"${numberOfPackages.toString} * ${packageType.toString}"
+        forAll(arbitrary[PackageType]) { packageType =>
+          val packaging = new Packaging(packageType, Some(numberOfPackages))
+          val result    = packaging.forRemoveDisplay
+          result mustEqual s"${numberOfPackages.toString} * ${packageType.toString}"
         }
       }
 
-      "must return type when quantity is not defined" in {
-        forAll(arbitrary[PackageType]) {
-          packageType =>
-            val packaging = new Packaging(packageType, None)
-            val result    = packaging.forRemoveDisplay
-            result mustEqual s"${packageType.toString}"
+      "must return type when quantity is not defined" in
+        forAll(arbitrary[PackageType]) { packageType =>
+          val packaging = new Packaging(packageType, None)
+          val result    = packaging.forRemoveDisplay
+          result mustEqual s"${packageType.toString}"
         }
-      }
 
     }
   }

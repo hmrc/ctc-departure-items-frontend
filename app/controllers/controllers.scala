@@ -54,94 +54,92 @@ package object controllers {
       }
       Right((page, userAnswers.updateTask(section, status)))
     }
+
   }
 
   implicit class SettableOps[A](page: QuestionPage[A]) {
 
     def updateTask(): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]] {
-        userAnswers =>
-          UserAnswersWriter.updateTask(page) {
-            section =>
-              userAnswers.tasks.get(section) match {
-                case Some(Completed | InProgress | Amended) => UserAnswersWriter.updateTask(page, section, userAnswers)
-                case _                                      => Right((page, userAnswers))
-              }
+      ReaderT[EitherType, UserAnswers, Write[A]] { userAnswers =>
+        UserAnswersWriter.updateTask(page) { section =>
+          userAnswers.tasks.get(section) match {
+            case Some(Completed | InProgress | Amended) => UserAnswersWriter.updateTask(page, section, userAnswers)
+            case _                                      => Right((page, userAnswers))
           }
+        }
       }
 
     def writeToUserAnswers(value: A)(implicit format: Format[A]): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]](
-        userAnswers =>
-          userAnswers.set[A](page, value) match {
-            case Success(userAnswers) => Right((page, userAnswers))
-            case Failure(exception)   => Left(WriterError(page, Some(s"Failed to write $value to page ${page.path} with exception: ${exception.toString}")))
-          }
+      ReaderT[EitherType, UserAnswers, Write[A]](userAnswers =>
+        userAnswers.set[A](page, value) match {
+          case Success(userAnswers) => Right((page, userAnswers))
+          case Failure(exception) =>
+            Left(
+              WriterError(
+                page,
+                Some(s"Failed to write $value to page ${page.path} with exception: ${exception.toString}")
+              )
+            )
+        }
       )
 
     def removeFromUserAnswers(): UserAnswersWriter[Write[A]] =
-      ReaderT[EitherType, UserAnswers, Write[A]] {
-        userAnswers =>
-          userAnswers.remove(page) match {
-            case Success(value)     => Right((page, value))
-            case Failure(exception) => Left(WriterError(page, Some(s"Failed to remove ${page.path} with exception: ${exception.toString}")))
-          }
+      ReaderT[EitherType, UserAnswers, Write[A]] { userAnswers =>
+        userAnswers.remove(page) match {
+          case Success(value) => Right((page, value))
+          case Failure(exception) =>
+            Left(WriterError(page, Some(s"Failed to remove ${page.path} with exception: ${exception.toString}")))
+        }
       }
+
   }
 
   implicit class SettableOpsRunner[A](userAnswersWriter: UserAnswersWriter[Write[A]]) {
 
     def appendValue[B](subPage: QuestionPage[B], value: B)(implicit format: Format[B]): UserAnswersWriter[Write[A]] =
-      userAnswersWriter.flatMapF {
-        case (page, userAnswers) =>
-          userAnswers.set(subPage, value) match {
-            case Success(value)     => Right((page, value))
-            case Failure(exception) => Left(WriterError(page, Some(s"Failed to append value to answer: ${exception.getMessage}")))
-          }
+      userAnswersWriter.flatMapF { case (page, userAnswers) =>
+        userAnswers.set(subPage, value) match {
+          case Success(value) => Right((page, value))
+          case Failure(exception) =>
+            Left(WriterError(page, Some(s"Failed to append value to answer: ${exception.getMessage}")))
+        }
       }
 
     def amendUserAnswers(f: UserAnswers => UserAnswers): UserAnswersWriter[Write[A]] =
-      userAnswersWriter.flatMapF {
-        case (page, userAnswers) =>
-          Right((page, f(userAnswers)))
+      userAnswersWriter.flatMapF { case (page, userAnswers) =>
+        Right((page, f(userAnswers)))
       }
 
     def removeValue(subPage: QuestionPage[?]): UserAnswersWriter[Write[A]] =
-      userAnswersWriter.flatMapF {
-        case (page, userAnswers) =>
-          userAnswers.remove(subPage) match {
-            case Success(value)     => Right((page, value))
-            case Failure(exception) => Left(WriterError(page, Some(s"Failed to remove value: ${exception.getMessage}")))
-          }
+      userAnswersWriter.flatMapF { case (page, userAnswers) =>
+        userAnswers.remove(subPage) match {
+          case Success(value)     => Right((page, value))
+          case Failure(exception) => Left(WriterError(page, Some(s"Failed to remove value: ${exception.getMessage}")))
+        }
       }
 
     def updateTask(): UserAnswersWriter[Write[A]] =
-      userAnswersWriter.flatMapF {
-        case (page, userAnswers) =>
-          UserAnswersWriter.updateTask(page) {
-            section => UserAnswersWriter.updateTask(page, section, userAnswers)
-          }
+      userAnswersWriter.flatMapF { case (page, userAnswers) =>
+        UserAnswersWriter.updateTask(page)(section => UserAnswersWriter.updateTask(page, section, userAnswers))
       }
 
     def writeToSession(
-      userAnswers: UserAnswers,
-      sessionRepository: SessionRepository
+        userAnswers: UserAnswers,
+        sessionRepository: SessionRepository
     )(implicit executionContext: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
       userAnswersWriter.run(userAnswers) match {
         case Left(opsError) => Future.failed(new Exception(s"${opsError.toString}"))
         case Right(value) =>
           sessionRepository
             .set(value._2)
-            .map(
-              _ => value
-            )
+            .map(_ => value)
       }
 
-    def writeToSession(sessionRepository: SessionRepository)(implicit
-      dataRequest: MandatoryDataRequest[?],
-      ex: ExecutionContext,
-      hc: HeaderCarrier
-    ): Future[Write[A]] = writeToSession(dataRequest.userAnswers, sessionRepository)
+    def writeToSession(
+        sessionRepository: SessionRepository
+    )(implicit dataRequest: MandatoryDataRequest[?], ex: ExecutionContext, hc: HeaderCarrier): Future[Write[A]] =
+      writeToSession(dataRequest.userAnswers, sessionRepository)
+
   }
 
   implicit class NavigatorOps[A](write: Future[Write[A]]) {
@@ -150,54 +148,53 @@ package object controllers {
       block(write)
 
     def navigateWith(navigator: UserAnswersNavigator)(implicit executionContext: ExecutionContext): Future[Result] =
-      navigate {
-        case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page))
-      }
+      navigate { case (page, userAnswers) => navigator.nextPage(userAnswers, Some(page)) }
 
     def navigateTo(call: Call)(implicit executionContext: ExecutionContext): Future[Result] =
-      navigate {
-        _ => call
-      }
+      navigate(_ => call)
 
     def navigateTo(url: String)(implicit executionContext: ExecutionContext): Future[Result] =
-      write.map {
-        _ => Redirect(url)
-      }
+      write.map(_ => Redirect(url))
 
-    def navigateTo(url: RedirectUrl)(implicit executionContext: ExecutionContext, appConfig: FrontendAppConfig): Future[Result] = {
+    def navigateTo(
+        url: RedirectUrl
+    )(implicit executionContext: ExecutionContext, appConfig: FrontendAppConfig): Future[Result] = {
       import uk.gov.hmrc.play.bootstrap.binders.RedirectUrl.idFunctor
-      write.map {
-        _ =>
-          val redirectUrlPolicy = AbsoluteWithHostnameFromAllowlist(appConfig.allowedRedirectUrls*) | OnlyRelative
-          Redirect(url.get(redirectUrlPolicy).url)
+      write.map { _ =>
+        val redirectUrlPolicy = AbsoluteWithHostnameFromAllowlist(appConfig.allowedRedirectUrls*) | OnlyRelative
+        Redirect(url.get(redirectUrlPolicy).url)
       }
     }
 
-    def getNextPage(navigator: UserAnswersNavigator)(implicit executionContext: ExecutionContext, frontendAppConfig: FrontendAppConfig): Future[Call] =
-      write.map {
-        case (page, userAnswers) =>
-          val call = navigator.nextPage(userAnswers, Some(page))
-          val url  = frontendAppConfig.absoluteURL(call.url)
-          call.copy(url = url)
+    def getNextPage(
+        navigator: UserAnswersNavigator
+    )(implicit executionContext: ExecutionContext, frontendAppConfig: FrontendAppConfig): Future[Call] =
+      write.map { case (page, userAnswers) =>
+        val call = navigator.nextPage(userAnswers, Some(page))
+        val url  = frontendAppConfig.absoluteURL(call.url)
+        call.copy(url = url)
       }
 
     private def navigate(result: Write[A] => Call)(implicit executionContext: ExecutionContext): Future[Result] =
-      write.map {
-        w => Redirect(result(w))
-      }
+      write.map(w => Redirect(result(w)))
+
   }
 
   implicit class UpdateOps(call: Future[Call]) {
 
-    private def updateTask(frontendUrl: String, lrn: LocalReferenceNumber)(implicit ex: ExecutionContext): Future[Call] =
-      call.map {
-        x => x.copy(url = s"$frontendUrl/$lrn/update-task?continue=${x.url}")
-      }
+    private def updateTask(frontendUrl: String, lrn: LocalReferenceNumber)(
+        implicit ex: ExecutionContext
+    ): Future[Call] =
+      call.map(x => x.copy(url = s"$frontendUrl/$lrn/update-task?continue=${x.url}"))
 
-    def updateTransportDetails(lrn: LocalReferenceNumber)(implicit ex: ExecutionContext, config: FrontendAppConfig): Future[Call] =
+    def updateTransportDetails(
+        lrn: LocalReferenceNumber
+    )(implicit ex: ExecutionContext, config: FrontendAppConfig): Future[Call] =
       updateTask(config.transportDetailsUrl, lrn)
 
     def navigate()(implicit executionContext: ExecutionContext): Future[Result] =
       call.map(Redirect)
+
   }
+
 }

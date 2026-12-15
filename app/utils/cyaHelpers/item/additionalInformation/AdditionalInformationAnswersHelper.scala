@@ -26,19 +26,22 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewmodels.ListItem
 
-class AdditionalInformationAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class AdditionalInformationAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(AdditionalInformationListSection(itemIndex)) {
-      additionalInformationIndex =>
-        buildListItem[AdditionalInformationDomain](
-          nameWhenComplete = _.toString,
-          nameWhenInProgress = userAnswers.get(AdditionalInformationTypePage(itemIndex, additionalInformationIndex)).map(_.toString),
-          removeRoute = Some(routes.RemoveAdditionalInformationController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex))
-        )(AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil))
+    buildListItems(AdditionalInformationListSection(itemIndex)) { additionalInformationIndex =>
+      buildListItem[AdditionalInformationDomain](
+        nameWhenComplete = _.toString,
+        nameWhenInProgress =
+          userAnswers.get(AdditionalInformationTypePage(itemIndex, additionalInformationIndex)).map(_.toString),
+        removeRoute = Some(
+          routes.RemoveAdditionalInformationController
+            .onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex)
+        )
+      )(AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil))
     }
 
 }

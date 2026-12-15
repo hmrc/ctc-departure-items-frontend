@@ -26,7 +26,8 @@ import play.api.mvc.Call
 
 import scala.util.Try
 
-case class AdditionalReferencePage(itemIndex: Index, additionalReferenceIndex: Index) extends QuestionPage[AdditionalReference] {
+case class AdditionalReferencePage(itemIndex: Index, additionalReferenceIndex: Index)
+    extends QuestionPage[AdditionalReference] {
 
   override def path: JsPath = AdditionalReferenceSection(itemIndex, additionalReferenceIndex).path \ toString
 
@@ -44,9 +45,11 @@ case class AdditionalReferencePage(itemIndex: Index, additionalReferenceIndex: I
       case _ =>
         super.cleanup(value, userAnswers)
     }
+
 }
 
-case class AdditionalReferenceInCL234Page(itemIndex: Index, additionalReferenceIndex: Index) extends QuestionPage[Boolean] {
+case class AdditionalReferenceInCL234Page(itemIndex: Index, additionalReferenceIndex: Index)
+    extends QuestionPage[Boolean] {
 
   override def path: JsPath = AdditionalReferencePage(itemIndex, additionalReferenceIndex).path \ toString
 

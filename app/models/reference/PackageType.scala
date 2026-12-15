@@ -37,12 +37,9 @@ object PackageType {
   def reads(`type`: PackingType): Reads[PackageType] = {
     val (codeField, descriptionField) = ("key", "value")
 
-    (
-      (__ \ codeField).read[String] and
-        (__ \ descriptionField).read[String]
-    )(
-      (code, description) => PackageType(code, description, `type`)
-    )
+    (__ \ codeField)
+      .read[String]
+      .and((__ \ descriptionField).read[String])((code, description) => PackageType(code, description, `type`))
   }
 
   implicit val format: OFormat[PackageType] = Json.format[PackageType]

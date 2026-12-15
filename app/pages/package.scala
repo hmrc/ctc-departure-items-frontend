@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import play.api.libs.json.{__, JsPath}
+import play.api.libs.json.{JsPath, __}
 
 package object pages {
 

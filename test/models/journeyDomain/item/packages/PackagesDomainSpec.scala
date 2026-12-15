@@ -30,9 +30,8 @@ class PackagesDomainSpec extends SpecBase with AppWithDefaultMockFixtures with G
 
       val numberOfPackages = Gen.choose(1, frontendAppConfig.maxPackages).sample.value
 
-      val userAnswers = (0 until numberOfPackages).foldLeft(emptyUserAnswers) {
-        case (updatedUserAnswers, index) =>
-          arbitraryPackageAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
+      val userAnswers = (0 until numberOfPackages).foldLeft(emptyUserAnswers) { case (updatedUserAnswers, index) =>
+        arbitraryPackageAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
       }
 
       val result = PackagesDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
@@ -41,4 +40,5 @@ class PackagesDomainSpec extends SpecBase with AppWithDefaultMockFixtures with G
       result.value.pages.last mustEqual AddAnotherPackagePage(itemIndex)
     }
   }
+
 }

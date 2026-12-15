@@ -38,15 +38,21 @@ import viewmodels.item.additionalInformation.AddAnotherAdditionalInformationView
 import viewmodels.item.additionalInformation.AddAnotherAdditionalInformationViewModel.AddAnotherAdditionalInformationViewModelProvider
 import views.html.item.additionalInformation.AddAnotherAdditionalInformationView
 
-class AddAnotherAdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherAdditionalInformationControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherAdditionalInformationViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
 
-  private val mode                                      = NormalMode
-  private lazy val addAnotherAdditionalInformationRoute = routes.AddAnotherAdditionalInformationController.onPageLoad(lrn, mode, itemIndex).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherAdditionalInformationRoute =
+    routes.AddAnotherAdditionalInformationController.onPageLoad(lrn, mode, itemIndex).url
 
   private val mockViewModelProvider = mock[AddAnotherAdditionalInformationViewModelProvider]
 
@@ -61,8 +67,8 @@ class AddAnotherAdditionalInformationControllerSpec extends SpecBase with AppWit
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalInformation)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalInformationViewModel].sample.value
@@ -106,7 +112,11 @@ class AddAnotherAdditionalInformationControllerSpec extends SpecBase with AppWit
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -124,7 +134,11 @@ class AddAnotherAdditionalInformationControllerSpec extends SpecBase with AppWit
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
     "must populate the view correctly on a GET when the question has previously been answered " - {
@@ -288,4 +302,5 @@ class AddAnotherAdditionalInformationControllerSpec extends SpecBase with AppWit
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

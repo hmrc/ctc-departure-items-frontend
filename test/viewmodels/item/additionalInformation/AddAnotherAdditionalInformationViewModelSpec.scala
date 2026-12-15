@@ -24,33 +24,35 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewmodels.item.additionalInformation.AddAnotherAdditionalInformationViewModel.AddAnotherAdditionalInformationViewModelProvider
 
-class AddAnotherAdditionalInformationViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherAdditionalInformationViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one additional information added" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryAdditionalInformationAnswers(emptyUserAnswers, itemIndex, additionalInformationIndex).sample.value
+    "when there is one additional information added" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers =
+          arbitraryAdditionalInformationAnswers(emptyUserAnswers, itemIndex, additionalInformationIndex).sample.value
 
-          val result = new AddAnotherAdditionalInformationViewModelProvider()(userAnswers, mode, itemIndex)
+        val result = new AddAnotherAdditionalInformationViewModelProvider()(userAnswers, mode, itemIndex)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 additional information"
-          result.heading mustEqual "You have added 1 additional information"
-          result.legend mustEqual "Do you want to add any more additional information?"
-          result.maxLimitLabel mustEqual "You cannot add any more additional information. To add another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 additional information"
+        result.heading mustEqual "You have added 1 additional information"
+        result.legend mustEqual "Do you want to add any more additional information?"
+        result.maxLimitLabel mustEqual "You cannot add any more additional information. To add another, you need to remove one first."
       }
-    }
 
     "when there are multiple additional information added" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
       forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxAdditionalInformation)) {
         (mode, additionalInformationList) =>
-          val userAnswers = (0 until additionalInformationList).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryAdditionalInformationAnswers(acc, itemIndex, Index(i)).sample.value
+          val userAnswers = (0 until additionalInformationList).foldLeft(emptyUserAnswers) { (acc, i) =>
+            arbitraryAdditionalInformationAnswers(acc, itemIndex, Index(i)).sample.value
           }
 
           val result = new AddAnotherAdditionalInformationViewModelProvider()(userAnswers, mode, itemIndex)
@@ -62,4 +64,5 @@ class AddAnotherAdditionalInformationViewModelSpec extends SpecBase with AppWith
       }
     }
   }
+
 }

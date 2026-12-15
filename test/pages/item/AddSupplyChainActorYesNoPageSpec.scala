@@ -56,4 +56,5 @@ class AddSupplyChainActorYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

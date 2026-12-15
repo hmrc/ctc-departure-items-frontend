@@ -26,58 +26,51 @@ class TransportChargesMethodOfPaymentSpec extends SpecBase with ScalaCheckProper
 
   "MethodOfPayment" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (method, description) =>
-          val methodOfPayment = TransportChargesMethodOfPayment(method, description)
-          Json.toJson(methodOfPayment) mustEqual Json.parse(s"""
-               |{
-               |  "method": "$method",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (method, description) =>
+        val methodOfPayment = TransportChargesMethodOfPayment(method, description)
+        Json.toJson(methodOfPayment) mustEqual Json.parse(s"""
+                                                             |{
+                                                             |  "method": "$method",
+                                                             |  "description": "$description"
+                                                             |}
+                                                             |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[TransportChargesMethodOfPayment] = TransportChargesMethodOfPayment.reads
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (method, description) =>
-            val methodOfPayment = TransportChargesMethodOfPayment(method, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$method",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[TransportChargesMethodOfPayment] mustEqual methodOfPayment
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (method, description) =>
+          val methodOfPayment = TransportChargesMethodOfPayment(method, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$method",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[TransportChargesMethodOfPayment] mustEqual methodOfPayment
         }
       }
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (method, description) =>
-            val methodOfPayment = TransportChargesMethodOfPayment(method, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "method": "$method",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[TransportChargesMethodOfPayment] mustEqual methodOfPayment
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (method, description) =>
+          val methodOfPayment = TransportChargesMethodOfPayment(method, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "method": "$method",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[TransportChargesMethodOfPayment] mustEqual methodOfPayment
         }
-      }
     }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (method, description) =>
-          val methodOfPayment = TransportChargesMethodOfPayment(method, description)
-          methodOfPayment.toString mustEqual description
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (method, description) =>
+        val methodOfPayment = TransportChargesMethodOfPayment(method, description)
+        methodOfPayment.toString mustEqual description
       }
-    }
   }
 
 }

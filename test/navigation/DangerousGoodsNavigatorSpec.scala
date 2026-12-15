@@ -34,14 +34,15 @@ class DangerousGoodsNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
       "when answers complete" - {
         val navigatorProvider = new DangerousGoodsNavigatorProviderImpl()(mockFrontendAppConfig)
         val navigator         = navigatorProvider.apply(mode, itemIndex, dangerousGoodsIndex)
-        "must redirect to add another dangerous goods page" in {
-          forAll(arbitraryDangerousGoodsAnswers(emptyUserAnswers, itemIndex, dangerousGoodsIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController.onPageLoad(answers.lrn, mode, itemIndex))
+        "must redirect to add another dangerous goods page" in
+          forAll(arbitraryDangerousGoodsAnswers(emptyUserAnswers, itemIndex, dangerousGoodsIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController
+                  .onPageLoad(answers.lrn, mode, itemIndex)
+              )
           }
-        }
       }
     }
 
@@ -52,15 +53,14 @@ class DangerousGoodsNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks
       val navigator         = navigatorProvider.apply(mode, itemIndex, dangerousGoodsIndex)
 
       "when answers complete" - {
-        "must redirect to item answers" in {
-          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
+        "must redirect to item answers" in
+          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
           }
-        }
       }
     }
   }
+
 }

@@ -28,4 +28,5 @@ class UNNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](UNNumberPage(itemIndex, dangerousGoodsIndex))
   }
+
 }

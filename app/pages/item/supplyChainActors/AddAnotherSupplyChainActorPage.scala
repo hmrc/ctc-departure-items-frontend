@@ -31,4 +31,5 @@ case class AddAnotherSupplyChainActorPage(itemIndex: Index) extends AddAnotherPa
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherSupplyChainActorController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

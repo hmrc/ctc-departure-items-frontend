@@ -28,9 +28,14 @@ import pages.item.documents.index.DocumentPage
 import services.DocumentsService
 import viewmodels.item.documents.AddAnotherDocumentViewModel.AddAnotherDocumentViewModelProvider
 
-class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with BeforeAndAfterEach with Generators with ScalaCheckPropertyChecks {
+class AddAnotherDocumentViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with BeforeAndAfterEach
+    with Generators
+    with ScalaCheckPropertyChecks {
 
-  implicit private val mockDocumentsService: DocumentsService = mock[DocumentsService]
+  private implicit val mockDocumentsService: DocumentsService = mock[DocumentsService]
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -40,59 +45,55 @@ class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFi
   "must get list items" - {
 
     "when there is one document added" - {
-      "at item level" in {
-        forAll(arbitrary[Mode], arbitrary[Document]) {
-          (mode, document) =>
-            when(mockDocumentsService.getDocument(any(), any(), any()))
-              .thenReturn(Some(document))
+      "at item level" in
+        forAll(arbitrary[Mode], arbitrary[Document]) { (mode, document) =>
+          when(mockDocumentsService.getDocument(any(), any(), any()))
+            .thenReturn(Some(document))
 
-            when(mockDocumentsService.getConsignmentLevelDocuments(any()))
-              .thenReturn(Nil)
+          when(mockDocumentsService.getConsignmentLevelDocuments(any()))
+            .thenReturn(Nil)
 
-            when(mockDocumentsService.getItemLevelDocuments(any(), any(), any()))
-              .thenReturn(ItemLevelDocuments(Seq(document)))
+          when(mockDocumentsService.getItemLevelDocuments(any(), any(), any()))
+            .thenReturn(ItemLevelDocuments(Seq(document)))
 
-            val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
+          val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
 
-            val viewModelProvider = new AddAnotherDocumentViewModelProvider(mockDocumentsService)
-            val result            = viewModelProvider.apply(userAnswers, mode, itemIndex)
+          val viewModelProvider = new AddAnotherDocumentViewModelProvider(mockDocumentsService)
+          val result            = viewModelProvider.apply(userAnswers, mode, itemIndex)
 
-            result.listItems.length mustEqual 1
-            result.consignmentLevelDocumentsListItems.length mustEqual 0
-            result.title mustEqual "You have attached 1 document to this item"
-            result.heading mustEqual "You have attached 1 document to this item"
-            result.legend mustEqual "Do you want to attach another document?"
-            result.maxLimitLabel mustEqual "You cannot attach any more documents. To attach another, you need to remove one first."
+          result.listItems.length mustEqual 1
+          result.consignmentLevelDocumentsListItems.length mustEqual 0
+          result.title mustEqual "You have attached 1 document to this item"
+          result.heading mustEqual "You have attached 1 document to this item"
+          result.legend mustEqual "Do you want to attach another document?"
+          result.maxLimitLabel mustEqual "You cannot attach any more documents. To attach another, you need to remove one first."
         }
-      }
 
-      "at consignment level" in {
-        forAll(arbitrary[Mode], arbitrary[Document]) {
-          (mode, document) =>
-            when(mockDocumentsService.getDocument(any(), any(), any()))
-              .thenReturn(None)
+      "at consignment level" in
+        forAll(arbitrary[Mode], arbitrary[Document]) { (mode, document) =>
+          when(mockDocumentsService.getDocument(any(), any(), any()))
+            .thenReturn(None)
 
-            when(mockDocumentsService.getConsignmentLevelDocuments(any()))
-              .thenReturn(Seq(document))
+          when(mockDocumentsService.getConsignmentLevelDocuments(any()))
+            .thenReturn(Seq(document))
 
-            when(mockDocumentsService.getItemLevelDocuments(any(), any(), any()))
-              .thenReturn(ItemLevelDocuments(Nil))
+          when(mockDocumentsService.getItemLevelDocuments(any(), any(), any()))
+            .thenReturn(ItemLevelDocuments(Nil))
 
-            val viewModelProvider = new AddAnotherDocumentViewModelProvider(mockDocumentsService)
-            val result            = viewModelProvider.apply(emptyUserAnswers, mode, itemIndex)
+          val viewModelProvider = new AddAnotherDocumentViewModelProvider(mockDocumentsService)
+          val result            = viewModelProvider.apply(emptyUserAnswers, mode, itemIndex)
 
-            result.consignmentLevelDocumentsListItems.length mustEqual 1
-            result.listItems.length mustEqual 0
-            result.title mustEqual "You have attached 1 document to this item"
-            result.heading mustEqual "You have attached 1 document to this item"
-            result.legend mustEqual "Do you want to attach another document?"
-            result.maxLimitLabel mustEqual "You cannot attach any more documents. To attach another, you need to remove one first."
+          result.consignmentLevelDocumentsListItems.length mustEqual 1
+          result.listItems.length mustEqual 0
+          result.title mustEqual "You have attached 1 document to this item"
+          result.heading mustEqual "You have attached 1 document to this item"
+          result.legend mustEqual "Do you want to attach another document?"
+          result.maxLimitLabel mustEqual "You cannot attach any more documents. To attach another, you need to remove one first."
         }
-      }
 
     }
 
-    "when there are multiple documents added" in {
+    "when there are multiple documents added" in
       forAll(arbitrary[Mode], arbitrary[Document], arbitrary[Document], arbitrary[Document]) {
         (mode, document1, document2, document3) =>
           when(mockDocumentsService.getDocument(any(), any(), any()))
@@ -119,10 +120,9 @@ class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFi
           result.legend mustEqual "Do you want to attach another document?"
           result.maxLimitLabel mustEqual "You cannot attach any more documents. To attach another, you need to remove one first."
       }
-    }
 
     "when consignment level document present and new documents to attach have been added" - {
-      "nextIndex value must be read from item level documents" in {
+      "nextIndex value must be read from item level documents" in
         forAll(arbitrary[Mode], arbitrary[Document], arbitrary[Document], arbitrary[Document]) {
           (mode, document1, document2, document3) =>
             when(mockDocumentsService.getDocument(any(), any(), any()))
@@ -146,7 +146,7 @@ class AddAnotherDocumentViewModelSpec extends SpecBase with AppWithDefaultMockFi
             result.consignmentLevelDocumentsListItems.length mustEqual 1
             result.nextIndex mustEqual Index(2)
         }
-      }
     }
   }
+
 }

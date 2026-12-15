@@ -33,7 +33,7 @@ class CUSCodeServiceSpec extends SpecBase with BeforeAndAfterEach {
 
   private val mockRefDataConnector: ReferenceDataConnector = mock[ReferenceDataConnector]
   private val mockFrontendAppConfig: FrontendAppConfig     = mock[FrontendAppConfig]
-  private val service                                      = new CUSCodeService(mockFrontendAppConfig, mockRefDataConnector)
+  private val service = new CUSCodeService(mockFrontendAppConfig, mockRefDataConnector)
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -81,4 +81,5 @@ class CUSCodeServiceSpec extends SpecBase with BeforeAndAfterEach {
       verify(mockRefDataConnector).getCUSCode(ArgumentMatchers.eq(cusCode))(any(), any())
     }
   }
+
 }

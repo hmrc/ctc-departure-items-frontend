@@ -19,6 +19,6 @@ package models.journeyDomain
 sealed trait Stage
 
 object Stage {
-  case object AccessingJourney extends Stage
+  case object AccessingJourney  extends Stage
   case object CompletingJourney extends Stage
 }

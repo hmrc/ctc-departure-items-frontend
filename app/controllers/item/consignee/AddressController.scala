@@ -36,15 +36,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddressController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: DynamicAddressFormProvider,
-  countriesService: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddressView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: DynamicAddressFormProvider,
+    countriesService: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddressView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -62,36 +62,38 @@ class AddressController @Inject() (
     .requireData(lrn)
     .andThen(getMandatoryPage.getFirst(NamePage(itemIndex)))
     .andThen(getMandatoryPage.getSecond(CountryPage(itemIndex)))
-    .async {
-      implicit request =>
-        countriesService.doesCountryRequireZip(country).map {
-          isPostalCodeRequired =>
-            val preparedForm = request.userAnswers.get(AddressPage(itemIndex)) match {
-              case None        => form(isPostalCodeRequired)
-              case Some(value) => form(isPostalCodeRequired).fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, mode, name, isPostalCodeRequired, itemIndex))
+    .async { implicit request =>
+      countriesService.doesCountryRequireZip(country).map { isPostalCodeRequired =>
+        val preparedForm = request.userAnswers.get(AddressPage(itemIndex)) match {
+          case None        => form(isPostalCodeRequired)
+          case Some(value) => form(isPostalCodeRequired).fill(value)
         }
+
+        Ok(view(preparedForm, lrn, mode, name, isPostalCodeRequired, itemIndex))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage.getFirst(NamePage(itemIndex)))
     .andThen(getMandatoryPage.getSecond(CountryPage(itemIndex)))
-    .async {
-      implicit request =>
-        countriesService.doesCountryRequireZip(country).flatMap {
-          isPostalCodeRequired =>
-            form(isPostalCodeRequired)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, name, isPostalCodeRequired, itemIndex))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                  AddressPage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      countriesService.doesCountryRequireZip(country).flatMap { isPostalCodeRequired =>
+        form(isPostalCodeRequired)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, mode, name, isPostalCodeRequired, itemIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
+              AddressPage(itemIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

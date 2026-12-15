@@ -27,48 +27,48 @@ import org.scalatest.matchers.must.Matchers
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import play.api.libs.json.{JsError, JsString, Json}
 
-class DeclarationTypeSpec extends AnyFreeSpec with Matchers with ScalaCheckPropertyChecks with OptionValues with Generators with SpecBase {
+class DeclarationTypeSpec
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaCheckPropertyChecks
+    with OptionValues
+    with Generators
+    with SpecBase {
 
   "DeclarationType" - {
 
-    "must deserialise valid values" in {
-
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val declarationType = DeclarationTypeItemLevel(code, description)
-          Json
-            .parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description"
-                 |}
-                 |""".stripMargin)
-            .as[DeclarationTypeItemLevel] mustEqual declarationType
+    "must deserialise valid values" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val declarationType = DeclarationTypeItemLevel(code, description)
+        Json
+          .parse(s"""
+                    |{
+                    |  "code": "$code",
+                    |  "description": "$description"
+                    |}
+                    |""".stripMargin)
+          .as[DeclarationTypeItemLevel] mustEqual declarationType
       }
-    }
 
     "must fail to deserialise invalid values" in {
 
       val gen = arbitrary[String]
 
-      forAll(gen) {
-        invalidValue =>
-          JsString(invalidValue).validate[DeclarationTypeItemLevel] mustEqual JsError("error.expected.jsobject")
+      forAll(gen) { invalidValue =>
+        JsString(invalidValue).validate[DeclarationTypeItemLevel] mustEqual JsError("error.expected.jsobject")
       }
     }
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val declarationType = DeclarationTypeItemLevel(code, description)
-          Json.toJson(declarationType) mustEqual Json.parse(s"""
-               |{
-               |  "code": "$code",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val declarationType = DeclarationTypeItemLevel(code, description)
+        Json.toJson(declarationType) mustEqual Json.parse(s"""
+                                                             |{
+                                                             |  "code": "$code",
+                                                             |  "description": "$description"
+                                                             |}
+                                                             |""".stripMargin)
       }
-    }
 
   }
 

@@ -20,9 +20,9 @@ import models.{EoriNumber, UserAnswers, UserAnswersResponse}
 import play.api.mvc.{Request, WrappedRequest}
 
 case class OptionalDataRequest[A](
-  request: Request[A],
-  eoriNumber: EoriNumber,
-  userAnswers: UserAnswersResponse
+    request: Request[A],
+    eoriNumber: EoriNumber,
+    userAnswers: UserAnswersResponse
 ) extends WrappedRequest[A](request)
 
 trait MandatoryDataRequest[A] {
@@ -32,41 +32,44 @@ trait MandatoryDataRequest[A] {
 }
 
 case class DataRequest[A](
-  request: Request[A],
-  eoriNumber: EoriNumber,
-  userAnswers: UserAnswers
+    request: Request[A],
+    eoriNumber: EoriNumber,
+    userAnswers: UserAnswers
 ) extends WrappedRequest[A](request)
     with MandatoryDataRequest[A]
 
 class SpecificDataRequestProvider1[T1] {
 
   case class SpecificDataRequest[A](
-    request: Request[A],
-    eoriNumber: EoriNumber,
-    userAnswers: UserAnswers,
-    arg: T1
+      request: Request[A],
+      eoriNumber: EoriNumber,
+      userAnswers: UserAnswers,
+      arg: T1
   ) extends WrappedRequest[A](request)
       with MandatoryDataRequest[A]
+
 }
 
 class SpecificDataRequestProvider2[T1, T2] {
 
   case class SpecificDataRequest[A](
-    request: Request[A],
-    eoriNumber: EoriNumber,
-    userAnswers: UserAnswers,
-    arg: (T1, T2)
+      request: Request[A],
+      eoriNumber: EoriNumber,
+      userAnswers: UserAnswers,
+      arg: (T1, T2)
   ) extends WrappedRequest[A](request)
       with MandatoryDataRequest[A]
+
 }
 
 class SpecificDataRequestProvider3[T1, T2, T3] {
 
   case class SpecificDataRequest[A](
-    request: Request[A],
-    eoriNumber: EoriNumber,
-    userAnswers: UserAnswers,
-    arg: (T1, T2, T3)
+      request: Request[A],
+      eoriNumber: EoriNumber,
+      userAnswers: UserAnswers,
+      arg: (T1, T2, T3)
   ) extends WrappedRequest[A](request)
       with MandatoryDataRequest[A]
+
 }

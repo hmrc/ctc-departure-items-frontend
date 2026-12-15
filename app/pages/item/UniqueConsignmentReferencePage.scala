@@ -31,4 +31,5 @@ case class UniqueConsignmentReferencePage(itemIndex: Index) extends QuestionPage
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.UniqueConsignmentReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

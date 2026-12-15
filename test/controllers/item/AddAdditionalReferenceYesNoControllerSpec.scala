@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                          = new YesNoFormProvider()
-  private val form                                  = formProvider("item.addAdditionalReferenceYesNo")
-  private val mode                                  = NormalMode
-  private lazy val addAdditionalReferenceYesNoRoute = routes.AddAdditionalReferenceYesNoController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.addAdditionalReferenceYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addAdditionalReferenceYesNoRoute =
+    routes.AddAdditionalReferenceYesNoController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddAdditionalReferenceYesNoControllerSpec extends SpecBase with AppWithDef
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

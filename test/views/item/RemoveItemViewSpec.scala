@@ -32,17 +32,17 @@ class RemoveItemViewSpec extends YesNoViewBehaviours with Generators {
 
   override val prefix: String = "item.removeItem"
 
-  behave like pageWithTitle(itemIndex.display)
+  behave.like(pageWithTitle(itemIndex.display))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading(itemIndex.display)
+  behave.like(pageWithHeading(itemIndex.display))
 
-  behave like pageWithInsetText(itemDescription)
+  behave.like(pageWithInsetText(itemDescription))
 
-  behave like pageWithRadioItems(args = Seq(itemIndex.display))
+  behave.like(pageWithRadioItems(args = Seq(itemIndex.display)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

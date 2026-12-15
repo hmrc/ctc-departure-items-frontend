@@ -47,4 +47,5 @@ class CountriesService @Inject() (referenceDataConnector: ReferenceDataConnector
     referenceDataConnector
       .getCountryCodeCommonTransit(country)
       .map(_.isDefined)
+
 }

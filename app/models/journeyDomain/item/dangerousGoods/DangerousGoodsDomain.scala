@@ -23,7 +23,7 @@ import pages.item.dangerousGoods.index.UNNumberPage
 import play.api.mvc.Call
 
 case class DangerousGoodsDomain(
-  unNumber: String
+    unNumber: String
 )(itemIndex: Index, dangerousGoodsIndex: Index)
     extends JourneyDomainModel {
 
@@ -31,15 +31,23 @@ case class DangerousGoodsDomain(
 
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = stage match {
     case AccessingJourney =>
-      Some(controllers.item.dangerousGoods.index.routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, dangerousGoodsIndex))
+      Some(
+        controllers.item.dangerousGoods.index.routes.UNNumberController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex, dangerousGoodsIndex)
+      )
 
     case CompletingJourney =>
-      Some(controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+      Some(
+        controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex)
+      )
   }
+
 }
 
 object DangerousGoodsDomain {
 
   implicit def userAnswersReader(itemIndex: Index, dangerousGoodsIndex: Index): Read[DangerousGoodsDomain] =
     UNNumberPage(itemIndex, dangerousGoodsIndex).reader.map(DangerousGoodsDomain(_)(itemIndex, dangerousGoodsIndex))
+
 }

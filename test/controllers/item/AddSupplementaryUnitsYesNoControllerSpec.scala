@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddSupplementaryUnitsYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                         = new YesNoFormProvider()
-  private val form                                 = formProvider("item.addSupplementaryUnitsYesNo")
-  private val mode                                 = NormalMode
-  private lazy val addSupplementaryUnitsYesNoRoute = routes.AddSupplementaryUnitsYesNoController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.addSupplementaryUnitsYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addSupplementaryUnitsYesNoRoute =
+    routes.AddSupplementaryUnitsYesNoController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddSupplementaryUnitsYesNoControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

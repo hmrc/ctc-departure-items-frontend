@@ -19,7 +19,7 @@ package models.reference
 import cats.Order
 import models.Selectable
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class AdditionalInformation(code: String, description: String) extends Selectable {
 
@@ -31,12 +31,11 @@ case class AdditionalInformation(code: String, description: String) extends Sele
 object AdditionalInformation {
 
   val reads: Reads[AdditionalInformation] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(AdditionalInformation.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(AdditionalInformation.apply)
 
   implicit val format: OFormat[AdditionalInformation] = Json.format[AdditionalInformation]
 
-  implicit val order: Order[AdditionalInformation] = (x: AdditionalInformation, y: AdditionalInformation) => (x, y).compareBy(_.description, _.code)
+  implicit val order: Order[AdditionalInformation] = (x: AdditionalInformation, y: AdditionalInformation) =>
+    (x, y).compareBy(_.description, _.code)
+
 }

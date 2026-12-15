@@ -59,4 +59,5 @@ class DangerousGoodsListDomainSpec extends SpecBase {
       }
     }
   }
+
 }

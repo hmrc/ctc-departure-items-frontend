@@ -51,4 +51,5 @@ class RenderConfig @Inject() (configuration: Configuration) {
 
     s"mailto:$feedbackEmail?subject=$subject&body=$body"
   }
+
 }

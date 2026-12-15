@@ -41,4 +41,5 @@ class NetWeightFormProvider extends Mappings {
       )
     )
   }
+
 }

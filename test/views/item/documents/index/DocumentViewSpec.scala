@@ -33,31 +33,35 @@ class DocumentViewSpec extends InputSelectViewBehaviours[Document] {
   override def form: Form[Document] = new DocumentFormProvider()(prefix, SelectableList(values), itemLevelDocuments)
 
   override def applyView(form: Form[Document]): HtmlFormat.Appendable =
-    injector.instanceOf[DocumentView].apply(form, lrn, values, NormalMode, itemIndex, documentIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[DocumentView]
+      .apply(form, lrn, values, NormalMode, itemIndex, documentIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Document] = arbitraryDocument
+  override implicit val arbitraryT: Arbitrary[Document] = arbitraryDocument
 
   override val prefix: String = "item.documents.index.document"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Documents")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Documents"))
 
-  behave like pageWithContent("p", "You can only attach a document if you have added it in your Documents section.")
+  behave.like(pageWithContent("p", "You can only attach a document if you have added it in your Documents section."))
 
-  behave like pageWithLink(
-    id = "documents",
-    expectedText = "Go to your Documents section to add another document",
-    expectedHref = frontendAppConfig.documentsRedirectUrl(lrn)
+  behave.like(
+    pageWithLink(
+      id = "documents",
+      expectedText = "Go to your Documents section to add another document",
+      expectedHref = frontendAppConfig.documentsRedirectUrl(lrn)
+    )
   )
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

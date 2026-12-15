@@ -25,7 +25,7 @@ import play.api.mvc.Call
 import java.util.UUID
 
 case class DocumentDomain(
-  document: UUID
+    document: UUID
 )(itemIndex: Index, documentIndex: Index)
     extends JourneyDomainModel {
 
@@ -34,15 +34,18 @@ case class DocumentDomain(
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.item.documents.index.routes.DocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex, documentIndex)
+        controllers.item.documents.index.routes.DocumentController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex, documentIndex)
       case CompletingJourney =>
         controllers.item.documents.routes.AddAnotherDocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex)
     }
   }
+
 }
 
 object DocumentDomain {
 
   implicit def userAnswersReader(itemIndex: Index, documentIndex: Index): Read[DocumentDomain] =
     DocumentPage(itemIndex, documentIndex).reader.map(DocumentDomain(_)(itemIndex, documentIndex))
+
 }

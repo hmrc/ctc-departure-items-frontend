@@ -43,7 +43,7 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
     }
 
   protected def buildUserAnswers[T](
-    initialUserAnswers: UserAnswers
+      initialUserAnswers: UserAnswers
   )(implicit userAnswersReader: UserAnswersReader[T]): Gen[UserAnswers] = {
 
     def rec(userAnswers: UserAnswers): Gen[UserAnswers] =
@@ -51,11 +51,10 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
         case Left(ReaderError(page, _, _)) =>
           generateAnswer
             .apply(page)
-            .map {
-              value =>
-                userAnswers.copy(
-                  data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
-                )
+            .map { value =>
+              userAnswers.copy(
+                data = userAnswers.data.setObject(page.path, value).getOrElse(userAnswers.data)
+              )
             }
             .flatMap(rec)
         case Right(_) => Gen.const(userAnswers)
@@ -72,7 +71,11 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
       ItemDomain.userAnswersReader(index).apply(Nil)
     )
 
-  def arbitraryDangerousGoodsAnswers(userAnswers: UserAnswers, itemIndex: Index, dangerousGoodsIndex: Index): Gen[UserAnswers] =
+  def arbitraryDangerousGoodsAnswers(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      dangerousGoodsIndex: Index
+  ): Gen[UserAnswers] =
     buildUserAnswers[DangerousGoodsDomain](userAnswers)(
       DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil)
     )
@@ -87,7 +90,11 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
       ConsigneeDomain.userAnswersReader(itemIndex).apply(Nil)
     )
 
-  def arbitrarySupplyChainActorAnswers(userAnswers: UserAnswers, itemIndex: Index, actorIndex: Index): Gen[UserAnswers] =
+  def arbitrarySupplyChainActorAnswers(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      actorIndex: Index
+  ): Gen[UserAnswers] =
     buildUserAnswers[SupplyChainActorDomain](userAnswers)(
       SupplyChainActorDomain.userAnswersReader(itemIndex, actorIndex).apply(Nil)
     )
@@ -97,12 +104,20 @@ trait UserAnswersGenerator extends UserAnswersEntryGenerators {
       DocumentDomain.userAnswersReader(itemIndex, documentIndex).apply(Nil)
     )
 
-  def arbitraryAdditionalReferenceAnswers(userAnswers: UserAnswers, itemIndex: Index, additionalReferenceIndex: Index): Gen[UserAnswers] =
+  def arbitraryAdditionalReferenceAnswers(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Gen[UserAnswers] =
     buildUserAnswers[AdditionalReferenceDomain](userAnswers)(
       AdditionalReferenceDomain.userAnswersReader(itemIndex, additionalReferenceIndex).apply(Nil)
     )
 
-  def arbitraryAdditionalInformationAnswers(userAnswers: UserAnswers, itemIndex: Index, additionalInformationIndex: Index): Gen[UserAnswers] =
+  def arbitraryAdditionalInformationAnswers(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      additionalInformationIndex: Index
+  ): Gen[UserAnswers] =
     buildUserAnswers[AdditionalInformationDomain](userAnswers)(
       AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil)
     )

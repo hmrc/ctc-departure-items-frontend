@@ -47,13 +47,13 @@ class AddAnotherItemViewSpec extends ListWithActionsViewBehaviours {
 
   override val prefix: String = "addAnotherItem"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Items")
+  behave.like(pageWithSectionCaption("Items"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

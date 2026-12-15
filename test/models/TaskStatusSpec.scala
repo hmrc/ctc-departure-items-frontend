@@ -79,4 +79,5 @@ class TaskStatusSpec extends SpecBase {
       result mustBe a[JsError]
     }
   }
+
 }

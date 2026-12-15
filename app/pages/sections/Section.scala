@@ -31,4 +31,5 @@ trait AddAnotherSection extends Section[JsArray] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     addAnotherPage.route(userAnswers, mode)
+
 }

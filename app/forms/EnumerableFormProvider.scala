@@ -31,4 +31,5 @@ class EnumerableFormProvider @Inject() extends Mappings {
 
   def apply[T <: Radioable[T]](prefix: String, values: Seq[T])(implicit et: Seq[T] => Enumerable[T]): Form[T] =
     apply(prefix)(et(values))
+
 }

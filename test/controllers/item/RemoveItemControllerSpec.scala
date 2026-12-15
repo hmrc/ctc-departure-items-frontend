@@ -31,7 +31,11 @@ import play.api.test.FakeRequest
 import play.api.test.Helpers._
 import views.html.item.RemoveItemView
 
-class RemoveItemControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveItemControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider           = new YesNoFormProvider()
   private val itemDescription        = nonEmptyString.sample.value
@@ -41,88 +45,80 @@ class RemoveItemControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
 
   "RemoveItem Controller" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-        userAnswers =>
-          setExistingUserAnswers(userAnswers.setValue(DescriptionPage(itemIndex), itemDescription))
+    "must return OK and the correct view for a GET" in
+      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { userAnswers =>
+        setExistingUserAnswers(userAnswers.setValue(DescriptionPage(itemIndex), itemDescription))
 
-          val request = FakeRequest(GET, removeItemRoute)
-          val result  = route(app, request).value
+        val request = FakeRequest(GET, removeItemRoute)
+        val result  = route(app, request).value
 
-          val view = injector.instanceOf[RemoveItemView]
+        val view = injector.instanceOf[RemoveItemView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form(itemIndex), lrn, itemIndex, itemDescription)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form(itemIndex), lrn, itemIndex, itemDescription)(request, messages).toString
       }
-    }
 
     "must redirect to the next page" - {
-      "when yes is submitted" in {
-        forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-          userAnswers =>
-            beforeEach()
+      "when yes is submitted" in
+        forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { userAnswers =>
+          beforeEach()
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(POST, removeItemRoute)
-              .withFormUrlEncodedBody(("value", "true"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              itemRoutes.AddAnotherItemController.onPageLoad(lrn).url
-
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-
-            userAnswersCaptor.getValue.get(ItemSection(itemIndex)) mustNot be(defined)
-        }
-      }
-
-      "when no is submitted" in {
-        forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-          userAnswers =>
-            beforeEach()
-
-            setExistingUserAnswers(userAnswers)
-
-            val request = FakeRequest(POST, removeItemRoute)
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              itemRoutes.AddAnotherItemController.onPageLoad(lrn).url
-
-            verify(mockSessionRepository, never()).set(any())(any())
-        }
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-        userAnswers =>
-          setExistingUserAnswers(userAnswers.setValue(DescriptionPage(itemIndex), itemDescription))
-
-          val request   = FakeRequest(POST, removeItemRoute).withFormUrlEncodedBody(("value", ""))
-          val boundForm = form(itemIndex).bind(Map("value" -> ""))
+          val request = FakeRequest(POST, removeItemRoute)
+            .withFormUrlEncodedBody(("value", "true"))
 
           val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[RemoveItemView]
+          redirectLocation(result).value mustEqual
+            itemRoutes.AddAnotherItemController.onPageLoad(lrn).url
 
-          contentAsString(result) mustEqual
-            view(boundForm, lrn, itemIndex, itemDescription)(request, messages).toString
-      }
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+
+          userAnswersCaptor.getValue.get(ItemSection(itemIndex)) mustNot be(defined)
+        }
+
+      "when no is submitted" in
+        forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { userAnswers =>
+          beforeEach()
+
+          setExistingUserAnswers(userAnswers)
+
+          val request = FakeRequest(POST, removeItemRoute)
+            .withFormUrlEncodedBody(("value", "false"))
+
+          val result = route(app, request).value
+
+          status(result) mustEqual SEE_OTHER
+
+          redirectLocation(result).value mustEqual
+            itemRoutes.AddAnotherItemController.onPageLoad(lrn).url
+
+          verify(mockSessionRepository, never()).set(any())(any())
+        }
     }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { userAnswers =>
+        setExistingUserAnswers(userAnswers.setValue(DescriptionPage(itemIndex), itemDescription))
+
+        val request   = FakeRequest(POST, removeItemRoute).withFormUrlEncodedBody(("value", ""))
+        val boundForm = form(itemIndex).bind(Map("value" -> ""))
+
+        val result = route(app, request).value
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[RemoveItemView]
+
+        contentAsString(result) mustEqual
+          view(boundForm, lrn, itemIndex, itemDescription)(request, messages).toString
+      }
 
     "must redirect for a GET" - {
       "when no existing data is found" in {
@@ -180,4 +176,5 @@ class RemoveItemControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
       }
     }
   }
+
 }

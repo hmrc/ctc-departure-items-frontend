@@ -97,10 +97,9 @@ trait ViewModelGenerators {
   }
 
   implicit lazy val arbitrarySections: Arbitrary[List[Section]] = Arbitrary {
-    listWithMaxLength[Section]().retryUntil {
-      sections =>
-        val sectionTitles = sections.map(_.sectionTitle)
-        sectionTitles.distinct.size == sectionTitles.size
+    listWithMaxLength[Section]().retryUntil { sections =>
+      val sectionTitles = sections.map(_.sectionTitle)
+      sectionTitles.distinct.size == sectionTitles.size
     }
   }
 
@@ -163,9 +162,7 @@ trait ViewModelGenerators {
     for {
       radioItems   <- listWithMaxLength[RadioItem]()
       checkedIndex <- Gen.choose(0, radioItems.length - 1)
-    } yield radioItems.zipWithIndex.map {
-      case (radioItem, index) => radioItem.copy(checked = index == checkedIndex)
-    }
+    } yield radioItems.zipWithIndex.map { case (radioItem, index) => radioItem.copy(checked = index == checkedIndex) }
   }
 
   implicit lazy val arbitraryListItem: Arbitrary[ListItem] = Arbitrary {
@@ -176,12 +173,13 @@ trait ViewModelGenerators {
     } yield ListItem(name, changeUrl, removeUrl)
   }
 
-  implicit lazy val arbitraryAddAnotherDangerousGoodsViewModel: Arbitrary[AddAnotherDangerousGoodsViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherDangerousGoodsViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherDangerousGoodsViewModel: Arbitrary[AddAnotherDangerousGoodsViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherDangerousGoodsViewModel(listItems, onSubmitCall)
+    }
 
   implicit lazy val arbitraryAddAnotherPackageViewModel: Arbitrary[AddAnotherPackageViewModel] = Arbitrary {
     for {
@@ -199,19 +197,21 @@ trait ViewModelGenerators {
     } yield AddAnotherDocumentViewModel(listItems, onSubmitCall, consignmentLevelDocumentsListItems, allowMore)
   }
 
-  implicit lazy val arbitraryAddAnotherAdditionalReferenceViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherAdditionalReferenceViewModel: Arbitrary[AddAnotherAdditionalReferenceViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherAdditionalReferenceViewModel(listItems, onSubmitCall)
+    }
 
-  implicit lazy val arbitraryAdditionalReferenceNumberViewModel: Arbitrary[AdditionalReferenceNumberViewModel] = Arbitrary {
-    for {
-      otherAdditionalReferenceNumbers <- listWithMaxLength[String]()
-      isReferenceNumberRequired       <- arbitrary[Boolean]
-    } yield AdditionalReferenceNumberViewModel(otherAdditionalReferenceNumbers, isReferenceNumberRequired)
-  }
+  implicit lazy val arbitraryAdditionalReferenceNumberViewModel: Arbitrary[AdditionalReferenceNumberViewModel] =
+    Arbitrary {
+      for {
+        otherAdditionalReferenceNumbers <- listWithMaxLength[String]()
+        isReferenceNumberRequired       <- arbitrary[Boolean]
+      } yield AdditionalReferenceNumberViewModel(otherAdditionalReferenceNumbers, isReferenceNumberRequired)
+    }
 
   implicit lazy val arbitraryAddAnotherItemViewModel: Arbitrary[AddAnotherItemViewModel] = Arbitrary {
     for {
@@ -220,17 +220,20 @@ trait ViewModelGenerators {
     } yield AddAnotherItemViewModel(listItems, onSubmitCall)
   }
 
-  implicit lazy val arbitraryAddAnotherAdditionalInformationViewModel: Arbitrary[AddAnotherAdditionalInformationViewModel] = Arbitrary {
+  implicit lazy val arbitraryAddAnotherAdditionalInformationViewModel
+      : Arbitrary[AddAnotherAdditionalInformationViewModel] = Arbitrary {
     for {
       listItems    <- arbitrary[Seq[ListItem]]
       onSubmitCall <- arbitrary[Call]
     } yield AddAnotherAdditionalInformationViewModel(listItems, onSubmitCall)
   }
 
-  implicit lazy val arbitraryAddAnotherSupplyChainActorViewModel: Arbitrary[AddAnotherSupplyChainActorViewModel] = Arbitrary {
-    for {
-      listItems    <- arbitrary[Seq[ListItem]]
-      onSubmitCall <- arbitrary[Call]
-    } yield AddAnotherSupplyChainActorViewModel(listItems, onSubmitCall)
-  }
+  implicit lazy val arbitraryAddAnotherSupplyChainActorViewModel: Arbitrary[AddAnotherSupplyChainActorViewModel] =
+    Arbitrary {
+      for {
+        listItems    <- arbitrary[Seq[ListItem]]
+        onSubmitCall <- arbitrary[Call]
+      } yield AddAnotherSupplyChainActorViewModel(listItems, onSubmitCall)
+    }
+
 }

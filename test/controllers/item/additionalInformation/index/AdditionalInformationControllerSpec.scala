@@ -33,15 +33,19 @@ import scala.concurrent.Future
 
 class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                    = new AdditionalInformationFormProvider()
-  private val form                            = formProvider("item.additionalInformation.index.additionalInformation")
-  private val mode                            = NormalMode
-  private lazy val additionalInformationRoute = routes.AdditionalInformationController.onPageLoad(lrn, mode, itemIndex, additionalInformationIndex).url
+  private val formProvider = new AdditionalInformationFormProvider()
+  private val form         = formProvider("item.additionalInformation.index.additionalInformation")
+  private val mode         = NormalMode
+
+  private lazy val additionalInformationRoute =
+    routes.AdditionalInformationController.onPageLoad(lrn, mode, itemIndex, additionalInformationIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider)
+      )
 
   "AdditionalInformation Controller" - {
 
@@ -63,7 +67,8 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), "test string")
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), "test string")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalInformationRoute)
@@ -142,4 +147,5 @@ class AdditionalInformationControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

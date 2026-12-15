@@ -23,11 +23,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class HSCodeService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   def doesHSCodeExist(code: String)(implicit hc: HeaderCarrier): Future[Boolean] =
     referenceDataConnector
       .getHSCode(code)
       .map(_.isDefined)
+
 }

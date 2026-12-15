@@ -45,17 +45,21 @@ class AddAnotherAdditionalInformationViewSpec extends ListWithActionsViewBehavio
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherAdditionalInformationView]
-      .apply(formProvider(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "item.additionalInformation.addAnotherAdditionalInformation"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

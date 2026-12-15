@@ -20,10 +20,10 @@ import config.FrontendAppConfig
 import models.DocumentType.{Previous, PreviousExport, Support, Transport}
 
 case class ItemLevelDocuments(
-  previous: Int,
-  support: Int,
-  transport: Int,
-  previousExport: Int
+    previous: Int,
+    support: Int,
+    transport: Int,
+    previousExport: Int
 ) {
 
   def canAdd(documentType: DocumentType)(implicit config: FrontendAppConfig): Boolean = documentType match {
@@ -48,4 +48,5 @@ object ItemLevelDocuments {
       transport = itemLevelDocuments.count(_.`type`.isTransport),
       previousExport = itemLevelDocuments.count(_.`type`.isPreviousExport)
     )
+
 }

@@ -31,8 +31,8 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CacheConnector @Inject() (
-  config: FrontendAppConfig,
-  http: HttpClientV2
+    config: FrontendAppConfig,
+    http: HttpClientV2
 )(implicit ec: ExecutionContext)
     extends Logging {
 
@@ -67,4 +67,5 @@ class CacheConnector @Inject() (
         }
       }
   }
+
 }

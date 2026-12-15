@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddShippingMarkYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                   = new YesNoFormProvider()
-  private val form                           = formProvider("item.packages.index.addShippingMarkYesNo")
-  private val mode                           = NormalMode
-  private lazy val addShippingMarkYesNoRoute = routes.AddShippingMarkYesNoController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.packages.index.addShippingMarkYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addShippingMarkYesNoRoute =
+    routes.AddShippingMarkYesNoController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddShippingMarkYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

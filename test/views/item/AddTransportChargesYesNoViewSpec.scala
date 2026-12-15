@@ -29,19 +29,19 @@ class AddTransportChargesYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addTransportChargesYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "These include charges for hauliers and carriers.")
+  behave.like(pageWithContent("p", "These include charges for hauliers and carriers."))
 
-  behave like pageWithHint("Adding a method of payment is optional.")
+  behave.like(pageWithHint("Adding a method of payment is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

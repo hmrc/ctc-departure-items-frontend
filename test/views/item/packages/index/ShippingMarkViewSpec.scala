@@ -36,15 +36,15 @@ class ShippingMarkViewSpec extends SpecBase with CharacterCountViewBehaviours {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[ShippingMarkView].apply(form, lrn, NormalMode, itemIndex, packageIndex)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Packages")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Packages"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCharacterCount(maxShippingMarkLength)
+  behave.like(pageWithCharacterCount(maxShippingMarkLength))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

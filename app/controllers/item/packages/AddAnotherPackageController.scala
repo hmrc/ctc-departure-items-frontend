@@ -36,26 +36,29 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherPackageController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: ItemNavigatorProvider,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherPackageView,
-  viewModelProvider: AddAnotherPackageViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: ItemNavigatorProvider,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherPackageView,
+    viewModelProvider: AddAnotherPackageViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherPackageViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherPackageViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       viewModel.count match {
         case 0 =>
-          Redirect(controllers.item.packages.index.routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, Index(0)))
+          Redirect(
+            controllers.item.packages.index.routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, Index(0))
+          )
         case _ =>
           val preparedForm = request.userAnswers.get(AddAnotherPackagePage(itemIndex)) match {
             case None        => form(viewModel)
@@ -63,10 +66,10 @@ class AddAnotherPackageController @Inject() (
           }
           Ok(view(preparedForm, lrn, viewModel, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       form(viewModel)
         .bindFromRequest()
@@ -79,12 +82,16 @@ class AddAnotherPackageController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  _.navigateTo(controllers.item.packages.index.routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex))
+                  _.navigateTo(
+                    controllers.item.packages.index.routes.PackageTypeController
+                      .onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

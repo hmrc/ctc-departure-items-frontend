@@ -41,19 +41,19 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
       val description = "Air waybill"
 
       val json = Json.parse(s"""
-          |{
-          |  "attachToAllItems": true,
-          |  "type" : {
-          |  	 "type" : "Transport",
-          |  	 "code" : "$code",
-          |  	 "description" : "$description"
-          |  },
-          |  "details" : {
-          |  	 "documentReferenceNumber" : "$referenceNumber",
-          |    "uuid" : "$uuid"
-          |  }
-          |}
-          |""".stripMargin)
+                               |{
+                               |  "attachToAllItems": true,
+                               |  "type" : {
+                               |  	 "type" : "Transport",
+                               |  	 "code" : "$code",
+                               |  	 "description" : "$description"
+                               |  },
+                               |  "details" : {
+                               |  	 "documentReferenceNumber" : "$referenceNumber",
+                               |    "uuid" : "$uuid"
+                               |  }
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = Document(
         attachToAllItems = true,
@@ -75,21 +75,21 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
       val description = "Carrier (AEO certificate number)"
 
       val json = Json.parse(s"""
-          |{
-          |  "inferredAttachToAllItems": false,
-          |  "type" : {
-          |  	 "type" : "Support",
-          |  	 "code" : "$code",
-          |  	 "description" : "$description"
-          |  },
-          |  "details" : {
-          |  	 "documentReferenceNumber" : "$referenceNumber",
-          |    "uuid" : "$uuid",
-          |  	 "addLineItemNumberYesNo" : true,
-          |  	 "lineItemNumber" : 1
-          |  }
-          |}
-          |""".stripMargin)
+                               |{
+                               |  "inferredAttachToAllItems": false,
+                               |  "type" : {
+                               |  	 "type" : "Support",
+                               |  	 "code" : "$code",
+                               |  	 "description" : "$description"
+                               |  },
+                               |  "details" : {
+                               |  	 "documentReferenceNumber" : "$referenceNumber",
+                               |    "uuid" : "$uuid",
+                               |  	 "addLineItemNumberYesNo" : true,
+                               |  	 "lineItemNumber" : 1
+                               |  }
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = Document(
         attachToAllItems = false,
@@ -111,34 +111,34 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
       val description = "T2"
 
       val json = Json.parse(s"""
-          |{
-          |  "attachToAllItems": true,
-          |  "type" : {
-          |  	 "type" : "Previous",
-          |  	 "code" : "$code",
-          |  	 "description" : "$description"
-          |  },
-          |  "details" : {
-          |  	 "documentReferenceNumber" : "$referenceNumber",
-          |    "uuid" : "$uuid",
-          |  	 "addGoodsItemNumberYesNo" : true,
-          |  	 "goodsItemNumber" : 1,
-          |  	 "addTypeOfPackageYesNo" : true,
-          |  	 "packageType" : {
-          |  	 	 "code" : "AE",
-          |  	 	 "description" : "Aerosol"
-          |  	 },
-          |  	 "addNumberOfPackagesYesNo" : true,
-          |  	 "numberOfPackages" : 69,
-          |  	 "declareQuantityOfGoodsYesNo" : true,
-          |  	 "metric" : {
-          |  	 	 "code" : "LTR",
-          |  	 	 "description" : "Litre"
-          |  	 },
-          |  	 "quantity" : 1
-          |  }
-          |}
-          |""".stripMargin)
+                               |{
+                               |  "attachToAllItems": true,
+                               |  "type" : {
+                               |  	 "type" : "Previous",
+                               |  	 "code" : "$code",
+                               |  	 "description" : "$description"
+                               |  },
+                               |  "details" : {
+                               |  	 "documentReferenceNumber" : "$referenceNumber",
+                               |    "uuid" : "$uuid",
+                               |  	 "addGoodsItemNumberYesNo" : true,
+                               |  	 "goodsItemNumber" : 1,
+                               |  	 "addTypeOfPackageYesNo" : true,
+                               |  	 "packageType" : {
+                               |  	 	 "code" : "AE",
+                               |  	 	 "description" : "Aerosol"
+                               |  	 },
+                               |  	 "addNumberOfPackagesYesNo" : true,
+                               |  	 "numberOfPackages" : 69,
+                               |  	 "declareQuantityOfGoodsYesNo" : true,
+                               |  	 "metric" : {
+                               |  	 	 "code" : "LTR",
+                               |  	 	 "description" : "Litre"
+                               |  	 },
+                               |  	 "quantity" : 1
+                               |  }
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = Document(
         attachToAllItems = true,
@@ -160,22 +160,22 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
       val description = "Document T1"
 
       val json = Json.parse(s"""
-          |{
-          |  "attachToAllItems": true,
-          |  "previousDocumentType" : {
-          |  	 "type" : "Previous",
-          |  	 "code" : "$code",
-          |  	 "description" : "$description"
-          |  },
-          |  "details" : {
-          |  	 "documentReferenceNumber" : "$referenceNumber",
-          |    "uuid" : "$uuid",
-          |  	 "addGoodsItemNumberYesNo" : false,
-          |  	 "addTypeOfPackageYesNo" : false,
-          |  	 "declareQuantityOfGoodsYesNo" : false
-          |  }
-          |}
-          |""".stripMargin)
+                               |{
+                               |  "attachToAllItems": true,
+                               |  "previousDocumentType" : {
+                               |  	 "type" : "Previous",
+                               |  	 "code" : "$code",
+                               |  	 "description" : "$description"
+                               |  },
+                               |  "details" : {
+                               |  	 "documentReferenceNumber" : "$referenceNumber",
+                               |    "uuid" : "$uuid",
+                               |  	 "addGoodsItemNumberYesNo" : false,
+                               |  	 "addTypeOfPackageYesNo" : false,
+                               |  	 "declareQuantityOfGoodsYesNo" : false
+                               |  }
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = Document(
         attachToAllItems = true,
@@ -193,23 +193,28 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
   }
 
   "must format as string" - {
-    "when description defined" in {
-      forAll(arbitrary[DocumentType], nonEmptyString, nonEmptyString, nonEmptyString, arbitrary[UUID], arbitrary[Boolean]) {
-        (`type`, code, description, referenceNumber, uuid, attachToAllItems) =>
-          val document = Document(
-            attachToAllItems = attachToAllItems,
-            `type` = `type`,
-            code = code,
-            description = Some(description),
-            referenceNumber = referenceNumber,
-            uuid = uuid
-          )
+    "when description defined" in
+      forAll(
+        arbitrary[DocumentType],
+        nonEmptyString,
+        nonEmptyString,
+        nonEmptyString,
+        arbitrary[UUID],
+        arbitrary[Boolean]
+      ) { (`type`, code, description, referenceNumber, uuid, attachToAllItems) =>
+        val document = Document(
+          attachToAllItems = attachToAllItems,
+          `type` = `type`,
+          code = code,
+          description = Some(description),
+          referenceNumber = referenceNumber,
+          uuid = uuid
+        )
 
-          document.toString mustEqual s"${`type`.display} - ($code) $description - $referenceNumber"
+        document.toString mustEqual s"${`type`.display} - ($code) $description - $referenceNumber"
       }
-    }
 
-    "when description undefined" in {
+    "when description undefined" in
       forAll(arbitrary[DocumentType], nonEmptyString, nonEmptyString, arbitrary[UUID], arbitrary[Boolean]) {
         (`type`, code, referenceNumber, uuid, attachToAllItems) =>
           val document = Document(
@@ -223,15 +228,20 @@ class DocumentSpec extends SpecBase with ScalaCheckPropertyChecks with AppWithDe
 
           document.toString mustEqual s"${`type`.display} - $code - $referenceNumber"
       }
-    }
   }
 
-  "must convert to select item" in {
-    forAll(arbitrary[DocumentType], nonEmptyString, Gen.option(nonEmptyString), nonEmptyString, arbitrary[UUID], arbitrary[Boolean]) {
-      (`type`, code, description, referenceNumber, uuid, selected) =>
-        val attachToAllItems = arbitrary[Boolean].sample.value
-        val document         = Document(attachToAllItems, `type`, code, description, referenceNumber, uuid)
-        document.toSelectItem(selected) mustEqual SelectItem(Some(document.toString), document.toString, selected)
+  "must convert to select item" in
+    forAll(
+      arbitrary[DocumentType],
+      nonEmptyString,
+      Gen.option(nonEmptyString),
+      nonEmptyString,
+      arbitrary[UUID],
+      arbitrary[Boolean]
+    ) { (`type`, code, description, referenceNumber, uuid, selected) =>
+      val attachToAllItems = arbitrary[Boolean].sample.value
+      val document         = Document(attachToAllItems, `type`, code, description, referenceNumber, uuid)
+      document.toSelectItem(selected) mustEqual SelectItem(Some(document.toString), document.toString, selected)
     }
-  }
+
 }

@@ -18,7 +18,7 @@ package models.reference
 
 import cats.Order
 import models.Selectable
-import play.api.libs.json.{__, Json, OFormat, Reads}
+import play.api.libs.json.{Json, OFormat, Reads, __}
 
 case class CUSCode(code: String) extends Selectable {
 

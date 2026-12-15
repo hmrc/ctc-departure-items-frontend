@@ -31,34 +31,31 @@ class AddSupplementaryUnitsYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove supplementary units" in {
-          forAll(arbitrary[BigDecimal]) {
-            units =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
-                .setValue(SupplementaryUnitsPage(itemIndex), units)
+        "must remove supplementary units" in
+          forAll(arbitrary[BigDecimal]) { units =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
+              .setValue(SupplementaryUnitsPage(itemIndex), units)
 
-              val result = userAnswers.setValue(AddSupplementaryUnitsYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddSupplementaryUnitsYesNoPage(itemIndex), false)
 
-              result.get(SupplementaryUnitsPage(itemIndex)) must not be defined
+            result.get(SupplementaryUnitsPage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[BigDecimal]) {
-            units =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
-                .setValue(SupplementaryUnitsPage(itemIndex), units)
+        "must do nothing" in
+          forAll(arbitrary[BigDecimal]) { units =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
+              .setValue(SupplementaryUnitsPage(itemIndex), units)
 
-              val result = userAnswers.setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
 
-              result.get(SupplementaryUnitsPage(itemIndex)) mustBe defined
+            result.get(SupplementaryUnitsPage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }
+
 }

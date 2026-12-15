@@ -31,4 +31,5 @@ case class UNNumberPage(itemIndex: Index, dangerousGoodsIndex: Index) extends Qu
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, dangerousGoodsIndex))
+
 }

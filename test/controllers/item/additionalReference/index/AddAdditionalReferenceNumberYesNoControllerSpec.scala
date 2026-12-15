@@ -32,7 +32,10 @@ import views.html.item.additionalReference.index.AddAdditionalReferenceNumberYes
 
 import scala.concurrent.Future
 
-class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddAdditionalReferenceNumberYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
   private val formProvider = new YesNoFormProvider()
   private val form         = formProvider("item.additionalReference.index.addAdditionalReferenceNumberYesNo")
@@ -44,7 +47,9 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider)
+      )
 
   "AddAdditionalReferenceNumberYesNo Controller" - {
 
@@ -65,7 +70,8 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), true)
+      val userAnswers =
+        emptyUserAnswers.setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), true)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, addAdditionalReferenceNumberYesNoRoute)
@@ -142,4 +148,5 @@ class AddAdditionalReferenceNumberYesNoControllerSpec extends SpecBase with AppW
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -22,7 +22,7 @@ import pages.sections.Section
 import pages.sections.additionalReference.AdditionalReferencesSection
 
 case class AdditionalReferencesDomain(
-  value: Seq[AdditionalReferenceDomain]
+    value: Seq[AdditionalReferenceDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -42,4 +42,5 @@ object AdditionalReferencesDomain {
 
     additionalReferencesReader.map(AdditionalReferencesDomain.apply(_)(itemIndex))
   }
+
 }

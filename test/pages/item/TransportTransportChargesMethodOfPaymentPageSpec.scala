@@ -29,4 +29,5 @@ class TransportTransportChargesMethodOfPaymentPageSpec extends PageBehaviours {
 
     beRemovable[TransportChargesMethodOfPayment](TransportChargesMethodOfPaymentPage(index))
   }
+
 }

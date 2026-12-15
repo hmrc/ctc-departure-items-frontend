@@ -30,67 +30,59 @@ class PackageTypeSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
 
   "PackageType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val packageType = PackageType(code, description, Bulk)
-          Json.toJson(packageType) mustEqual Json.parse(s"""
-               |{
-               |  "code": "$code",
-               |  "description": "$description",
-               |  "type": "Bulk"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val packageType = PackageType(code, description, Bulk)
+        Json.toJson(packageType) mustEqual Json.parse(s"""
+                                                         |{
+                                                         |  "code": "$code",
+                                                         |  "description": "$description",
+                                                         |  "type": "Bulk"
+                                                         |}
+                                                         |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[PackageType] = PackageType.reads(Bulk)
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val json = Json.parse(s"""
-                   |{
-                   |  "key": "$code",
-                   |  "value": "$description",
-                   |  "type": "Bulk"
-                   |}
-                   |""".stripMargin)
-            json.as[PackageType] mustEqual PackageType(code, description, Bulk)
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "key": "$code",
+                                   |  "value": "$description",
+                                   |  "type": "Bulk"
+                                   |}
+                                   |""".stripMargin)
+          json.as[PackageType] mustEqual PackageType(code, description, Bulk)
         }
       }
 
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "code": "$code",
-                 |  "description": "$description",
-                 |  "type": "Bulk"
-                 |}
-                 |""".stripMargin)
-            json.as[PackageType] mustEqual PackageType(code, description, Bulk)
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "code": "$code",
+                                   |  "description": "$description",
+                                   |  "type": "Bulk"
+                                   |}
+                                   |""".stripMargin)
+          json.as[PackageType] mustEqual PackageType(code, description, Bulk)
         }
-      }
     }
 
-    "must convert to select item" in {
+    "must convert to select item" in
       forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean], arbitrary[PackingType]) {
         (code, description, selected, packingType) =>
           val packageType = PackageType(code, description, packingType)
           packageType.toSelectItem(selected) mustEqual SelectItem(Some(code), s"$packageType", selected)
       }
-    }
 
     "must format as string" - {
-      "when description defined and non-empty" in {
-        forAll(Gen.alphaNumStr, nonEmptyString, arbitrary[PackingType]) {
-          (code, description, packingType) =>
-            val packageType = PackageType(code, description, packingType)
-            packageType.toString mustEqual s"($code) $description"
+      "when description defined and non-empty" in
+        forAll(Gen.alphaNumStr, nonEmptyString, arbitrary[PackingType]) { (code, description, packingType) =>
+          val packageType = PackageType(code, description, packingType)
+          packageType.toString mustEqual s"($code) $description"
         }
-      }
 
       "when description contains html" in {
         val packageType = PackageType("VY", "Bulk, solid, large particles (&quot;nodules&quot;)", PackingType.Bulk)

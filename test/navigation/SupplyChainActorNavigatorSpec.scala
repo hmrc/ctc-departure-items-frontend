@@ -34,14 +34,15 @@ class SupplyChainActorNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
       val navigator         = navigatorProvider.apply(mode, itemIndex, actorIndex)
 
       "when answers complete" - {
-        "must redirect to add another supply chain actor page" in {
-          forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, itemIndex, actorIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController.onPageLoad(answers.lrn, mode, itemIndex))
+        "must redirect to add another supply chain actor page" in
+          forAll(arbitrarySupplyChainActorAnswers(emptyUserAnswers, itemIndex, actorIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController
+                  .onPageLoad(answers.lrn, mode, itemIndex)
+              )
           }
-        }
       }
     }
 
@@ -52,15 +53,14 @@ class SupplyChainActorNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
       val navigator         = navigatorProvider.apply(mode, itemIndex, actorIndex)
 
       "when answers complete" - {
-        "must redirect to item answers" in {
-          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
+        "must redirect to item answers" in
+          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
           }
-        }
       }
     }
   }
+
 }

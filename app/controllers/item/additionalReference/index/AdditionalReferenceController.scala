@@ -33,58 +33,69 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalReferenceNavigatorProvider,
-  actions: Actions,
-  formProvider: AdditionalReferenceTypeFormProvider,
-  service: AdditionalReferencesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalReferenceView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalReferenceNavigatorProvider,
+    actions: Actions,
+    formProvider: AdditionalReferenceTypeFormProvider,
+    service: AdditionalReferencesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalReferenceView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "item.additionalReference.index.additionalReference"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalReferenceIndex: Index): Action[AnyContent] = actions
+  def onPageLoad(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        service.getAdditionalReferences().map {
-          additionalReferences =>
-            val form = formProvider(prefix, additionalReferences)
-            val preparedForm = request.userAnswers.get(AdditionalReferencePage(itemIndex, additionalReferenceIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-            Ok(view(preparedForm, lrn, additionalReferences.values, mode, itemIndex, additionalReferenceIndex))
+    .async { implicit request =>
+      service.getAdditionalReferences().map { additionalReferences =>
+        val form = formProvider(prefix, additionalReferences)
+        val preparedForm = request.userAnswers.get(AdditionalReferencePage(itemIndex, additionalReferenceIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+        Ok(view(preparedForm, lrn, additionalReferences.values, mode, itemIndex, additionalReferenceIndex))
+      }
     }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalReferenceIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getAdditionalReferences().flatMap {
-        additionalReferences =>
-          val form = formProvider(prefix, additionalReferences)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(BadRequest(view(formWithErrors, lrn, additionalReferences.values, mode, itemIndex, additionalReferenceIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, additionalReferenceIndex)
-                for {
-                  isInCL234 <- service.isDocumentTypeExcise(value.documentType)
-                  result <- AdditionalReferencePage(itemIndex, additionalReferenceIndex)
-                    .writeToUserAnswers(value)
-                    .appendValue(AdditionalReferenceInCL234Page(itemIndex, additionalReferenceIndex), isInCL234)
-                    .updateTask()
-                    .writeToSession(sessionRepository)
-                    .navigateWith(navigator)
-                } yield result
-              }
-            )
-      }
+  def onSubmit(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Action[AnyContent] = actions.requireData(lrn).async { implicit request =>
+    service.getAdditionalReferences().flatMap { additionalReferences =>
+      val form = formProvider(prefix, additionalReferences)
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                view(formWithErrors, lrn, additionalReferences.values, mode, itemIndex, additionalReferenceIndex)
+              )
+            ),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, additionalReferenceIndex)
+            for {
+              isInCL234 <- service.isDocumentTypeExcise(value.documentType)
+              result <- AdditionalReferencePage(itemIndex, additionalReferenceIndex)
+                .writeToUserAnswers(value)
+                .appendValue(AdditionalReferenceInCL234Page(itemIndex, additionalReferenceIndex), isInCL234)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            } yield result
+          }
+        )
+    }
   }
+
 }

@@ -29,4 +29,5 @@ class CountryOfDispatchPageSpec extends PageBehaviours {
 
     beRemovable[Country](CountryOfDispatchPage(itemIndex))
   }
+
 }

@@ -29,53 +29,49 @@ class ConsigneeDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Ge
   "Consignee Domain" - {
 
     "can be read from user answers" - {
-      "when identification number defined" in {
-        forAll(nonEmptyString) {
-          identificationNumber =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddConsigneeEoriNumberYesNoPage(itemIndex), true)
-              .setValue(IdentificationNumberPage(itemIndex), identificationNumber)
+      "when identification number defined" in
+        forAll(nonEmptyString) { identificationNumber =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddConsigneeEoriNumberYesNoPage(itemIndex), true)
+            .setValue(IdentificationNumberPage(itemIndex), identificationNumber)
 
-            val expectedResult = ConsigneeDomainWithIdentificationNumber(
-              identificationNumber = identificationNumber
-            )(itemIndex)
+          val expectedResult = ConsigneeDomainWithIdentificationNumber(
+            identificationNumber = identificationNumber
+          )(itemIndex)
 
-            val result = ConsigneeDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
+          val result = ConsigneeDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              AddConsigneeEoriNumberYesNoPage(itemIndex),
-              IdentificationNumberPage(itemIndex)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            AddConsigneeEoriNumberYesNoPage(itemIndex),
+            IdentificationNumberPage(itemIndex)
+          )
         }
-      }
 
-      "when identification number undefined" in {
-        forAll(nonEmptyString, arbitrary[Country], arbitrary[DynamicAddress]) {
-          (name, country, address) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AddConsigneeEoriNumberYesNoPage(itemIndex), false)
-              .setValue(NamePage(itemIndex), name)
-              .setValue(CountryPage(itemIndex), country)
-              .setValue(AddressPage(itemIndex), address)
+      "when identification number undefined" in
+        forAll(nonEmptyString, arbitrary[Country], arbitrary[DynamicAddress]) { (name, country, address) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AddConsigneeEoriNumberYesNoPage(itemIndex), false)
+            .setValue(NamePage(itemIndex), name)
+            .setValue(CountryPage(itemIndex), country)
+            .setValue(AddressPage(itemIndex), address)
 
-            val expectedResult = ConsigneeDomainWithNameAndAddress(
-              name = name,
-              country = country,
-              address = address
-            )(itemIndex)
+          val expectedResult = ConsigneeDomainWithNameAndAddress(
+            name = name,
+            country = country,
+            address = address
+          )(itemIndex)
 
-            val result = ConsigneeDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
+          val result = ConsigneeDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              AddConsigneeEoriNumberYesNoPage(itemIndex),
-              NamePage(itemIndex),
-              CountryPage(itemIndex),
-              AddressPage(itemIndex)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            AddConsigneeEoriNumberYesNoPage(itemIndex),
+            NamePage(itemIndex),
+            CountryPage(itemIndex),
+            AddressPage(itemIndex)
+          )
         }
-      }
     }
 
     "can not be read from user answers" - {
@@ -147,4 +143,5 @@ class ConsigneeDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Ge
       }
     }
   }
+
 }

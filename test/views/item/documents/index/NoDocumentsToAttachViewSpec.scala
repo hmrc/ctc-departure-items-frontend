@@ -27,19 +27,22 @@ class NoDocumentsToAttachViewSpec extends ViewBehaviours {
 
   override val prefix: String = "item.documents.index.document.noneToAttach"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Documents")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You can only attach a document if you have added it in your Documents section.")
+  behave.like(pageWithContent("p", "You can only attach a document if you have added it in your Documents section."))
 
-  behave like pageWithLink(
-    id = "documents",
-    expectedText = "Go to your Documents section to add another document",
-    expectedHref = frontendAppConfig.documentsRedirectUrl(lrn)
+  behave.like(
+    pageWithLink(
+      id = "documents",
+      expectedText = "Go to your Documents section to add another document",
+      expectedHref = frontendAppConfig.documentsRedirectUrl(lrn)
+    )
   )
+
 }

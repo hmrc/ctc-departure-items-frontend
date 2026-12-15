@@ -23,8 +23,8 @@ import models.{Index, UserAnswers}
 import javax.inject.Inject
 
 case class AdditionalReferenceNumberViewModel(
-  otherAdditionalReferenceNumbers: Seq[String],
-  isReferenceNumberRequired: Boolean
+    otherAdditionalReferenceNumbers: Seq[String],
+    isReferenceNumberRequired: Boolean
 )
 
 object AdditionalReferenceNumberViewModel {
@@ -32,10 +32,10 @@ object AdditionalReferenceNumberViewModel {
   class AdditionalReferenceNumberViewModelProvider @Inject() () {
 
     def apply(
-      userAnswers: UserAnswers,
-      itemIndex: Index,
-      additionalReferenceIndex: Index,
-      additionalReference: AdditionalReference
+        userAnswers: UserAnswers,
+        itemIndex: Index,
+        additionalReferenceIndex: Index,
+        additionalReference: AdditionalReference
     ): AdditionalReferenceNumberViewModel = {
       val otherAdditionalReferenceNumbers: Seq[Option[String]] = AdditionalReferenceDomain
         .otherAdditionalReferenceNumbers(itemIndex, additionalReferenceIndex, additionalReference)
@@ -49,5 +49,7 @@ object AdditionalReferenceNumberViewModel {
         isReferenceNumberRequired = AdditionalReferenceDomain.isReferenceNumberRequired(otherAdditionalReferenceNumbers)
       )
     }
+
   }
+
 }

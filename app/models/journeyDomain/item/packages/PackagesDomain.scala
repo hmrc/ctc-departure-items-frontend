@@ -22,7 +22,7 @@ import pages.sections.Section
 import pages.sections.packages.PackagesSection
 
 case class PackagesDomain(
-  value: Seq[PackageDomain]
+    value: Seq[PackageDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -42,4 +42,5 @@ object PackagesDomain {
 
     packagesReader.map(PackagesDomain.apply(_)(itemIndex))
   }
+
 }

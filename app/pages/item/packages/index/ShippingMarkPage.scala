@@ -31,4 +31,5 @@ case class ShippingMarkPage(itemIndex: Index, packageIndex: Index) extends Quest
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.ShippingMarkController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex))
+
 }

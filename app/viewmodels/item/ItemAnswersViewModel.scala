@@ -30,12 +30,15 @@ case class ItemAnswersViewModel(sections: Seq[Section])
 
 object ItemAnswersViewModel {
 
-  class ItemAnswersViewModelProvider @Inject() (documentsService: DocumentsService, transportEquipmentService: TransportEquipmentService) {
+  class ItemAnswersViewModelProvider @Inject() (
+      documentsService: DocumentsService,
+      transportEquipmentService: TransportEquipmentService
+  ) {
 
     // scalastyle:off method.length
     def apply(
-      userAnswers: UserAnswers,
-      itemIndex: Index
+        userAnswers: UserAnswers,
+        itemIndex: Index
     )(implicit messages: Messages, config: FrontendAppConfig): ItemAnswersViewModel = {
       val helper = new ItemAnswersHelper(documentsService, transportEquipmentService)(userAnswers, itemIndex)
 
@@ -137,5 +140,7 @@ object ItemAnswersViewModel {
       new ItemAnswersViewModel(sections)
     }
     // scalastyle:on method.length
+
   }
+
 }

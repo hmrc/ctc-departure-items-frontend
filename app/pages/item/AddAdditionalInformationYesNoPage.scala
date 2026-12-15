@@ -40,4 +40,5 @@ case class AddAdditionalInformationYesNoPage(itemIndex: Index) extends QuestionP
       case Some(false) => userAnswers.remove(AdditionalInformationListSection(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

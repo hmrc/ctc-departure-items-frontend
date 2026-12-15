@@ -32,12 +32,17 @@ import views.html.item.AddCombinedNomenclatureCodeYesNoView
 
 import scala.concurrent.Future
 
-class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
+class AddCombinedNomenclatureCodeYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar {
 
-  private val formProvider                               = new YesNoFormProvider()
-  private val form                                       = formProvider("item.addCombinedNomenclatureCodeYesNo")
-  private val mode                                       = NormalMode
-  private lazy val addCombinedNomenclatureCodeYesNoRoute = routes.AddCombinedNomenclatureCodeYesNoController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.addCombinedNomenclatureCodeYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addCombinedNomenclatureCodeYesNoRoute =
+    routes.AddCombinedNomenclatureCodeYesNoController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +145,5 @@ class AddCombinedNomenclatureCodeYesNoControllerSpec extends SpecBase with AppWi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

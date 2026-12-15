@@ -43,4 +43,5 @@ object Constants {
   object SecurityType {
     val NoSecurityDetails = "0"
   }
+
 }

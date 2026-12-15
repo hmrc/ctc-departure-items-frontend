@@ -22,12 +22,12 @@ import play.api.libs.json.*
 import java.util.UUID
 
 case class Document(
-  attachToAllItems: Boolean,
-  `type`: DocumentType,
-  code: String,
-  description: Option[String],
-  referenceNumber: String,
-  uuid: UUID
+    attachToAllItems: Boolean,
+    `type`: DocumentType,
+    code: String,
+    description: Option[String],
+    referenceNumber: String,
+    uuid: UUID
 ) extends Selectable {
 
   override def toString: String = description match {
@@ -42,16 +42,17 @@ object Document {
 
   implicit val reads: Reads[Document] = {
 
-    def readsForKey(key: String): Reads[Document] = (
-      ((__ \ "attachToAllItems").read[Boolean] orElse (__ \ "inferredAttachToAllItems").read[Boolean]) and
-        (__ \ key \ "type").read[DocumentType] and
-        (__ \ key \ "code").read[String] and
-        (__ \ key \ "description").readNullable[String] and
-        (__ \ "details" \ "documentReferenceNumber").read[String] and
-        (__ \ "details" \ "uuid").read[UUID]
-    )(Document.apply)
+    def readsForKey(key: String): Reads[Document] =
+      (__ \ "attachToAllItems")
+        .read[Boolean]
+        .orElse((__ \ "inferredAttachToAllItems").read[Boolean])
+        .and((__ \ key \ "type").read[DocumentType])
+        .and((__ \ key \ "code").read[String])
+        .and((__ \ key \ "description").readNullable[String])
+        .and((__ \ "details" \ "documentReferenceNumber").read[String])
+        .and((__ \ "details" \ "uuid").read[UUID])(Document.apply)
 
-    readsForKey("type") orElse readsForKey("previousDocumentType")
+    readsForKey("type").orElse(readsForKey("previousDocumentType"))
   }
 
   implicit val documentsReads: Reads[Seq[Document]] = Reads {
@@ -64,9 +65,7 @@ object Document {
   implicit val itemDocumentsReads: Reads[Seq[UUID]] = {
     case JsArray(values) =>
       JsSuccess(
-        values.flatMap {
-          value => (value \ "document").validate[UUID].asOpt
-        }.toSeq
+        values.flatMap(value => (value \ "document").validate[UUID].asOpt).toSeq
       )
     case _ =>
       JsError("itemDocumentReads: Failed to read document UUIDs from cache")
@@ -75,11 +74,11 @@ object Document {
   implicit class RichDocuments(value: Seq[Document]) {
 
     def isConsignmentPreviousDocumentPresent: Boolean =
-      value.exists {
-        document => document.attachToAllItems && document.`type`.isPrevious
-      }
+      value.exists(document => document.attachToAllItems && document.`type`.isPrevious)
 
     def noConsignmentPreviousDocumentPresent: Boolean =
       !isConsignmentPreviousDocumentPresent
+
   }
+
 }

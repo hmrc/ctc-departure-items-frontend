@@ -23,18 +23,24 @@ import models.{Index, Mode, UserAnswers}
 import pages.item.supplyChainActors.index.{IdentificationNumberPage, SupplyChainActorTypePage}
 import play.api.mvc.Call
 
-case class SupplyChainActorDomain(role: SupplyChainActorType, identification: String)(itemIndex: Index, actorIndex: Index) extends JourneyDomainModel {
+case class SupplyChainActorDomain(role: SupplyChainActorType, identification: String)(
+    itemIndex: Index,
+    actorIndex: Index
+) extends JourneyDomainModel {
 
   def asString: String = s"${role.toString} - $identification"
 
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.item.supplyChainActors.index.routes.SupplyChainActorTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex)
+        controllers.item.supplyChainActors.index.routes.SupplyChainActorTypeController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex)
       case CompletingJourney =>
-        controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController.onPageLoad(userAnswers.lrn, mode, itemIndex)
+        controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex)
     }
   }
+
 }
 
 object SupplyChainActorDomain {

@@ -28,7 +28,7 @@ import scala.jdk.CollectionConverters._
 
 trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators {
 
-  implicit override def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
+  override implicit def frontendAppConfig: FrontendAppConfig = injector.instanceOf[FrontendAppConfig]
 
   def maxNumber: Int
 
@@ -43,13 +43,13 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
   def pageWithMoreItemsAllowed(h1Args: Any*)(h2Args: Any*): Unit =
     "page with more items allowed" - {
 
-      behave like pageWithTitle(doc, s"$prefix.singular", h1Args*)
+      behave.like(pageWithTitle(doc, s"$prefix.singular", h1Args*))
 
-      behave like pageWithHeading(doc, s"$prefix.singular", h1Args*)
+      behave.like(pageWithHeading(doc, s"$prefix.singular", h1Args*))
 
-      behave like pageWithListWithActions(doc, listItems)
+      behave.like(pageWithListWithActions(doc, listItems))
 
-      behave like pageWithRadioItems(legendIsHeading = false, args = h2Args)
+      behave.like(pageWithRadioItems(legendIsHeading = false, args = h2Args))
 
     }
 
@@ -58,15 +58,15 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
 
       val doc = parseView(applyMaxedOutView)
 
-      behave like pageWithTitle(doc, s"$prefix.plural", args*)
+      behave.like(pageWithTitle(doc, s"$prefix.plural", args*))
 
-      behave like pageWithHeading(doc, s"$prefix.plural", args*)
+      behave.like(pageWithHeading(doc, s"$prefix.plural", args*))
 
-      behave like pageWithListWithActions(doc, maxedOutListItems)
+      behave.like(pageWithListWithActions(doc, maxedOutListItems))
 
-      behave like pageWithoutRadioItems(doc)
+      behave.like(pageWithoutRadioItems(doc))
 
-      behave like pageWithContent(doc, "p", messages(s"$prefix.maxLimit.label"))
+      behave.like(pageWithContent(doc, "p", messages(s"$prefix.maxLimit.label")))
     }
 
   // scalastyle:off method.length
@@ -79,53 +79,53 @@ trait ListWithActionsViewBehaviours extends YesNoViewBehaviours with Generators 
 
       val renderedItems = doc.getElementsByClass("govuk-summary-list__row").asScala
 
-      listItems.zipWithIndex.foreach {
-        case (listItem, index) =>
-          val renderedItem = renderedItems(index)
+      listItems.zipWithIndex.foreach { case (listItem, index) =>
+        val renderedItem = renderedItems(index)
 
-          s"item ${index + 1}" - {
-            "must contain a name" in {
-              val name = renderedItem.getElementsByClass("govuk-summary-list__key").text()
-              name mustEqual listItem.name
-            }
-
-            (listItem.changeUrl, listItem.removeUrl) match {
-              case (Some(changeUrl), Some(removeUrl)) =>
-                val actions = renderedItem.getElementsByClass("govuk-summary-list__actions-list-item")
-                "must contain 2 actions" in {
-                  actions.size() mustEqual 2
-                }
-                withActionLink(actions, "Change", 0, changeUrl)
-                withActionLink(actions, "Remove", 1, removeUrl)
-              case (Some(changeUrl), None) =>
-                val actions = renderedItem.getElementsByClass("govuk-summary-list__actions")
-                "must contain 1 action" in {
-                  actions.size() mustEqual 1
-                }
-                withActionLink(actions, "Change", 0, changeUrl)
-              case _ => ()
-            }
-
-            def withActionLink(actions: Elements, linkType: String, index: Int, url: String): Unit =
-              s"must contain a $linkType link" in {
-                val link = actions
-                  .asScala(index)
-                  .getElementsByClass("govuk-link")
-                  .first()
-
-                assertElementContainsHref(link, url)
-
-                val spans = link.getElementsByTag("span")
-                spans.size() mustEqual 2
-
-                spans.first().text() mustEqual linkType
-                assert(spans.first().hasAttr("aria-hidden"))
-
-                spans.last().text() mustEqual s"$linkType ${listItem.name}"
-                assert(spans.last().hasClass("govuk-visually-hidden"))
-              }
+        s"item ${index + 1}" - {
+          "must contain a name" in {
+            val name = renderedItem.getElementsByClass("govuk-summary-list__key").text()
+            name mustEqual listItem.name
           }
+
+          (listItem.changeUrl, listItem.removeUrl) match {
+            case (Some(changeUrl), Some(removeUrl)) =>
+              val actions = renderedItem.getElementsByClass("govuk-summary-list__actions-list-item")
+              "must contain 2 actions" in {
+                actions.size() mustEqual 2
+              }
+              withActionLink(actions, "Change", 0, changeUrl)
+              withActionLink(actions, "Remove", 1, removeUrl)
+            case (Some(changeUrl), None) =>
+              val actions = renderedItem.getElementsByClass("govuk-summary-list__actions")
+              "must contain 1 action" in {
+                actions.size() mustEqual 1
+              }
+              withActionLink(actions, "Change", 0, changeUrl)
+            case _ => ()
+          }
+
+          def withActionLink(actions: Elements, linkType: String, index: Int, url: String): Unit =
+            s"must contain a $linkType link" in {
+              val link = actions
+                .asScala(index)
+                .getElementsByClass("govuk-link")
+                .first()
+
+              assertElementContainsHref(link, url)
+
+              val spans = link.getElementsByTag("span")
+              spans.size() mustEqual 2
+
+              spans.first().text() mustEqual linkType
+              assert(spans.first().hasAttr("aria-hidden"))
+
+              spans.last().text() mustEqual s"$linkType ${listItem.name}"
+              assert(spans.last().hasClass("govuk-visually-hidden"))
+            }
+        }
       }
     }
   // scalastyle:on method.length
+
 }

@@ -35,30 +35,39 @@ class CombinedNomenclatureCodeFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(exactCombinedNomenclatureCodeLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(exactCombinedNomenclatureCodeLength)
+      )
     )
 
-    behave like fieldWithExactLength(
-      form,
-      fieldName,
-      exactLength = exactCombinedNomenclatureCodeLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(exactCombinedNomenclatureCodeLength))
+    behave.like(
+      fieldWithExactLength(
+        form,
+        fieldName,
+        exactLength = exactCombinedNomenclatureCodeLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(exactCombinedNomenclatureCodeLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.regex)),
-      exactCombinedNomenclatureCodeLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(alphaNumericRegex.regex)),
+        exactCombinedNomenclatureCodeLength
+      )
     )
   }
+
 }

@@ -46,7 +46,7 @@ class TransportEquipmentControllerSpec extends SpecBase with AppWithDefaultMockF
   private val mode         = NormalMode
 
   private val mockTransportEquipmentService: TransportEquipmentService = mock[TransportEquipmentService]
-  private lazy val transportEquipmentRoute                             = routes.TransportEquipmentController.onPageLoad(lrn, mode, itemIndex).url
+  private lazy val transportEquipmentRoute = routes.TransportEquipmentController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -179,4 +179,5 @@ class TransportEquipmentControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -27,68 +27,59 @@ class AdditionalInformationSpec extends SpecBase with AppWithDefaultMockFixtures
 
   "Additional Information" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val additionalInformation = AdditionalInformation(code, description)
-          Json.toJson(additionalInformation) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val additionalInformation = AdditionalInformation(code, description)
+        Json.toJson(additionalInformation) mustEqual Json.parse(s"""
+                                                                   |{
+                                                                   |  "code": "$code",
+                                                                   |  "description": "$description"
+                                                                   |}
+                                                                   |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[AdditionalInformation] = AdditionalInformation.reads
 
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val additionalInformation = AdditionalInformation(code, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[AdditionalInformation] mustEqual additionalInformation
-        }
-
-      }
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val additionalInformation = AdditionalInformation(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[AdditionalInformation] mustEqual additionalInformation
-        }
-      }
-    }
-
-    "must convert to select item" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) {
-        (code, description, selected) =>
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
           val additionalInformation = AdditionalInformation(code, description)
-          additionalInformation.toSelectItem(selected) mustEqual SelectItem(Some(code), s"($code) $description", selected)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalInformation] mustEqual additionalInformation
+        }
+
       }
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val additionalInformation = AdditionalInformation(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalInformation] mustEqual additionalInformation
+        }
     }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr) {
-        description =>
-          val additionalInformation = AdditionalInformation("code", description)
-          additionalInformation.toString mustEqual s"(code) $description"
+    "must convert to select item" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) { (code, description, selected) =>
+        val additionalInformation = AdditionalInformation(code, description)
+        additionalInformation.toSelectItem(selected) mustEqual SelectItem(Some(code), s"($code) $description", selected)
       }
-    }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr) { description =>
+        val additionalInformation = AdditionalInformation("code", description)
+        additionalInformation.toString mustEqual s"(code) $description"
+      }
   }
 
 }

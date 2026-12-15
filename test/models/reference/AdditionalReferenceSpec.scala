@@ -27,68 +27,60 @@ class AdditionalReferenceSpec extends SpecBase with AppWithDefaultMockFixtures w
 
   "Additional Reference" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (documentType, description) =>
-          val additionalReference = AdditionalReference(documentType, description)
-          Json.toJson(additionalReference) mustEqual Json.parse(s"""
-              |{
-              |  "documentType": "$documentType",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (documentType, description) =>
+        val additionalReference = AdditionalReference(documentType, description)
+        Json.toJson(additionalReference) mustEqual Json.parse(s"""
+                                                                 |{
+                                                                 |  "documentType": "$documentType",
+                                                                 |  "description": "$description"
+                                                                 |}
+                                                                 |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[AdditionalReference] = AdditionalReference.reads
 
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (documentType, description) =>
-            val additionalReference = AdditionalReference(documentType, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$documentType",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[AdditionalReference] mustEqual additionalReference
-        }
-
-      }
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (documentType, description) =>
-            val additionalReference = AdditionalReference(documentType, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "documentType": "$documentType",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[AdditionalReference] mustEqual additionalReference
-        }
-      }
-    }
-
-    "must convert to select item" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) {
-        (documentType, description, selected) =>
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (documentType, description) =>
           val additionalReference = AdditionalReference(documentType, description)
-          additionalReference.toSelectItem(selected) mustEqual SelectItem(Some(documentType), s"($documentType) $description", selected)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$documentType",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalReference] mustEqual additionalReference
+        }
+
       }
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (documentType, description) =>
+          val additionalReference = AdditionalReference(documentType, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "documentType": "$documentType",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[AdditionalReference] mustEqual additionalReference
+        }
     }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr) {
-        description =>
-          val additionalReference = AdditionalReference("documentType", description)
-          additionalReference.toString mustEqual s"(documentType) $description"
+    "must convert to select item" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) { (documentType, description, selected) =>
+        val additionalReference = AdditionalReference(documentType, description)
+        additionalReference
+          .toSelectItem(selected) mustEqual SelectItem(Some(documentType), s"($documentType) $description", selected)
       }
-    }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr) { description =>
+        val additionalReference = AdditionalReference("documentType", description)
+        additionalReference.toString mustEqual s"(documentType) $description"
+      }
   }
 
 }

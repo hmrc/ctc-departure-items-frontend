@@ -33,38 +33,43 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DescriptionController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: ItemNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  formProvider: DescriptionFormProvider,
-  view: DescriptionView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: ItemNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    formProvider: DescriptionFormProvider,
+    view: DescriptionView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private def form(itemIndex: Index): Form[String] = formProvider("item.description", itemIndex.display)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(DescriptionPage(itemIndex)) match {
         case None        => form(itemIndex)
         case Some(value) => form(itemIndex).fill(value)
       }
       Ok(view(preparedForm, lrn, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form(itemIndex)
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-            DescriptionPage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            DescriptionPage(itemIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

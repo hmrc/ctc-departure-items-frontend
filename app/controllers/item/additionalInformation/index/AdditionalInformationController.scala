@@ -32,43 +32,53 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: AdditionalInformationNavigatorProvider,
-  formProvider: AdditionalInformationFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: AdditionalInformationView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: AdditionalInformationNavigatorProvider,
+    formProvider: AdditionalInformationFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: AdditionalInformationView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("item.additionalInformation.index.additionalInformation")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalInformationIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      val preparedForm = request.userAnswers.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
-      Ok(view(preparedForm, lrn, mode, itemIndex, additionalInformationIndex))
+  def onPageLoad(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalInformationIndex: Index
+  ): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    val preparedForm = request.userAnswers.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
+    Ok(view(preparedForm, lrn, mode, itemIndex, additionalInformationIndex))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalInformationIndex: Index): Action[AnyContent] =
-    actions.requireData(lrn).async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, additionalInformationIndex))),
-            value => {
-              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, additionalInformationIndex)
-              AdditionalInformationPage(itemIndex, additionalInformationIndex)
-                .writeToUserAnswers(value)
-                .updateTask()
-                .writeToSession(sessionRepository)
-                .navigateWith(navigator)
-            }
-          )
+  def onSubmit(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalInformationIndex: Index
+  ): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, additionalInformationIndex))),
+          value => {
+            val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, additionalInformationIndex)
+            AdditionalInformationPage(itemIndex, additionalInformationIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
+          }
+        )
     }
+
 }

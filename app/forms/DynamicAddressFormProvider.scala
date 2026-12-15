@@ -27,27 +27,31 @@ import javax.inject.Inject
 
 class DynamicAddressFormProvider @Inject() extends Mappings {
 
-  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(implicit messages: Messages): Form[DynamicAddress] =
+  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(
+      implicit messages: Messages
+  ): Form[DynamicAddress] =
     Form(
       mapping(
-        NumberAndStreet.field -> {
+        NumberAndStreet.field ->
           text(s"$prefix.error.required", NumberAndStreet.arg +: args)
             .verifying(
               StopOnFirstFail[String](
-                maxLength(NumberAndStreet.length, s"$prefix.error.length", Seq(NumberAndStreet.arg, NumberAndStreet.length)),
+                maxLength(
+                  NumberAndStreet.length,
+                  s"$prefix.error.length",
+                  Seq(NumberAndStreet.arg, NumberAndStreet.length)
+                ),
                 regexp(NumberAndStreet.regex, s"$prefix.error.invalid", Seq(NumberAndStreet.arg))
               )
-            )
-        },
-        City.field -> {
+            ),
+        City.field ->
           text(s"$prefix.error.required", City.arg +: args)
             .verifying(
               StopOnFirstFail[String](
                 maxLength(City.length, s"$prefix.error.length", Seq(City.arg, City.length)),
                 regexp(City.regex, s"$prefix.error.invalid", Seq(City.arg))
               )
-            )
-        },
+            ),
         PostalCode.field -> {
           val constraint = StopOnFirstFail[String](
             maxLength(PostalCode.length, s"$prefix.error.length", Seq(PostalCode.arg, PostalCode.length)),
@@ -64,14 +68,16 @@ class DynamicAddressFormProvider @Inject() extends Mappings {
             )
           }
         }
-      )(DynamicAddress.apply)(
-        da => Some(Tuple.fromProductTyped(da))
-      )
+      )(DynamicAddress.apply)(da => Some(Tuple.fromProductTyped(da)))
     )
+
 }
 
 object DynamicAddressFormProvider {
 
-  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(implicit messages: Messages): Form[DynamicAddress] =
+  def apply(prefix: String, isPostalCodeRequired: Boolean, args: Any*)(
+      implicit messages: Messages
+  ): Form[DynamicAddress] =
     new DynamicAddressFormProvider()(prefix, isPostalCodeRequired, args*)
+
 }

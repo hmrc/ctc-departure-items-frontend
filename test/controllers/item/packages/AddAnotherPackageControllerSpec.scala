@@ -38,7 +38,11 @@ import viewmodels.item.packages.AddAnotherPackageViewModel
 import viewmodels.item.packages.AddAnotherPackageViewModel.AddAnotherPackageViewModelProvider
 import views.html.item.packages.AddAnotherPackageView
 
-class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherPackageControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -106,7 +110,11 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -124,7 +132,11 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -186,7 +198,9 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.item.packages.index.routes.PackageTypeController.onPageLoad(lrn, mode, itemIndex, Index(listItems.length)).url
+            controllers.item.packages.index.routes.PackageTypeController
+              .onPageLoad(lrn, mode, itemIndex, Index(listItems.length))
+              .url
 
           val userAnswerCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswerCaptor.capture())(any())
@@ -286,4 +300,5 @@ class AddAnotherPackageControllerSpec extends SpecBase with AppWithDefaultMockFi
     }
 
   }
+
 }

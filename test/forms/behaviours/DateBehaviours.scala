@@ -25,39 +25,35 @@ import play.api.data.{Form, FormError}
 class DateBehaviours extends FieldBehaviours {
 
   def dateField(form: Form[?], key: String, validData: Gen[LocalDate]): Unit =
-    "bind valid data" in {
+    "bind valid data" in
+      forAll(validData -> "valid date") { date =>
+        val data = Map(
+          s"$key.day"   -> date.getDayOfMonth.toString,
+          s"$key.month" -> date.getMonthValue.toString,
+          s"$key.year"  -> date.getYear.toString
+        )
 
-      forAll(validData -> "valid date") {
-        date =>
-          val data = Map(
-            s"$key.day"   -> date.getDayOfMonth.toString,
-            s"$key.month" -> date.getMonthValue.toString,
-            s"$key.year"  -> date.getYear.toString
-          )
+        val result = form.bind(data)
 
-          val result = form.bind(data)
-
-          result.value.value mustEqual date
-          result.errors mustBe empty
+        result.value.value mustEqual date
+        result.errors mustBe empty
       }
-    }
 
   def dateFieldWithMax(form: Form[?], key: String, max: LocalDate, formError: FormError): Unit =
     s"fail to bind a date greater than ${max.format(DateTimeFormatter.ISO_LOCAL_DATE)}" in {
 
       val generator = datesBetween(max.plusDays(1), max.plusYears(10))
 
-      forAll(generator -> "invalid dates") {
-        date =>
-          val data = Map(
-            s"$key.day"   -> date.getDayOfMonth.toString,
-            s"$key.month" -> date.getMonthValue.toString,
-            s"$key.year"  -> date.getYear.toString
-          )
+      forAll(generator -> "invalid dates") { date =>
+        val data = Map(
+          s"$key.day"   -> date.getDayOfMonth.toString,
+          s"$key.month" -> date.getMonthValue.toString,
+          s"$key.year"  -> date.getYear.toString
+        )
 
-          val result = form.bind(data)
+        val result = form.bind(data)
 
-          result.errors must contain only formError
+        result.errors must contain only formError
       }
     }
 
@@ -66,17 +62,16 @@ class DateBehaviours extends FieldBehaviours {
 
       val generator = datesBetween(min.minusYears(10), min.minusDays(1))
 
-      forAll(generator -> "invalid dates") {
-        date =>
-          val data = Map(
-            s"$key.day"   -> date.getDayOfMonth.toString,
-            s"$key.month" -> date.getMonthValue.toString,
-            s"$key.year"  -> date.getYear.toString
-          )
+      forAll(generator -> "invalid dates") { date =>
+        val data = Map(
+          s"$key.day"   -> date.getDayOfMonth.toString,
+          s"$key.month" -> date.getMonthValue.toString,
+          s"$key.year"  -> date.getYear.toString
+        )
 
-          val result = form.bind(data)
+        val result = form.bind(data)
 
-          result.errors must contain only formError
+        result.errors must contain only formError
       }
     }
 
@@ -87,4 +82,5 @@ class DateBehaviours extends FieldBehaviours {
 
       result.errors must contain only FormError(key, requiredAllKey, errorArgs)
     }
+
 }

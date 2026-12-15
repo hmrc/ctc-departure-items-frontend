@@ -28,63 +28,52 @@ class CUSCodeSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaChe
 
   "CUSCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr) {
-        code =>
-          val cusCode = CUSCode(code)
-          Json.toJson(cusCode) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr) { code =>
+        val cusCode = CUSCode(code)
+        Json.toJson(cusCode) mustEqual Json.parse(s"""
+                                                     |{
+                                                     |  "code": "$code"
+                                                     |}
+                                                     |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
 
         implicit val reads: Reads[CUSCode] = CUSCode.reads
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val cusCode = CUSCode(code)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code"
-                     |}
-                     |""".stripMargin)
-              .as[CUSCode] mustEqual cusCode
+        forAll(Gen.alphaNumStr) { code =>
+          val cusCode = CUSCode(code)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code"
+                      |}
+                      |""".stripMargin)
+            .as[CUSCode] mustEqual cusCode
         }
       }
 
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr) {
-          code =>
-            val cusCode = CUSCode(code)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code"
-                   |}
-                   |""".stripMargin)
-              .as[CUSCode] mustEqual cusCode
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr) { code =>
+          val cusCode = CUSCode(code)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code"
+                      |}
+                      |""".stripMargin)
+            .as[CUSCode] mustEqual cusCode
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(arbitrary[CUSCode], arbitrary[Boolean]) {
-        (cusCode, selected) =>
-          cusCode.toSelectItem(selected) mustEqual SelectItem(Some(cusCode.code), cusCode.code, selected)
+    "must convert to select item" in
+      forAll(arbitrary[CUSCode], arbitrary[Boolean]) { (cusCode, selected) =>
+        cusCode.toSelectItem(selected) mustEqual SelectItem(Some(cusCode.code), cusCode.code, selected)
       }
-    }
 
-    "must format as string" in {
-      forAll(arbitrary[CUSCode]) {
-        cusCode =>
-          cusCode.toString mustEqual cusCode.code
-      }
-    }
+    "must format as string" in
+      forAll(arbitrary[CUSCode])(cusCode => cusCode.toString mustEqual cusCode.code)
   }
 
 }

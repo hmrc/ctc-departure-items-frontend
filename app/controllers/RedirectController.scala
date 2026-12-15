@@ -26,14 +26,14 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import javax.inject.Inject
 
 class RedirectController @Inject() (
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  navigatorProvider: ItemsNavigatorProvider
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    navigatorProvider: ItemsNavigatorProvider
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def redirect(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Redirect(navigatorProvider.apply(NormalMode).nextPage(request.userAnswers, None))
+  def redirect(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    Redirect(navigatorProvider.apply(NormalMode).nextPage(request.userAnswers, None))
   }
+
 }

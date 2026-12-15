@@ -45,19 +45,24 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
   private val mode         = NormalMode
 
   private val mockAdditionalReferencesService: AdditionalReferencesService = mock[AdditionalReferencesService]
-  private lazy val additionalReferenceRoute = routes.AdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
+
+  private lazy val additionalReferenceRoute =
+    routes.AdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider)
+      )
       .overrides(bind(classOf[AdditionalReferencesService]).toInstance(mockAdditionalReferencesService))
 
   "AdditionalReference Controller" - {
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockAdditionalReferencesService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockAdditionalReferencesService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       when(mockAdditionalReferencesService.isDocumentTypeExcise(any())(any())).thenReturn(Future.successful(false))
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -70,14 +75,19 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(request, messages).toString
+        view(form, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockAdditionalReferencesService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockAdditionalReferencesService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       when(mockAdditionalReferencesService.isDocumentTypeExcise(any())(any())).thenReturn(Future.successful(false))
-      val userAnswers = emptyUserAnswers.setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), additionalReference1)
+      val userAnswers =
+        emptyUserAnswers.setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), additionalReference1)
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceRoute)
@@ -91,12 +101,16 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(request, messages).toString
+        view(filledForm, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockAdditionalReferencesService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockAdditionalReferencesService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
@@ -113,7 +127,8 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockAdditionalReferencesService.getAdditionalReferences()(any())).thenReturn(Future.successful(additionalReferenceList))
+      when(mockAdditionalReferencesService.getAdditionalReferences()(any()))
+        .thenReturn(Future.successful(additionalReferenceList))
       when(mockAdditionalReferencesService.isDocumentTypeExcise(any())(any())).thenReturn(Future.successful(false))
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -127,7 +142,10 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(request, messages).toString
+        view(boundForm, lrn, additionalReferenceList.values, mode, itemIndex, additionalReferenceIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -156,4 +174,5 @@ class AdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

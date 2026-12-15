@@ -21,9 +21,9 @@ import play.api.libs.json._
 sealed trait PackingType
 
 object PackingType {
-  case object Bulk extends PackingType
+  case object Bulk     extends PackingType
   case object Unpacked extends PackingType
-  case object Other extends PackingType
+  case object Other    extends PackingType
 
   val values: Seq[PackingType] = Seq(Bulk, Unpacked, Other)
 
@@ -39,4 +39,5 @@ object PackingType {
     case Unpacked => JsString("Unpacked")
     case Other    => JsString("Other")
   }
+
 }

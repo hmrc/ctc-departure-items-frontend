@@ -31,4 +31,5 @@ case class SupplementaryUnitsPage(itemIndex: Index) extends QuestionPage[BigDeci
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.SupplementaryUnitsController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

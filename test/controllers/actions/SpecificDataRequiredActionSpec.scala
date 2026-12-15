@@ -33,28 +33,34 @@ import scala.concurrent.Future
 
 class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks {
 
-  private class Harness1[T1](pages: Gettable[T1]*)(implicit rds: Reads[T1]) extends SpecificDataRequiredAction1[T1](pages*) {
+  private class Harness1[T1](pages: Gettable[T1]*)(implicit rds: Reads[T1])
+      extends SpecificDataRequiredAction1[T1](pages*) {
 
     def callRefine[A](
-      request: DataRequest[A]
+        request: DataRequest[A]
     ): Future[Either[Result, SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]]] =
       refine(request)
+
   }
 
-  private class Harness2[T1, T2](page: Gettable[T2])(implicit rds: Reads[T2]) extends SpecificDataRequiredAction2[T1, T2](page) {
+  private class Harness2[T1, T2](page: Gettable[T2])(implicit rds: Reads[T2])
+      extends SpecificDataRequiredAction2[T1, T2](page) {
 
     def callRefine[A](
-      request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
+        request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
     ): Future[Either[Result, SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest[A]]] =
       refine(request)
+
   }
 
-  private class Harness3[T1, T2, T3](page: Gettable[T3])(implicit rds: Reads[T3]) extends SpecificDataRequiredAction3[T1, T2, T3](page) {
+  private class Harness3[T1, T2, T3](page: Gettable[T3])(implicit rds: Reads[T3])
+      extends SpecificDataRequiredAction3[T1, T2, T3](page) {
 
     def callRefine[A](
-      request: SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest[A]
+        request: SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest[A]
     ): Future[Either[Result, SpecificDataRequestProvider3[T1, T2, T3]#SpecificDataRequest[A]]] =
       refine(request)
+
   }
 
   private case object FooPage extends QuestionPage[String] {
@@ -81,11 +87,10 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
             val futureResult = action.callRefine(request(emptyUserAnswers))
 
-            whenReady(futureResult) {
-              r =>
-                val result = Future.successful(r.left.value)
-                status(result) mustEqual SEE_OTHER
-                redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
+            whenReady(futureResult) { r =>
+              val result = Future.successful(r.left.value)
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
             }
           }
         }
@@ -95,15 +100,14 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
             val action = new Harness1(FooPage)
 
-            forAll(arbitrary[String]) {
-              str =>
-                val userAnswers = emptyUserAnswers.setValue(FooPage, str)
+            forAll(arbitrary[String]) { str =>
+              val userAnswers = emptyUserAnswers.setValue(FooPage, str)
 
-                val futureResult = action.callRefine(request(userAnswers))
+              val futureResult = action.callRefine(request(userAnswers))
 
-                whenReady(futureResult) {
-                  _.value.arg mustEqual str
-                }
+              whenReady(futureResult) {
+                _.value.arg mustEqual str
+              }
             }
           }
         }
@@ -116,17 +120,16 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
             val action = new Harness1(FooPage, BarPage)
 
-            forAll(arbitrary[String], arbitrary[String]) {
-              (foo, bar) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(FooPage, foo)
-                  .setValue(BarPage, bar)
+            forAll(arbitrary[String], arbitrary[String]) { (foo, bar) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(FooPage, foo)
+                .setValue(BarPage, bar)
 
-                val futureResult = action.callRefine(request(userAnswers))
+              val futureResult = action.callRefine(request(userAnswers))
 
-                whenReady(futureResult) {
-                  _.value.arg mustEqual foo
-                }
+              whenReady(futureResult) {
+                _.value.arg mustEqual foo
+              }
             }
           }
         }
@@ -136,15 +139,14 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
             val action = new Harness1(FooPage, BarPage)
 
-            forAll(arbitrary[String]) {
-              bar =>
-                val userAnswers = emptyUserAnswers.setValue(BarPage, bar)
+            forAll(arbitrary[String]) { bar =>
+              val userAnswers = emptyUserAnswers.setValue(BarPage, bar)
 
-                val futureResult = action.callRefine(request(userAnswers))
+              val futureResult = action.callRefine(request(userAnswers))
 
-                whenReady(futureResult) {
-                  _.value.arg mustEqual bar
-                }
+              whenReady(futureResult) {
+                _.value.arg mustEqual bar
+              }
             }
           }
         }
@@ -156,11 +158,10 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
             val futureResult = action.callRefine(request(emptyUserAnswers))
 
-            whenReady(futureResult) {
-              r =>
-                val result = Future.successful(r.left.value)
-                status(result) mustEqual SEE_OTHER
-                redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
+            whenReady(futureResult) { r =>
+              val result = Future.successful(r.left.value)
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
             }
           }
         }
@@ -169,7 +170,10 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
     "getSecond" - {
 
-      def request(userAnswers: UserAnswers, arg1: String): SpecificDataRequestProvider1[String]#SpecificDataRequest[AnyContent] =
+      def request(
+          userAnswers: UserAnswers,
+          arg1: String
+      ): SpecificDataRequestProvider1[String]#SpecificDataRequest[AnyContent] =
         new SpecificDataRequestProvider1[String].SpecificDataRequest(fakeRequest, eoriNumber, userAnswers, arg1)
 
       "when required data not present in user answers" - {
@@ -177,16 +181,14 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
           val action = new Harness2[String, String](FooPage)
 
-          forAll(arbitrary[String]) {
-            str1 =>
-              val futureResult = action.callRefine(request(emptyUserAnswers, str1))
+          forAll(arbitrary[String]) { str1 =>
+            val futureResult = action.callRefine(request(emptyUserAnswers, str1))
 
-              whenReady(futureResult) {
-                r =>
-                  val result = Future.successful(r.left.value)
-                  status(result) mustEqual SEE_OTHER
-                  redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
-              }
+            whenReady(futureResult) { r =>
+              val result = Future.successful(r.left.value)
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
+            }
           }
         }
       }
@@ -196,17 +198,15 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
           val action = new Harness2[String, String](FooPage)
 
-          forAll(arbitrary[String], arbitrary[String]) {
-            (str1, str2) =>
-              val userAnswers = emptyUserAnswers.setValue(FooPage, str2)
+          forAll(arbitrary[String], arbitrary[String]) { (str1, str2) =>
+            val userAnswers = emptyUserAnswers.setValue(FooPage, str2)
 
-              val futureResult = action.callRefine(request(userAnswers, str1))
+            val futureResult = action.callRefine(request(userAnswers, str1))
 
-              whenReady(futureResult) {
-                r =>
-                  r.value.arg._1 mustEqual str1
-                  r.value.arg._2 mustEqual str2
-              }
+            whenReady(futureResult) { r =>
+              r.value.arg._1 mustEqual str1
+              r.value.arg._2 mustEqual str2
+            }
           }
         }
       }
@@ -215,27 +215,30 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
     "getThird" - {
 
       def request(
-        userAnswers: UserAnswers,
-        arg1: String,
-        arg2: String
+          userAnswers: UserAnswers,
+          arg1: String,
+          arg2: String
       ): SpecificDataRequestProvider2[String, String]#SpecificDataRequest[AnyContent] =
-        new SpecificDataRequestProvider2[String, String].SpecificDataRequest(fakeRequest, eoriNumber, userAnswers, (arg1, arg2))
+        new SpecificDataRequestProvider2[String, String].SpecificDataRequest(
+          fakeRequest,
+          eoriNumber,
+          userAnswers,
+          (arg1, arg2)
+        )
 
       "when required data not present in user answers" - {
         "must redirect to session expired" in {
 
           val action = new Harness3[String, String, String](FooPage)
 
-          forAll(arbitrary[String], arbitrary[String]) {
-            (str1, str2) =>
-              val futureResult = action.callRefine(request(emptyUserAnswers, str1, str2))
+          forAll(arbitrary[String], arbitrary[String]) { (str1, str2) =>
+            val futureResult = action.callRefine(request(emptyUserAnswers, str1, str2))
 
-              whenReady(futureResult) {
-                r =>
-                  val result = Future.successful(r.left.value)
-                  status(result) mustEqual SEE_OTHER
-                  redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
-              }
+            whenReady(futureResult) { r =>
+              val result = Future.successful(r.left.value)
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual frontendAppConfig.technicalDifficultiesUrl
+            }
           }
         }
       }
@@ -245,21 +248,20 @@ class SpecificDataRequiredActionSpec extends SpecBase with AppWithDefaultMockFix
 
           val action = new Harness3[String, String, String](FooPage)
 
-          forAll(arbitrary[String], arbitrary[String], arbitrary[String]) {
-            (str1, str2, str3) =>
-              val userAnswers = emptyUserAnswers.setValue(FooPage, str3)
+          forAll(arbitrary[String], arbitrary[String], arbitrary[String]) { (str1, str2, str3) =>
+            val userAnswers = emptyUserAnswers.setValue(FooPage, str3)
 
-              val futureResult = action.callRefine(request(userAnswers, str1, str2))
+            val futureResult = action.callRefine(request(userAnswers, str1, str2))
 
-              whenReady(futureResult) {
-                r =>
-                  r.value.arg._1 mustEqual str1
-                  r.value.arg._2 mustEqual str2
-                  r.value.arg._3 mustEqual str3
-              }
+            whenReady(futureResult) { r =>
+              r.value.arg._1 mustEqual str1
+              r.value.arg._2 mustEqual str2
+              r.value.arg._3 mustEqual str3
+            }
           }
         }
       }
     }
   }
+
 }

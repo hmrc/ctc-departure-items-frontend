@@ -30,16 +30,14 @@ class NumberOfPackagesPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when value is more than 0" - {
-        "must clean up BeforeYouContinuePage" in {
-          forAll(positiveInts) {
-            numberOfPackages =>
-              val userAnswers = emptyUserAnswers.setValue(BeforeYouContinuePage(itemIndex, packageIndex), true)
+        "must clean up BeforeYouContinuePage" in
+          forAll(positiveInts) { numberOfPackages =>
+            val userAnswers = emptyUserAnswers.setValue(BeforeYouContinuePage(itemIndex, packageIndex), true)
 
-              val result = userAnswers.setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
+            val result = userAnswers.setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
 
-              result.get(BeforeYouContinuePage(itemIndex, packageIndex)) must not be defined
+            result.get(BeforeYouContinuePage(itemIndex, packageIndex)) must not be defined
           }
-        }
       }
 
       "when value is 0" - {
@@ -53,4 +51,5 @@ class NumberOfPackagesPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

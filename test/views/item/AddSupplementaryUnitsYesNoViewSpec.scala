@@ -29,19 +29,21 @@ class AddSupplementaryUnitsYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addSupplementaryUnitsYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be any unit of measurement, such as litres, square metres or number of parts.")
+  behave.like(
+    pageWithContent("p", "This can be any unit of measurement, such as litres, square metres or number of parts.")
+  )
 
-  behave like pageWithHint("Adding supplementary units is optional.")
+  behave.like(pageWithHint("Adding supplementary units is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

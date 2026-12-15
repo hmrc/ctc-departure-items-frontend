@@ -34,25 +34,27 @@ class PackageTypeViewSpec extends InputSelectViewBehaviours[PackageType] {
   override def form: Form[PackageType] = formProvider(prefix, SelectableList(values))
 
   override def applyView(form: Form[PackageType]): HtmlFormat.Appendable =
-    injector.instanceOf[PackageTypeView].apply(form, lrn, values, NormalMode, itemIndex, packageIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[PackageTypeView]
+      .apply(form, lrn, values, NormalMode, itemIndex, packageIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[PackageType] = arbitraryPackageType
+  override implicit val arbitraryT: Arbitrary[PackageType] = arbitraryPackageType
 
   override val prefix: String = "item.packages.index.packageType"
 
-  behave like pageWithTitle(arg)
+  behave.like(pageWithTitle(arg))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Packages")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Packages"))
 
-  behave like pageWithHeading(arg)
+  behave.like(pageWithHeading(arg))
 
-  behave like pageWithContent("p", "This means the packaging used to store and protect the item during transit.")
+  behave.like(pageWithContent("p", "This means the packaging used to store and protect the item during transit."))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithHint("Enter the package or code, like cylinder or CY.")
+  behave.like(pageWithHint("Enter the package or code, like cylinder or CY."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

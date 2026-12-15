@@ -35,19 +35,21 @@ class BeforeYouContinueViewSpec extends ViewBehaviours with Generators {
 
   override val prefix: String = "item.packages.index.beforeYouContinue"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item $itemIndex - Packages")
+  behave.like(pageWithSectionCaption(s"Item $itemIndex - Packages"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You entered 0 for the number of packages. This means you must add another item with:")
+  behave.like(
+    pageWithContent("p", "You entered 0 for the number of packages. This means you must add another item with:")
+  )
 
-  behave like pageWithList("govuk-list--bullet", s"the same shipping mark as item $itemIndex", "at least 1 package")
+  behave.like(pageWithList("govuk-list--bullet", s"the same shipping mark as item $itemIndex", "at least 1 package"))
 
-  behave like pageWithContent("p", "If not, the office of departure will reject this declaration.")
+  behave.like(pageWithContent("p", "If not, the office of departure will reject this declaration."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

@@ -34,21 +34,27 @@ class IdentificationNumberViewSpec extends InputTextViewBehaviours[String] {
   override def form: Form[String] = new EoriTinFormProvider()(prefix)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[IdentificationNumberView].apply(form, lrn, NormalMode, itemIndex, actorIndex, validAnswer)(fakeRequest, messages)
+    injector
+      .instanceOf[IdentificationNumberView]
+      .apply(form, lrn, NormalMode, itemIndex, actorIndex, validAnswer)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle(validAnswer)
+  behave.like(pageWithTitle(validAnswer))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor"))
 
-  behave like pageWithHeading(validAnswer)
+  behave.like(pageWithHeading(validAnswer))
 
-  behave like pageWithHint("This will start with 2 letters, such as GB or XI, followed by up to 15 letters or numbers. For example, GB123456789000.")
+  behave.like(
+    pageWithHint(
+      "This will start with 2 letters, such as GB or XI, followed by up to 15 letters or numbers. For example, GB123456789000."
+    )
+  )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

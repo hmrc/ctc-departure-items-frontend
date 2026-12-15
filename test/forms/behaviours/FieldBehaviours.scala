@@ -25,14 +25,11 @@ import play.api.data.{Form, FormError}
 trait FieldBehaviours extends FormSpec with ScalaCheckPropertyChecks with Generators {
 
   def fieldThatBindsValidData(form: Form[?], fieldName: String, validDataGenerator: Gen[String]): Unit =
-    "bind valid data" in {
-
-      forAll(validDataGenerator -> "validDataItem") {
-        (dataItem: String) =>
-          val result = form.bind(Map(fieldName -> dataItem)).apply(fieldName)
-          result.value.value mustEqual dataItem
+    "bind valid data" in
+      forAll(validDataGenerator -> "validDataItem") { (dataItem: String) =>
+        val result = form.bind(Map(fieldName -> dataItem)).apply(fieldName)
+        result.value.value mustEqual dataItem
       }
-    }
 
   def mandatoryField(form: Form[?], fieldName: String, requiredError: FormError): Unit = {
 
@@ -71,4 +68,5 @@ trait FieldBehaviours extends FormSpec with ScalaCheckPropertyChecks with Genera
       result.value.value mustEqual ""
     }
   }
+
 }

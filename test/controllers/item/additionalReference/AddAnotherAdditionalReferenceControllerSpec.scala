@@ -38,15 +38,21 @@ import viewmodels.item.additionalReference.AddAnotherAdditionalReferenceViewMode
 import viewmodels.item.additionalReference.AddAnotherAdditionalReferenceViewModel.AddAnotherAdditionalReferenceViewModelProvider
 import views.html.item.additionalReference.AddAnotherAdditionalReferenceView
 
-class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherAdditionalReferenceControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
 
-  private val mode                                    = NormalMode
-  private lazy val addAnotherAdditionalReferenceRoute = routes.AddAnotherAdditionalReferenceController.onPageLoad(lrn, mode, itemIndex).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherAdditionalReferenceRoute =
+    routes.AddAnotherAdditionalReferenceController.onPageLoad(lrn, mode, itemIndex).url
 
   private val mockViewModelProvider = mock[AddAnotherAdditionalReferenceViewModelProvider]
 
@@ -61,8 +67,8 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalReferences - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalReferences)(listItem)
 
   private val viewModel = arbitrary[AddAnotherAdditionalReferenceViewModel].sample.value
@@ -106,7 +112,11 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -124,7 +134,11 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
     "must populate the view correctly on a GET when the question has previously been answered " - {
@@ -186,7 +200,9 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.item.additionalReference.index.routes.AdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, Index(listItems.length)).url
+            controllers.item.additionalReference.index.routes.AdditionalReferenceController
+              .onPageLoad(lrn, mode, itemIndex, Index(listItems.length))
+              .url
 
           val userAnswerCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswerCaptor.capture())(any())
@@ -286,4 +302,5 @@ class AddAnotherAdditionalReferenceControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -57,4 +57,5 @@ class AddConsigneeEoriNumberYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

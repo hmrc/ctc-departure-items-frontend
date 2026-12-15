@@ -38,37 +38,47 @@ class EoriTcuinFormProviderSpec extends StringFieldBehaviours with FieldBehaviou
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form = form,
-      fieldName = fieldName,
-      error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
-      length = maxEoriNumberLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form = form,
+        fieldName = fieldName,
+        error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
+        length = maxEoriNumberLength
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form = form,
-      fieldName = fieldName,
-      maxLength = maxEoriNumberLength,
-      lengthError = FormError(fieldName, maxLengthKey, Seq(maxEoriNumberLength))
+    behave.like(
+      fieldWithMaxLength(
+        form = form,
+        fieldName = fieldName,
+        maxLength = maxEoriNumberLength,
+        lengthError = FormError(fieldName, maxLengthKey, Seq(maxEoriNumberLength))
+      )
     )
 
-    behave like fieldWithMinLength(
-      form = form,
-      fieldName = fieldName,
-      minLength = minEoriTcuinLength,
-      lengthError = FormError(fieldName, minLengthKey, Seq(minEoriTcuinLength))
+    behave.like(
+      fieldWithMinLength(
+        form = form,
+        fieldName = fieldName,
+        minLength = minEoriTcuinLength,
+        lengthError = FormError(fieldName, minLengthKey, Seq(minEoriTcuinLength))
+      )
     )
 
     "must remove spaces on bound strings" in {
@@ -89,4 +99,5 @@ class EoriTcuinFormProviderSpec extends StringFieldBehaviours with FieldBehaviou
       result.get mustEqual "GB12345"
     }
   }
+
 }

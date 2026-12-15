@@ -32,23 +32,25 @@ class AdditionalReferenceViewSpec extends InputSelectViewBehaviours[AdditionalRe
   override def form: Form[AdditionalReference] = formProvider(prefix, SelectableList(values))
 
   override def applyView(form: Form[AdditionalReference]): HtmlFormat.Appendable =
-    injector.instanceOf[AdditionalReferenceView].apply(form, lrn, values, NormalMode, itemIndex, additionalReferenceIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AdditionalReferenceView]
+      .apply(form, lrn, values, NormalMode, itemIndex, additionalReferenceIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[AdditionalReference] = arbitraryAdditionalReference
+  override implicit val arbitraryT: Arbitrary[AdditionalReference] = arbitraryAdditionalReference
 
   override val prefix: String = "item.additionalReference.index.additionalReference"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028.")
+  behave.like(pageWithHint("Enter the reference name or code, like Carrier (AEO certificate number) or Y028."))
 }

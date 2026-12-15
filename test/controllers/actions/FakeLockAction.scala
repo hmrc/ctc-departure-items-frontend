@@ -28,4 +28,5 @@ class FakeLockAction extends ActionFilter[DataRequest] {
 
   override protected def executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
+
 }

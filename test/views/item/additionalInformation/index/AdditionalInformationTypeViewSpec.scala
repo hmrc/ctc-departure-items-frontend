@@ -32,23 +32,25 @@ class AdditionalInformationTypeViewSpec extends InputSelectViewBehaviours[Additi
   override def form: Form[AdditionalInformation] = formProvider(prefix, SelectableList(values))
 
   override def applyView(form: Form[AdditionalInformation]): HtmlFormat.Appendable =
-    injector.instanceOf[AdditionalInformationTypeView].apply(form, lrn, values, NormalMode, itemIndex, additionalInformationIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AdditionalInformationTypeView]
+      .apply(form, lrn, values, NormalMode, itemIndex, additionalInformationIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[AdditionalInformation] = arbitraryAdditionalInformation
+  override implicit val arbitraryT: Arbitrary[AdditionalInformation] = arbitraryAdditionalInformation
 
   override val prefix: String = "item.additionalInformation.index.additionalInformationType"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint("Enter the information name or code, like Export or 20300.")
+  behave.like(pageWithHint("Enter the information name or code, like Export or 20300."))
 }

@@ -25,8 +25,8 @@ import utils.cyaHelpers.ItemsAnswersHelper
 import javax.inject.Inject
 
 case class AddAnotherItemViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "addAnotherItem"
@@ -38,10 +38,9 @@ object AddAnotherItemViewModel {
 
   class AddAnotherItemViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers)(implicit
-      messages: Messages,
-      config: FrontendAppConfig
-    ): AddAnotherItemViewModel = {
+    def apply(
+        userAnswers: UserAnswers
+    )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherItemViewModel = {
       val helper = new ItemsAnswersHelper(userAnswers)
 
       val listItems = helper.listItems.collect {
@@ -54,5 +53,7 @@ object AddAnotherItemViewModel {
         onSubmitCall = controllers.routes.AddAnotherItemController.onSubmit(userAnswers.lrn)
       )
     }
+
   }
+
 }

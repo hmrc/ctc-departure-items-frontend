@@ -27,8 +27,8 @@ import viewmodels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherDangerousGoodsViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "item.dangerousGoods.addAnotherDangerousGoods"
@@ -40,9 +40,9 @@ object AddAnotherDangerousGoodsViewModel {
 
   class AddAnotherDangerousGoodsViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-      messages: Messages,
-      config: FrontendAppConfig
+    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
     ): AddAnotherDangerousGoodsViewModel = {
       val helper = new DangerousGoodsAnswersHelper(userAnswers, mode, itemIndex)
 
@@ -56,5 +56,7 @@ object AddAnotherDangerousGoodsViewModel {
         onSubmitCall = routes.AddAnotherDangerousGoodsController.onSubmit(userAnswers.lrn, mode, itemIndex)
       )
     }
+
   }
+
 }

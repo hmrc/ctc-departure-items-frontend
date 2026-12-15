@@ -32,22 +32,22 @@ trait UserAnswersEntryGenerators {
   self: Generators =>
 
   def generateAnswer: PartialFunction[Gettable[?], Gen[JsValue]] =
-    generateExternalAnswer orElse
-      generateItemAnswer
+    generateExternalAnswer.orElse(generateItemAnswer)
 
   private def generateExternalAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.external._
     {
-      case CustomsOfficeOfDeparturePage               => Gen.alphaNumStr.map(JsString.apply)
-      case CustomsOfficeOfDepartureInCL112Page        => arbitrary[Boolean].map(JsBoolean)
-      case TransitOperationDeclarationTypePage        => arbitrary[String](arbitraryConsignmentDeclarationType).map(Json.toJson(_))
-      case TransitOperationTIRCarnetNumberPage        => Gen.alphaNumStr.map(JsString.apply)
-      case ConsignmentUCRPage                         => Gen.alphaNumStr.map(JsString.apply)
-      case ConsignmentCountryOfDispatchPage           => arbitrary[Country].map(Json.toJson(_))
-      case ConsignmentCountryOfDestinationPage        => arbitrary[Country].map(Json.toJson(_))
-      case ApprovedOperatorPage                       => arbitrary[Boolean].map(JsBoolean)
-      case SecurityDetailsTypePage                    => arbitrary[String](arbitrarySecurityDetailsType).map(Json.toJson(_))
-      case MoreThanOneConsigneePage                   => arbitrary[JsObject]
+      case CustomsOfficeOfDeparturePage        => Gen.alphaNumStr.map(JsString.apply)
+      case CustomsOfficeOfDepartureInCL112Page => arbitrary[Boolean].map(JsBoolean)
+      case TransitOperationDeclarationTypePage =>
+        arbitrary[String](arbitraryConsignmentDeclarationType).map(Json.toJson(_))
+      case TransitOperationTIRCarnetNumberPage => Gen.alphaNumStr.map(JsString.apply)
+      case ConsignmentUCRPage                  => Gen.alphaNumStr.map(JsString.apply)
+      case ConsignmentCountryOfDispatchPage    => arbitrary[Country].map(Json.toJson(_))
+      case ConsignmentCountryOfDestinationPage => arbitrary[Country].map(Json.toJson(_))
+      case ApprovedOperatorPage                => arbitrary[Boolean].map(JsBoolean)
+      case SecurityDetailsTypePage             => arbitrary[String](arbitrarySecurityDetailsType).map(Json.toJson(_))
+      case MoreThanOneConsigneePage            => arbitrary[JsObject]
       case ConsignmentCountryOfDestinationInCL009Page => arbitrary[Boolean].map(JsBoolean)
       case AddConsignmentTransportChargesYesNoPage    => arbitrary[Boolean].map(JsBoolean)
     }
@@ -84,22 +84,19 @@ trait UserAnswersEntryGenerators {
       case AddTransportChargesYesNoPage(_)         => arbitrary[Boolean].map(JsBoolean)
       case TransportChargesMethodOfPaymentPage(_)  => arbitrary[TransportChargesMethodOfPayment].map(Json.toJson(_))
     }
-    pf orElse
-      generateDangerousGoodsAnswer orElse
-      generatePackageAnswer orElse
-      generateConsigneeAnswer orElse
-      generateSupplyChainActorAnswer orElse
-      generateDocumentsAnswer orElse
-      generateAdditionalReferenceAnswer orElse
-      generateAdditionalInformationAnswer orElse
-      generateSupplyChainActorAnswers
+    pf.orElse(generateDangerousGoodsAnswer)
+      .orElse(generatePackageAnswer)
+      .orElse(generateConsigneeAnswer)
+      .orElse(generateSupplyChainActorAnswer)
+      .orElse(generateDocumentsAnswer)
+      .orElse(generateAdditionalReferenceAnswer)
+      .orElse(generateAdditionalInformationAnswer)
+      .orElse(generateSupplyChainActorAnswers)
   }
 
   private def generateDangerousGoodsAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.item.dangerousGoods.index._
-    {
-      case UNNumberPage(_, _) => Gen.alphaNumStr.map(JsString.apply)
-    }
+    { case UNNumberPage(_, _) => Gen.alphaNumStr.map(JsString.apply) }
   }
 
   private def generatePackageAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -133,17 +130,15 @@ trait UserAnswersEntryGenerators {
 
   private def generateDocumentsAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.item.documents._
-    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = {
-      case AddAnotherDocumentPage(_) => arbitrary[Boolean].map(JsBoolean)
+    val pf: PartialFunction[Gettable[?], Gen[JsValue]] = { case AddAnotherDocumentPage(_) =>
+      arbitrary[Boolean].map(JsBoolean)
     }
-    pf orElse generateDocumentAnswer
+    pf.orElse(generateDocumentAnswer)
   }
 
   private def generateDocumentAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
     import pages.item.documents.index._
-    {
-      case DocumentPage(_, _) => arbitrary[UUID].map(Json.toJson(_))
-    }
+    { case DocumentPage(_, _) => arbitrary[UUID].map(Json.toJson(_)) }
   }
 
   private def generateAdditionalReferenceAnswer: PartialFunction[Gettable[?], Gen[JsValue]] = {
@@ -172,5 +167,6 @@ trait UserAnswersEntryGenerators {
   }
 
 }
+
 // scalastyle:on number.of.methods
 // scalastyle:on cyclomatic.complexity

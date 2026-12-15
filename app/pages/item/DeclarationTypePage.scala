@@ -47,4 +47,5 @@ case class DeclarationTypePage(itemIndex: Index) extends QuestionPage[Declaratio
       case _ =>
         super.cleanup(value, userAnswers)
     }
+
 }

@@ -38,17 +38,17 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler {
 
   private val json: String =
     s"""
-      |{
-      |    "_id" : "2e8ede47-dbfb-44ea-a1e3-6c57b1fe6fe2",
-      |    "lrn" : "$lrn",
-      |    "eoriNumber" : "GB1234567",
-      |    "isSubmitted" : "notSubmitted",
-      |    "data" : {},
-      |    "tasks" : {},
-      |    "createdAt" : "2022-09-05T15:58:44.188Z",
-      |    "lastUpdated" : "2022-09-07T10:33:23.472Z"
-      |}
-      |""".stripMargin
+       |{
+       |    "_id" : "2e8ede47-dbfb-44ea-a1e3-6c57b1fe6fe2",
+       |    "lrn" : "$lrn",
+       |    "eoriNumber" : "GB1234567",
+       |    "isSubmitted" : "notSubmitted",
+       |    "data" : {},
+       |    "tasks" : {},
+       |    "createdAt" : "2022-09-05T15:58:44.188Z",
+       |    "lastUpdated" : "2022-09-07T10:33:23.472Z"
+       |}
+       |""".stripMargin
 
   private val userAnswers = Json.parse(json).as[UserAnswers]
 
@@ -118,19 +118,17 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler {
         result mustEqual true
       }
 
-      "return false for 4xx or 5xx response" in {
-        forAll(errorResponseGen) {
-          error =>
-            server.stubFor(
-              post(urlEqualTo(url))
-                .willReturn(aResponse().withStatus(error))
-            )
+      "return false for 4xx or 5xx response" in
+        forAll(errorResponseGen) { error =>
+          server.stubFor(
+            post(urlEqualTo(url))
+              .willReturn(aResponse().withStatus(error))
+          )
 
-            val result: Boolean = await(connector.post(userAnswers))
+          val result: Boolean = await(connector.post(userAnswers))
 
-            result mustEqual false
+          result mustEqual false
         }
-      }
     }
 
     "checkLock" - {
@@ -153,17 +151,15 @@ class CacheConnectorSpec extends ItSpecBase with WireMockServerHandler {
         result mustEqual LockCheck.Locked
       }
 
-      "return LockCheckFailure for other 4xx/5xx responses" in {
+      "return LockCheckFailure for other 4xx/5xx responses" in
+        forAll(Gen.choose(400: Int, 599: Int).retryUntil(_ != LOCKED)) { errorStatus =>
+          server.stubFor(get(urlEqualTo(url)).willReturn(aResponse().withStatus(errorStatus)))
 
-        forAll(Gen.choose(400: Int, 599: Int).retryUntil(_ != LOCKED)) {
-          errorStatus =>
-            server.stubFor(get(urlEqualTo(url)).willReturn(aResponse().withStatus(errorStatus)))
+          val result: LockCheck = await(connector.checkLock(userAnswers))
 
-            val result: LockCheck = await(connector.checkLock(userAnswers))
-
-            result mustEqual LockCheck.LockCheckFailure
+          result mustEqual LockCheck.LockCheckFailure
         }
-      }
     }
   }
+
 }

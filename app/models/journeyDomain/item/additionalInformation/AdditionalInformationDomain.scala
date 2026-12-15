@@ -25,8 +25,8 @@ import pages.item.additionalInformation.index.*
 import play.api.mvc.Call
 
 case class AdditionalInformationDomain(
-  `type`: AdditionalInformation,
-  value: String
+    `type`: AdditionalInformation,
+    value: String
 )(itemIndex: Index, additionalInformationIndex: Index)
     extends JourneyDomainModel {
 
@@ -37,14 +37,21 @@ case class AdditionalInformationDomain(
       case AccessingJourney =>
         AdditionalInformationTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex)
       case CompletingJourney =>
-        controllers.item.additionalInformation.routes.AddAnotherAdditionalInformationController.onPageLoad(userAnswers.lrn, mode, itemIndex)
+        controllers.item.additionalInformation.routes.AddAnotherAdditionalInformationController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex)
     }
   }
+
 }
 
 object AdditionalInformationDomain {
 
-  def userAnswersReader(itemIndex: Index, additionalInformationIndex: Index): Read[AdditionalInformationDomain] = RichTuple2(
-    (AdditionalInformationTypePage(itemIndex, additionalInformationIndex).reader, AdditionalInformationPage(itemIndex, additionalInformationIndex).reader)
-  ).map(AdditionalInformationDomain.apply(_, _)(itemIndex, additionalInformationIndex))
+  def userAnswersReader(itemIndex: Index, additionalInformationIndex: Index): Read[AdditionalInformationDomain] =
+    RichTuple2(
+      (
+        AdditionalInformationTypePage(itemIndex, additionalInformationIndex).reader,
+        AdditionalInformationPage(itemIndex, additionalInformationIndex).reader
+      )
+    ).map(AdditionalInformationDomain.apply(_, _)(itemIndex, additionalInformationIndex))
+
 }

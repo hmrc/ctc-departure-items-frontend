@@ -27,4 +27,5 @@ class LockService @Inject() (cacheConnector: CacheConnector) {
 
   def checkLock(userAnswers: UserAnswers)(implicit hc: HeaderCarrier): Future[LockCheck] =
     cacheConnector.checkLock(userAnswers)
+
 }

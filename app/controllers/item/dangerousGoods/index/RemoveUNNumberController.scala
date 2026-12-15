@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveUNNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveUNNumberView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveUNNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,32 +54,42 @@ class RemoveUNNumberController @Inject() (
   private def addAnother(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Call =
     routes.AddAnotherDangerousGoodsController.onPageLoad(lrn, mode, itemIndex)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index): Action[AnyContent] = actions
+  def onPageLoad(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      dangerousGoodsIndex: Index
+  ): Action[AnyContent] = actions
     .requireIndex(lrn, DangerousGoodsSection(itemIndex, dangerousGoodsIndex), addAnother(lrn, mode, itemIndex))
-    .andThen(getMandatoryPage(UNNumberPage(itemIndex, dangerousGoodsIndex))) {
-      implicit request =>
-        Ok(view(form, lrn, mode, itemIndex, dangerousGoodsIndex, request.arg))
+    .andThen(getMandatoryPage(UNNumberPage(itemIndex, dangerousGoodsIndex))) { implicit request =>
+      Ok(view(form, lrn, mode, itemIndex, dangerousGoodsIndex, request.arg))
     }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index): Action[AnyContent] = actions
+  def onSubmit(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      dangerousGoodsIndex: Index
+  ): Action[AnyContent] = actions
     .requireIndex(lrn, DangerousGoodsSection(itemIndex, dangerousGoodsIndex), addAnother(lrn, mode, itemIndex))
     .andThen(getMandatoryPage(UNNumberPage(itemIndex, dangerousGoodsIndex)))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, dangerousGoodsIndex, request.arg))),
-            {
-              case true =>
-                DangerousGoodsSection(itemIndex, dangerousGoodsIndex)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn, mode, itemIndex))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, dangerousGoodsIndex, request.arg))),
+          {
+            case true =>
+              DangerousGoodsSection(itemIndex, dangerousGoodsIndex)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn, mode, itemIndex))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
+          }
+        )
     }
+
 }

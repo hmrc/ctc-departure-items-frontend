@@ -23,11 +23,16 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class TransportChargesMethodOfPaymentService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class TransportChargesMethodOfPaymentService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
-  def getTransportChargesMethodOfPaymentTypes()(implicit hc: HeaderCarrier): Future[Seq[TransportChargesMethodOfPayment]] =
+  def getTransportChargesMethodOfPaymentTypes()(
+      implicit hc: HeaderCarrier
+  ): Future[Seq[TransportChargesMethodOfPayment]] =
     referenceDataConnector
       .getTransportChargesMethodOfPaymentTypes()
       .map(_.resolve())
       .map(_.toSeq)
+
 }

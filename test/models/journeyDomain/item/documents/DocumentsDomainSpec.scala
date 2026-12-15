@@ -46,9 +46,8 @@ class DocumentsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with 
         val numberOfDocuments = Gen.choose(1, frontendAppConfig.maxTransportDocuments).sample.value
 
         val userAnswers = (0 until numberOfDocuments)
-          .foldLeft(emptyUserAnswers) {
-            case (updatedUserAnswers, index) =>
-              arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
+          .foldLeft(emptyUserAnswers) { case (updatedUserAnswers, index) =>
+            arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
           }
           .setValue(AddAnotherDocumentPage(itemIndex), false)
 
@@ -61,9 +60,8 @@ class DocumentsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with 
       "when no value set for AddAnotherDocumentPage" in {
         val numberOfDocuments = Gen.choose(1, frontendAppConfig.maxTransportDocuments).sample.value
 
-        val userAnswers = (0 until numberOfDocuments).foldLeft(emptyUserAnswers) {
-          case (updatedUserAnswers, index) =>
-            arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
+        val userAnswers = (0 until numberOfDocuments).foldLeft(emptyUserAnswers) { case (updatedUserAnswers, index) =>
+          arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
         }
 
         val result = DocumentsDomain.userAnswersReader(itemIndex).apply(Nil).run(userAnswers)
@@ -78,9 +76,8 @@ class DocumentsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with 
         val numberOfDocuments = Gen.choose(1, frontendAppConfig.maxTransportDocuments).sample.value
 
         val userAnswers = (0 until numberOfDocuments)
-          .foldLeft(emptyUserAnswers) {
-            case (updatedUserAnswers, index) =>
-              arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
+          .foldLeft(emptyUserAnswers) { case (updatedUserAnswers, index) =>
+            arbitraryDocumentAnswers(updatedUserAnswers, itemIndex, Index(index)).sample.value
           }
           .setValue(AddAnotherDocumentPage(itemIndex), true)
 
@@ -91,4 +88,5 @@ class DocumentsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with 
       }
     }
   }
+
 }

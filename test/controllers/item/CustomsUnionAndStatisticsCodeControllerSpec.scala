@@ -37,11 +37,14 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
   private val prefix = "item.customsUnionAndStatisticsCode"
 
-  private val formProvider                            = new CUSCodeFormProvider()
-  private val form                                    = formProvider(prefix)
-  private val mode                                    = NormalMode
-  private lazy val customsUnionAndStatisticsCodeRoute = routes.CustomsUnionAndStatisticsCodeController.onPageLoad(lrn, mode, itemIndex).url
-  private val cusCodeServiceMock: CUSCodeService      = mock[CUSCodeService]
+  private val formProvider = new CUSCodeFormProvider()
+  private val form         = formProvider(prefix)
+  private val mode         = NormalMode
+
+  private lazy val customsUnionAndStatisticsCodeRoute =
+    routes.CustomsUnionAndStatisticsCodeController.onPageLoad(lrn, mode, itemIndex).url
+
+  private val cusCodeServiceMock: CUSCodeService = mock[CUSCodeService]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -112,7 +115,8 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
       val invalidAnswer = ""
 
-      val request    = FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", invalidAnswer))
+      val request =
+        FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", invalidAnswer))
       val filledForm = form.bind(Map("value" -> invalidAnswer))
 
       val result = route(app, request).value
@@ -133,8 +137,10 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
 
       val unknownAnswer = "1234567-8"
 
-      val request    = FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
-      val filledForm = form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
+      val request =
+        FakeRequest(POST, customsUnionAndStatisticsCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
+      val filledForm =
+        form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
 
       val result = route(app, request).value
 
@@ -173,4 +179,5 @@ class CustomsUnionAndStatisticsCodeControllerSpec extends SpecBase with AppWithD
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

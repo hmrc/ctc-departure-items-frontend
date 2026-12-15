@@ -35,108 +35,101 @@ class PackageTypePageSpec extends PageBehaviours {
 
       "when value changes" - {
         "must clean up subsequent pages" - {
-          "when unpackedPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) {
-              value =>
-                forAll(arbitrary[PackageType].retryUntil(_ != value), Gen.posNum[Int].sample.value, arbitrary[String]) {
-                  (differentValue, quantity, shippingMark) =>
-                    val userAnswers = emptyUserAnswers
-                      .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                      .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
-                      .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                      .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when unpackedPackage Type" in
+            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) { value =>
+              forAll(arbitrary[PackageType].retryUntil(_ != value), Gen.posNum[Int].sample.value, arbitrary[String]) {
+                (differentValue, quantity, shippingMark) =>
+                  val userAnswers = emptyUserAnswers
+                    .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                    .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
+                    .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+                    .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                    val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
+                  val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
 
-                    result.get(NumberOfPackagesPage(itemIndex, packageIndex)) mustNot be(defined)
-                    result.get(AddShippingMarkYesNoPage(itemIndex, packageIndex)) mustNot be(defined)
-                    result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
-                }
+                  result.get(NumberOfPackagesPage(itemIndex, packageIndex)) mustNot be(defined)
+                  result.get(AddShippingMarkYesNoPage(itemIndex, packageIndex)) mustNot be(defined)
+                  result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
+              }
             }
-          }
 
-          "when bulkPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) {
-              value =>
-                forAll(arbitrary[PackageType].retryUntil(_ != value), arbitrary[String]) {
-                  (differentValue, shippingMark) =>
-                    val userAnswers = emptyUserAnswers
-                      .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                      .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                      .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when bulkPackage Type" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) { value =>
+              forAll(arbitrary[PackageType].retryUntil(_ != value), arbitrary[String]) {
+                (differentValue, shippingMark) =>
+                  val userAnswers = emptyUserAnswers
+                    .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                    .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+                    .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                    val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
+                  val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
 
-                    result.get(AddShippingMarkYesNoPage(itemIndex, packageIndex)) mustNot be(defined)
-                    result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
-                }
+                  result.get(AddShippingMarkYesNoPage(itemIndex, packageIndex)) mustNot be(defined)
+                  result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
+              }
             }
-          }
 
-          "when otherPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) {
-              value =>
-                forAll(arbitrary[PackageType].retryUntil(_ != value), arbitrary[String]) {
-                  (differentValue, shippingMark) =>
-                    val userAnswers = emptyUserAnswers
-                      .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                      .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when otherPackage Type" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) { value =>
+              forAll(arbitrary[PackageType].retryUntil(_ != value), arbitrary[String]) {
+                (differentValue, shippingMark) =>
+                  val userAnswers = emptyUserAnswers
+                    .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                    .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                    val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
+                  val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), differentValue)
 
-                    result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
-                }
+                  result.get(ShippingMarkPage(itemIndex, packageIndex)) mustNot be(defined)
+              }
             }
-          }
         }
       }
 
       "when value has not changed" - {
         "must not clean up subsequent page" - {
-          "when unpackedPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), Gen.posNum[Int].sample.value, arbitrary[String]) {
-              (value, quantity, shippingMark) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                  .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
-                  .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                  .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when unpackedPackage Type" in
+            forAll(
+              arbitrary[PackageType](arbitraryUnpackedPackageType),
+              Gen.posNum[Int].sample.value,
+              arbitrary[String]
+            ) { (value, quantity, shippingMark) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
+                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
+              val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
 
-                result.get(NumberOfPackagesPage(itemIndex, packageIndex)) mustBe defined
-                result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
+              result.get(NumberOfPackagesPage(itemIndex, packageIndex)) mustBe defined
+              result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
             }
-          }
 
-          "when bulkPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType), arbitrary[String]) {
-              (value, shippingMark) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                  .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                  .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when bulkPackage Type" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType), arbitrary[String]) { (value, shippingMark) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
+              val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
 
-                result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
+              result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
             }
-          }
 
-          "when otherPackage Type" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType), arbitrary[String]) {
-              (value, shippingMark) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), value)
-                  .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+          "when otherPackage Type" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType), arbitrary[String]) { (value, shippingMark) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), value)
+                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-                val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
+              val result = userAnswers.setValue(PackageTypePage(itemIndex, packageIndex), value)
 
-                result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
+              result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
             }
-          }
         }
       }
     }
   }
+
 }

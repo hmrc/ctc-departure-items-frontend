@@ -29,7 +29,7 @@ import scala.concurrent.Future
 
 class LockActionSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  final private val mockLockService = mock[LockService]
+  private final val mockLockService = mock[LockService]
 
   val dataRequest: DataRequest[AnyContent] = DataRequest(fakeRequest, eoriNumber, emptyUserAnswers)
 

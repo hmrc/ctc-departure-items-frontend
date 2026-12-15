@@ -31,22 +31,19 @@ class GrossWeightPageSpec extends PageBehaviours {
 
     "clean up" - {
       "when value is greater than 0" - {
-        "must clean up net weight page" in {
-          forAll(arbitrary[BigDecimal]) {
-            value =>
-              forAll(arbitrary[BigDecimal].retryUntil(_ != value), arbitrary[BigDecimal]) {
-                (differentValue, netWeight) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(GrossWeightPage(itemIndex), value)
-                    .setValue(NetWeightPage(itemIndex), netWeight)
+        "must clean up net weight page" in
+          forAll(arbitrary[BigDecimal]) { value =>
+            forAll(arbitrary[BigDecimal].retryUntil(_ != value), arbitrary[BigDecimal]) { (differentValue, netWeight) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(GrossWeightPage(itemIndex), value)
+                .setValue(NetWeightPage(itemIndex), netWeight)
 
-                  val result = userAnswers.setValue(GrossWeightPage(itemIndex), differentValue)
+              val result = userAnswers.setValue(GrossWeightPage(itemIndex), differentValue)
 
-                  result.get(NetWeightPage(itemIndex)) mustNot be(defined)
-              }
+              result.get(NetWeightPage(itemIndex)) mustNot be(defined)
+            }
 
           }
-        }
 
         "must clean up GrossWeightBeforeYouContinuePage" in {
           val userAnswers = emptyUserAnswers.setValue(GrossWeightBeforeYouContinuePage(itemIndex), true)
@@ -58,22 +55,19 @@ class GrossWeightPageSpec extends PageBehaviours {
       }
 
       "when value has not changed" - {
-        "must not clean up net weight page" in {
-          forAll(arbitrary[BigDecimal]) {
-            value =>
-              forAll(arbitrary[BigDecimal]) {
-                netWeight =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(GrossWeightPage(itemIndex), value)
-                    .setValue(NetWeightPage(itemIndex), netWeight)
+        "must not clean up net weight page" in
+          forAll(arbitrary[BigDecimal]) { value =>
+            forAll(arbitrary[BigDecimal]) { netWeight =>
+              val userAnswers = emptyUserAnswers
+                .setValue(GrossWeightPage(itemIndex), value)
+                .setValue(NetWeightPage(itemIndex), netWeight)
 
-                  val result = userAnswers.setValue(GrossWeightPage(itemIndex), value)
+              val result = userAnswers.setValue(GrossWeightPage(itemIndex), value)
 
-                  result.get(NetWeightPage(itemIndex)) mustBe defined
-              }
+              result.get(NetWeightPage(itemIndex)) mustBe defined
+            }
 
           }
-        }
       }
 
       "when value is 0" - {
@@ -87,4 +81,5 @@ class GrossWeightPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

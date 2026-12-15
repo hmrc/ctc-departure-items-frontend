@@ -31,4 +31,5 @@ case class AddAnotherPackagePage(itemIndex: Index) extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherPackageController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

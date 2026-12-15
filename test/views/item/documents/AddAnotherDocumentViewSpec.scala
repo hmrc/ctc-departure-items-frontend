@@ -32,9 +32,13 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
   private def formProvider(viewModel: AddAnotherDocumentViewModel) =
     new AddAnotherFormProvider()(viewModel.prefix, viewModel.allowMore)
 
-  private val viewModel            = arbitrary[AddAnotherDocumentViewModel].sample.value
-  private val notMaxedOutViewModel = viewModel.copy(listItems = listItems, consignmentLevelDocumentsListItems = Nil, allowMoreDocuments = true)
-  private val maxedOutViewModel    = viewModel.copy(listItems = maxedOutListItems, consignmentLevelDocumentsListItems = Nil, allowMoreDocuments = false)
+  private val viewModel = arbitrary[AddAnotherDocumentViewModel].sample.value
+
+  private val notMaxedOutViewModel =
+    viewModel.copy(listItems = listItems, consignmentLevelDocumentsListItems = Nil, allowMoreDocuments = true)
+
+  private val maxedOutViewModel =
+    viewModel.copy(listItems = maxedOutListItems, consignmentLevelDocumentsListItems = Nil, allowMoreDocuments = false)
 
   override def form: Form[Boolean] = formProvider(notMaxedOutViewModel)
 
@@ -46,19 +50,23 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
   override def applyMaxedOutView: HtmlFormat.Appendable =
     injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(formProvider(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(fakeRequest, messages, frontendAppConfig)
+      .apply(formProvider(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
   override val prefix: String = "item.documents.addAnotherDocument"
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Documents")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Documents"))
 
-  behave like pageWithMoreItemsAllowed(notMaxedOutViewModel.count)()
+  behave.like(pageWithMoreItemsAllowed(notMaxedOutViewModel.count)())
 
-  behave like pageWithItemsMaxedOut(maxedOutViewModel.count)
+  behave.like(pageWithItemsMaxedOut(maxedOutViewModel.count))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
   "when cannot attach any more documents to item" - {
     val viewModel = notMaxedOutViewModel.copy(allowMoreDocuments = false)
@@ -67,9 +75,15 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
       .apply(formProvider(viewModel), lrn, viewModel, itemIndex)(fakeRequest, messages, frontendAppConfig)
     val doc = parseView(view)
 
-    behave like pageWithoutRadioItems(doc)
+    behave.like(pageWithoutRadioItems(doc))
 
-    behave like pageWithContent(doc = doc, tag = "p", expectedText = "You cannot attach any more documents. To attach another, you need to remove one first.")
+    behave.like(
+      pageWithContent(
+        doc = doc,
+        tag = "p",
+        expectedText = "You cannot attach any more documents. To attach another, you need to remove one first."
+      )
+    )
   }
 
   "when there are consignment level documents" - {
@@ -77,22 +91,31 @@ class AddAnotherDocumentViewSpec extends ListWithActionsViewBehaviours {
 
     val view = injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(form, lrn, viewModel.copy(listItems = Nil, consignmentLevelDocumentsListItems = listItems), itemIndex)(fakeRequest, messages, frontendAppConfig)
+      .apply(form, lrn, viewModel.copy(listItems = Nil, consignmentLevelDocumentsListItems = listItems), itemIndex)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
     val doc = parseView(view)
 
-    behave like pageWithListWithActions(doc, listItems)
+    behave.like(pageWithListWithActions(doc, listItems))
 
-    behave like pageWithContent(doc, "p", "You attached the documents above in your Documents section.")
+    behave.like(pageWithContent(doc, "p", "You attached the documents above in your Documents section."))
   }
 
   "when there are no consignment level documents" - {
     val view = injector
       .instanceOf[AddAnotherDocumentView]
-      .apply(form, lrn, viewModel.copy(consignmentLevelDocumentsListItems = Nil), itemIndex)(fakeRequest, messages, frontendAppConfig)
+      .apply(form, lrn, viewModel.copy(consignmentLevelDocumentsListItems = Nil), itemIndex)(
+        fakeRequest,
+        messages,
+        frontendAppConfig
+      )
 
     val doc = parseView(view)
 
-    behave like pageWithoutContent(doc, "p", "You attached the documents above in your Documents section.")
+    behave.like(pageWithoutContent(doc, "p", "You attached the documents above in your Documents section."))
   }
+
 }

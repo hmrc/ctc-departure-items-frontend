@@ -29,20 +29,22 @@ class AddDocumentsYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addDocumentsYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Documents")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This is to provide handling instructions or information, like packing lists or insurance details, for the item."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is to provide handling instructions or information, like packing lists or insurance details, for the item."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

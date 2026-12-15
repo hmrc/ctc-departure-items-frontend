@@ -33,4 +33,5 @@ case class DocumentPage(itemIndex: Index, documentIndex: Index) extends Question
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.DocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex, documentIndex))
+
 }

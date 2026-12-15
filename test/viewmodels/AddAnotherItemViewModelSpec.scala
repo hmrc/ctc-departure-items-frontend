@@ -23,7 +23,11 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewmodels.AddAnotherItemViewModel.AddAnotherItemViewModelProvider
 
-class AddAnotherItemViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherItemViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
@@ -42,20 +46,19 @@ class AddAnotherItemViewModelSpec extends SpecBase with AppWithDefaultMockFixtur
     "when there are multiple items" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(Gen.choose(2, frontendAppConfig.maxItems)) {
-        numberOfItems =>
-          val userAnswers = (0 until numberOfItems).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryItemAnswers(acc, Index(i)).sample.value
-          }
+      forAll(Gen.choose(2, frontendAppConfig.maxItems)) { numberOfItems =>
+        val userAnswers = (0 until numberOfItems).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryItemAnswers(acc, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherItemViewModelProvider()(userAnswers)
-          result.listItems.length mustEqual numberOfItems
-          result.title mustEqual s"You have added ${formatter.format(numberOfItems)} items"
-          result.heading mustEqual s"You have added ${formatter.format(numberOfItems)} items"
-          result.legend mustEqual "Do you want to add another item?"
-          result.maxLimitLabel mustEqual "You cannot add any more items. To add another, you need to remove one first."
+        val result = new AddAnotherItemViewModelProvider()(userAnswers)
+        result.listItems.length mustEqual numberOfItems
+        result.title mustEqual s"You have added ${formatter.format(numberOfItems)} items"
+        result.heading mustEqual s"You have added ${formatter.format(numberOfItems)} items"
+        result.legend mustEqual "Do you want to add another item?"
+        result.maxLimitLabel mustEqual "You cannot add any more items. To add another, you need to remove one first."
       }
     }
   }
+
 }

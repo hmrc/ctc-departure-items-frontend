@@ -48,7 +48,9 @@ class CountryOfDestinationControllerSpec extends SpecBase with AppWithDefaultMoc
   private val mode         = NormalMode
 
   private val mockCountriesService: CountriesService = mock[CountriesService]
-  private lazy val itemCountryOfDestinationRoute     = routes.CountryOfDestinationController.onPageLoad(lrn, mode, itemIndex).url
+
+  private lazy val itemCountryOfDestinationRoute =
+    routes.CountryOfDestinationController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -200,4 +202,5 @@ class CountryOfDestinationControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

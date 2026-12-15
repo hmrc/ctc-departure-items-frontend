@@ -24,59 +24,70 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.item.AddAdditionalReferenceYesNoPage
-import pages.item.additionalReference.index.{AddAdditionalReferenceNumberYesNoPage, AdditionalReferenceNumberPage, AdditionalReferencePage}
+import pages.item.additionalReference.index.{
+  AddAdditionalReferenceNumberYesNoPage,
+  AdditionalReferenceNumberPage,
+  AdditionalReferencePage
+}
 import viewmodels.ListItem
 
-class AdditionalReferenceAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AdditionalReferenceAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "AdditionalReferenceAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
-
-              val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode, itemIndex)
-              helper.listItems mustEqual Nil
-          }
-        }
-      }
-
-      "when user answers populated with complete additional references" in {
-        forAll(arbitrary[Mode], Gen.alphaNumStr) {
-          (mode, additionalReferenceNumber) =>
-            val c651OrC658Document    = arbitraryC651OrC658AdditionalReference.arbitrary.sample.value
-            val nonC658OrC658Document = arbitraryNonC651OrC658AdditionalReference.arbitrary.sample.value
-
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
             val userAnswers = emptyUserAnswers
-              .setValue(AddAdditionalReferenceYesNoPage(itemIndex), true)
-              .setValue(AdditionalReferencePage(itemIndex, Index(0)), c651OrC658Document)
-              .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), additionalReferenceNumber)
-              .setValue(AdditionalReferencePage(itemIndex, Index(1)), nonC658OrC658Document)
-              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), false)
 
             val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode, itemIndex)
-            helper.listItems mustEqual Seq(
-              Right(
-                ListItem(
-                  name = s"${c651OrC658Document.toString} - $additionalReferenceNumber",
-                  changeUrl = routes.AdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
-                  removeUrl = Some(routes.RemoveAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
+            helper.listItems mustEqual Nil
+          }
+      }
+
+      "when user answers populated with complete additional references" in
+        forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, additionalReferenceNumber) =>
+          val c651OrC658Document    = arbitraryC651OrC658AdditionalReference.arbitrary.sample.value
+          val nonC658OrC658Document = arbitraryNonC651OrC658AdditionalReference.arbitrary.sample.value
+
+          val userAnswers = emptyUserAnswers
+            .setValue(AddAdditionalReferenceYesNoPage(itemIndex), true)
+            .setValue(AdditionalReferencePage(itemIndex, Index(0)), c651OrC658Document)
+            .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), additionalReferenceNumber)
+            .setValue(AdditionalReferencePage(itemIndex, Index(1)), nonC658OrC658Document)
+            .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), false)
+
+          val helper = new AdditionalReferenceAnswersHelper(userAnswers, mode, itemIndex)
+          helper.listItems mustEqual Seq(
+            Right(
+              ListItem(
+                name = s"${c651OrC658Document.toString} - $additionalReferenceNumber",
+                changeUrl =
+                  routes.AdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
+                removeUrl = Some(
+                  routes.RemoveAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url
                 )
-              ),
-              Right(
-                ListItem(
-                  name = nonC658OrC658Document.toString,
-                  changeUrl = routes.AdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
-                  removeUrl = Some(routes.RemoveAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
+              )
+            ),
+            Right(
+              ListItem(
+                name = nonC658OrC658Document.toString,
+                changeUrl =
+                  routes.AdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
+                removeUrl = Some(
+                  routes.RemoveAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url
                 )
               )
             )
+          )
         }
-      }
     }
   }
+
 }

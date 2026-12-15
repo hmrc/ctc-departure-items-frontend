@@ -35,14 +35,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TransportEquipmentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: EquipmentFormProvider,
-  service: TransportEquipmentService,
-  val controllerComponents: MessagesControllerComponents,
-  view: TransportEquipmentView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: EquipmentFormProvider,
+    service: TransportEquipmentService,
+    val controllerComponents: MessagesControllerComponents,
+    view: TransportEquipmentView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -50,8 +50,8 @@ class TransportEquipmentController @Inject() (
 
   private val prefix: String = "item.transportEquipment"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val transportEquipmentList = service.getTransportEquipments(request.userAnswers)
       val form                   = formProvider(prefix, transportEquipmentList)
       val preparedForm = request.userAnswers.get(TransportEquipmentPage(itemIndex)) match {
@@ -63,19 +63,25 @@ class TransportEquipmentController @Inject() (
           }
       }
       Ok(view(preparedForm, lrn, transportEquipmentList.values, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val transportEquipmentList = service.getTransportEquipments(request.userAnswers)
       val form                   = formProvider(prefix, transportEquipmentList)
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, transportEquipmentList.values, mode, itemIndex))),
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, transportEquipmentList.values, mode, itemIndex))),
           value =>
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-            TransportEquipmentPage(itemIndex).writeToUserAnswers(value.uuid).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            TransportEquipmentPage(itemIndex)
+              .writeToUserAnswers(value.uuid)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
         )
-  }
+    }
+
 }

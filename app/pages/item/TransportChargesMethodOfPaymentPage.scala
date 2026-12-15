@@ -32,4 +32,5 @@ case class TransportChargesMethodOfPaymentPage(itemIndex: Index) extends Questio
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.TransportChargesMethodOfPaymentController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

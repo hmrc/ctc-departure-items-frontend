@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveDocumentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveDocumentView,
-  service: DocumentsService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveDocumentView,
+    service: DocumentsService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -52,25 +52,27 @@ class RemoveDocumentController @Inject() (
   private def addAnother(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Call =
     routes.AddAnotherDocumentController.onPageLoad(lrn, mode, itemIndex)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, DocumentSection(itemIndex, documentIndex), addAnother(lrn, mode, itemIndex)) {
-      implicit request =>
-        service.getDocument(request.userAnswers, itemIndex, documentIndex) match {
-          case Some(document) => Ok(view(form, lrn, mode, itemIndex, documentIndex, document))
-          case None           => Redirect(addAnother(lrn, mode, itemIndex))
-        }
-    }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, DocumentSection(itemIndex, documentIndex), addAnother(lrn, mode, itemIndex)) {
+        implicit request =>
+          service.getDocument(request.userAnswers, itemIndex, documentIndex) match {
+            case Some(document) => Ok(view(form, lrn, mode, itemIndex, documentIndex, document))
+            case None           => Redirect(addAnother(lrn, mode, itemIndex))
+          }
+      }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, DocumentSection(itemIndex, documentIndex), addAnother(lrn, mode, itemIndex))
-    .async {
-      implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, DocumentSection(itemIndex, documentIndex), addAnother(lrn, mode, itemIndex))
+      .async { implicit request =>
         service.getDocument(request.userAnswers, itemIndex, documentIndex) match {
           case Some(document) =>
             form
               .bindFromRequest()
               .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, documentIndex, document))),
+                formWithErrors =>
+                  Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, documentIndex, document))),
                 {
                   case true =>
                     DocumentSection(itemIndex, documentIndex)
@@ -85,5 +87,6 @@ class RemoveDocumentController @Inject() (
           case None =>
             Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
         }
-    }
+      }
+
 }

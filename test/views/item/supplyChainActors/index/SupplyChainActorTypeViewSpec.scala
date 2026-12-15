@@ -30,7 +30,9 @@ class SupplyChainActorTypeViewSpec extends EnumerableViewBehaviours[SupplyChainA
   override def form: Form[SupplyChainActorType] = new EnumerableFormProvider()(prefix, values)
 
   override def applyView(form: Form[SupplyChainActorType]): HtmlFormat.Appendable =
-    injector.instanceOf[SupplyChainActorTypeView].apply(form, lrn, values, NormalMode, itemIndex, actorIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[SupplyChainActorTypeView]
+      .apply(form, lrn, values, NormalMode, itemIndex, actorIndex)(fakeRequest, messages)
 
   override val prefix: String = "item.supplyChainActors.index.supplyChainActorType"
 
@@ -42,15 +44,15 @@ class SupplyChainActorTypeViewSpec extends EnumerableViewBehaviours[SupplyChainA
     SupplyChainActorType("WH", "Warehouse Keeper")
   )
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Supply chain actor"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

@@ -25,58 +25,51 @@ class SupplyChainActorTypeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "SupplyChainActorType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val supplyChainActorType = SupplyChainActorType(code, description)
-          Json.toJson(supplyChainActorType) mustEqual Json.parse(s"""
-                                                            |{
-                                                            |  "role": "$code",
-                                                            |  "description": "$description"
-                                                            |}
-                                                            |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val supplyChainActorType = SupplyChainActorType(code, description)
+        Json.toJson(supplyChainActorType) mustEqual Json.parse(s"""
+                                                                  |{
+                                                                  |  "role": "$code",
+                                                                  |  "description": "$description"
+                                                                  |}
+                                                                  |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[SupplyChainActorType] = SupplyChainActorType.reads
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val supplyChainActorType = SupplyChainActorType(code, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[SupplyChainActorType] mustEqual supplyChainActorType
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val supplyChainActorType = SupplyChainActorType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SupplyChainActorType] mustEqual supplyChainActorType
         }
       }
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val supplyChainActorType = SupplyChainActorType(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "role": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[SupplyChainActorType] mustEqual supplyChainActorType
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val supplyChainActorType = SupplyChainActorType(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "role": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[SupplyChainActorType] mustEqual supplyChainActorType
         }
-      }
     }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val supplyChainActorType = SupplyChainActorType(code, description)
-          supplyChainActorType.toString mustEqual s"$description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val supplyChainActorType = SupplyChainActorType(code, description)
+        supplyChainActorType.toString mustEqual s"$description"
       }
-    }
 
     "when description contains raw HTML" in {
       val supplyChainActorType = SupplyChainActorType("3", "one &amp; two")

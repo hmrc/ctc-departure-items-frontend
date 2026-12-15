@@ -40,4 +40,5 @@ case class AddAdditionalReferenceYesNoPage(itemIndex: Index) extends QuestionPag
       case Some(false) => userAnswers.remove(AdditionalReferencesSection(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

@@ -32,11 +32,13 @@ import views.html.item.dangerousGoods.index.RemoveUNNumberView
 
 class RemoveUNNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val UNNumber                 = nonEmptyString.sample.value
-  private val formProvider             = new YesNoFormProvider()
-  private val form                     = formProvider("item.dangerousGoods.index.removeUNNumber", UNNumber)
-  private val mode                     = NormalMode
-  private lazy val removeUNNumberRoute = routes.RemoveUNNumberController.onPageLoad(lrn, mode, itemIndex, dangerousGoodsIndex).url
+  private val UNNumber     = nonEmptyString.sample.value
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.dangerousGoods.index.removeUNNumber", UNNumber)
+  private val mode         = NormalMode
+
+  private lazy val removeUNNumberRoute =
+    routes.RemoveUNNumberController.onPageLoad(lrn, mode, itemIndex, dangerousGoodsIndex).url
 
   "RemoveUNNumber Controller" - {
 
@@ -172,4 +174,5 @@ class RemoveUNNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       }
     }
   }
+
 }

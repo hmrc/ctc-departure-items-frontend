@@ -36,4 +36,5 @@ class CommodityCodeFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

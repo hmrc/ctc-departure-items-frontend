@@ -22,7 +22,7 @@ import pages.sections.Section
 import pages.sections.dangerousGoods.DangerousGoodsListSection
 
 case class DangerousGoodsListDomain(
-  value: Seq[DangerousGoodsDomain]
+    value: Seq[DangerousGoodsDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -42,4 +42,5 @@ object DangerousGoodsListDomain {
 
     dangerousGoodsListReader.map(DangerousGoodsListDomain(_)(itemIndex))
   }
+
 }

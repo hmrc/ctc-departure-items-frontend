@@ -29,33 +29,37 @@ class AdditionalInformationDomainSpec extends SpecBase with ScalaCheckPropertyCh
 
     "can be read from user answers" - {
 
-      "when all questions answered" in {
-        forAll(arbitrary[AdditionalInformation], nonEmptyString) {
-          (`type`, value) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
-              .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), value)
+      "when all questions answered" in
+        forAll(arbitrary[AdditionalInformation], nonEmptyString) { (`type`, value) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
+            .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), value)
 
-            val expectedResult = AdditionalInformationDomain(
-              `type` = `type`,
-              value = value
-            )(itemIndex, additionalInformationIndex)
+          val expectedResult = AdditionalInformationDomain(
+            `type` = `type`,
+            value = value
+          )(itemIndex, additionalInformationIndex)
 
-            val result = AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil).run(userAnswers)
+          val result = AdditionalInformationDomain
+            .userAnswersReader(itemIndex, additionalInformationIndex)
+            .apply(Nil)
+            .run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
-              AdditionalInformationPage(itemIndex, additionalInformationIndex)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+            AdditionalInformationPage(itemIndex, additionalInformationIndex)
+          )
         }
-      }
     }
 
     "can not be read from user answers" - {
 
       "when additional information type unanswered" in {
-        val result = AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil).run(emptyUserAnswers)
+        val result = AdditionalInformationDomain
+          .userAnswersReader(itemIndex, additionalInformationIndex)
+          .apply(Nil)
+          .run(emptyUserAnswers)
 
         result.left.value.page mustEqual AdditionalInformationTypePage(itemIndex, additionalInformationIndex)
         result.left.value.pages mustEqual Seq(
@@ -63,21 +67,23 @@ class AdditionalInformationDomainSpec extends SpecBase with ScalaCheckPropertyCh
         )
       }
 
-      "when additional information value unanswered" in {
-        forAll(arbitrary[AdditionalInformation]) {
-          `type` =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
+      "when additional information value unanswered" in
+        forAll(arbitrary[AdditionalInformation]) { `type` =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
 
-            val result = AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil).run(userAnswers)
+          val result = AdditionalInformationDomain
+            .userAnswersReader(itemIndex, additionalInformationIndex)
+            .apply(Nil)
+            .run(userAnswers)
 
-            result.left.value.page mustEqual AdditionalInformationPage(itemIndex, additionalInformationIndex)
-            result.left.value.pages mustEqual Seq(
-              AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
-              AdditionalInformationPage(itemIndex, additionalInformationIndex)
-            )
+          result.left.value.page mustEqual AdditionalInformationPage(itemIndex, additionalInformationIndex)
+          result.left.value.pages mustEqual Seq(
+            AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+            AdditionalInformationPage(itemIndex, additionalInformationIndex)
+          )
         }
-      }
     }
   }
+
 }

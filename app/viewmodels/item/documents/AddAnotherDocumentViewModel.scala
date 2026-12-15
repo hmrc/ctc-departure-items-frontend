@@ -28,10 +28,10 @@ import viewmodels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherDocumentViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call,
-  consignmentLevelDocumentsListItems: Seq[ListItem],
-  allowMoreDocuments: Boolean
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call,
+    consignmentLevelDocumentsListItems: Seq[ListItem],
+    allowMoreDocuments: Boolean
 ) extends AddAnotherViewModel {
 
   override def count: Int = super.count + consignmentLevelDocumentsListItems.length
@@ -48,9 +48,9 @@ object AddAnotherDocumentViewModel {
   class AddAnotherDocumentViewModelProvider @Inject() (documentsService: DocumentsService) {
 
     def apply(
-      userAnswers: UserAnswers,
-      mode: Mode,
-      itemIndex: Index
+        userAnswers: UserAnswers,
+        mode: Mode,
+        itemIndex: Index
     )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherDocumentViewModel = {
       val helper = new DocumentAnswersHelper(documentsService)(userAnswers, mode, itemIndex)
 
@@ -68,5 +68,7 @@ object AddAnotherDocumentViewModel {
         allowMoreDocuments = !itemLevelDocuments.cannotAddAnyMore
       )
     }
+
   }
+
 }

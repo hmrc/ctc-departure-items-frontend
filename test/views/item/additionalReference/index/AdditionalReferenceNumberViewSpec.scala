@@ -35,28 +35,33 @@ class AdditionalReferenceNumberViewSpec extends InputTextViewBehaviours[String] 
 
   private val formProvider = new AdditionalReferenceNumberFormProvider()
 
-  override def form: Form[String] = formProvider(prefix, viewModel.otherAdditionalReferenceNumbers, isDocumentInCL234 = false)
+  override def form: Form[String] =
+    formProvider(prefix, viewModel.otherAdditionalReferenceNumbers, isDocumentInCL234 = false)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector
       .instanceOf[AdditionalReferenceNumberView]
-      .apply(form, lrn, NormalMode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(fakeRequest, messages)
+      .apply(form, lrn, NormalMode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(
+        fakeRequest,
+        messages
+      )
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint(s"This can be up to $maxAdditionalReferenceNumLength characters long.")
+  behave.like(pageWithHint(s"This can be up to $maxAdditionalReferenceNumLength characters long."))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  private val content = "You need to enter a reference number as you have already added this type of additional reference."
+  private val content =
+    "You need to enter a reference number as you have already added this type of additional reference."
 
   "when reference number required" - {
     "must render paragraph" - {
@@ -66,10 +71,12 @@ class AdditionalReferenceNumberViewSpec extends InputTextViewBehaviours[String] 
 
       val doc = parseView(view)
 
-      behave like pageWithContent(
-        doc = doc,
-        tag = "p",
-        expectedText = content
+      behave.like(
+        pageWithContent(
+          doc = doc,
+          tag = "p",
+          expectedText = content
+        )
       )
     }
   }
@@ -82,11 +89,14 @@ class AdditionalReferenceNumberViewSpec extends InputTextViewBehaviours[String] 
 
       val doc = parseView(view)
 
-      behave like pageWithoutContent(
-        doc = doc,
-        tag = "p",
-        expectedText = content
+      behave.like(
+        pageWithoutContent(
+          doc = doc,
+          tag = "p",
+          expectedText = content
+        )
       )
     }
   }
+
 }

@@ -55,21 +55,21 @@ class AddDocumentsYesNoControllerSpec extends SpecBase with AppWithDefaultMockFi
 
       val documents = Json
         .parse(s"""
-          |[
-          |  {
-          |    "attachToAllItems" : true,
-          |    "type" : {
-          |      "type" : "Transport",
-          |      "code" : "Code 1",
-          |      "description" : "Description 1"
-          |    },
-          |    "details" : {
-          |      "documentReferenceNumber" : "Ref no. 1",
-          |      "uuid" : "91631d90-e890-440a-9c0c-a7a88815ac4e"
-          |    }
-          |  }
-          |]
-          |""".stripMargin)
+                  |[
+                  |  {
+                  |    "attachToAllItems" : true,
+                  |    "type" : {
+                  |      "type" : "Transport",
+                  |      "code" : "Code 1",
+                  |      "description" : "Description 1"
+                  |    },
+                  |    "details" : {
+                  |      "documentReferenceNumber" : "Ref no. 1",
+                  |      "uuid" : "91631d90-e890-440a-9c0c-a7a88815ac4e"
+                  |    }
+                  |  }
+                  |]
+                  |""".stripMargin)
         .as[JsArray]
 
       val userAnswers = emptyUserAnswers.setValue(external.DocumentsSection, documents)
@@ -184,4 +184,5 @@ class AddDocumentsYesNoControllerSpec extends SpecBase with AppWithDefaultMockFi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

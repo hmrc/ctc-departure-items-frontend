@@ -30,21 +30,24 @@ class RemoveAdditionalInformationViewSpec extends YesNoViewBehaviours with Gener
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveAdditionalInformationView]
-      .apply(form, lrn, NormalMode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(fakeRequest, messages)
+      .apply(form, lrn, NormalMode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "item.additionalInformation.index.removeAdditionalInformation"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithInsetText(additionalInformationType.toString)
+  behave.like(pageWithInsetText(additionalInformationType.toString))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

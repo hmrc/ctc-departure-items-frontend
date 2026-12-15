@@ -31,15 +31,12 @@ class DateTimeSpec extends AnyFreeSpec with Matchers with OptionValues with Gene
 
   "DateTime" - {
 
-    "must serialise" in {
+    "must serialise" in
+      forAll(arbitrary[DateTime]) { dateTime =>
+        val formattedDate = dateTime.toLocalDateTime.toIE015Format
 
-      forAll(arbitrary[DateTime]) {
-        dateTime =>
-          val formattedDate = dateTime.toLocalDateTime.toIE015Format
-
-          Json.toJson(dateTime) mustEqual JsString(formattedDate)
+        Json.toJson(dateTime) mustEqual JsString(formattedDate)
       }
-    }
 
     "must deserialise valid values" in {
 
@@ -60,4 +57,5 @@ class DateTimeSpec extends AnyFreeSpec with Matchers with OptionValues with Gene
 
     }
   }
+
 }

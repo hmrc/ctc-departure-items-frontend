@@ -43,16 +43,20 @@ class SelectableFormProviderSpec extends StringFieldBehaviours with Generators {
 
     val fieldName = formProvider.field
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxLength)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
     "not bind if value does not exist in the list" in {
@@ -67,4 +71,5 @@ class SelectableFormProviderSpec extends StringFieldBehaviours with Generators {
       field.errors mustBe empty
     }
   }
+
 }

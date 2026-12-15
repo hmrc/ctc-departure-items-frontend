@@ -24,7 +24,7 @@ import pages.sections.Section
 import pages.sections.documents.DocumentsSection
 
 case class DocumentsDomain(
-  value: Seq[DocumentDomain]
+    value: Seq[DocumentDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -50,8 +50,7 @@ object DocumentsDomain {
     (
       documentsReader,
       AddAnotherDocumentPage(itemIndex).reader
-    ).map {
-      (documents, _) => DocumentsDomain.apply(documents)(itemIndex)
-    }
+    ).map((documents, _) => DocumentsDomain.apply(documents)(itemIndex))
   }
+
 }

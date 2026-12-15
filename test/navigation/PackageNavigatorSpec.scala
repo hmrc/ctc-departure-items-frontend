@@ -34,14 +34,14 @@ class PackageNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with G
       val navigator         = navigatorProvider.apply(mode, itemIndex, packageIndex)
 
       "when answers complete" - {
-        "must redirect to add another package page" in {
-          forAll(arbitraryPackageAnswers(emptyUserAnswers, itemIndex, packageIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(answers.lrn, mode, itemIndex))
+        "must redirect to add another package page" in
+          forAll(arbitraryPackageAnswers(emptyUserAnswers, itemIndex, packageIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(
+                controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(answers.lrn, mode, itemIndex)
+              )
           }
-        }
       }
     }
 
@@ -52,15 +52,14 @@ class PackageNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with G
       val navigator         = navigatorProvider.apply(mode, itemIndex, packageIndex)
 
       "when answers complete" - {
-        "must redirect to item answers" in {
-          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-            answers =>
-              navigator
-                .nextPage(answers, None)
-                .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
+        "must redirect to item answers" in
+          forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { answers =>
+            navigator
+              .nextPage(answers, None)
+              .mustEqual(controllers.item.routes.CheckYourAnswersController.onPageLoad(answers.lrn, itemIndex))
           }
-        }
       }
     }
   }
+
 }

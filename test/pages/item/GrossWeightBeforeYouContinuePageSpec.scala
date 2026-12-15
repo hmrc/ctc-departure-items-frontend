@@ -29,4 +29,5 @@ class GrossWeightBeforeYouContinuePageSpec extends PageBehaviours {
     beRemovable[Boolean](GrossWeightBeforeYouContinuePage(itemIndex))
 
   }
+
 }

@@ -27,8 +27,8 @@ import viewmodels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherSupplyChainActorViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "item.supplyChainActors.addAnotherSupplyChainActor"
 
@@ -39,9 +39,9 @@ object AddAnotherSupplyChainActorViewModel {
 
   class AddAnotherSupplyChainActorViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-      messages: Messages,
-      config: FrontendAppConfig
+    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
     ): AddAnotherSupplyChainActorViewModel = {
       val helper = new SupplyChainActorsAnswersHelper(userAnswers, mode, itemIndex)
 
@@ -55,5 +55,7 @@ object AddAnotherSupplyChainActorViewModel {
         onSubmitCall = routes.AddAnotherSupplyChainActorController.onSubmit(userAnswers.lrn, mode, itemIndex)
       )
     }
+
   }
+
 }

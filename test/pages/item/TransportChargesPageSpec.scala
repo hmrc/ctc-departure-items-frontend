@@ -28,4 +28,5 @@ class TransportChargesPageSpec extends PageBehaviours {
 
     beRemovable[Boolean](AddTransportChargesYesNoPage(index))
   }
+
 }

@@ -41,4 +41,5 @@ class SupplyChainActorsDomainSpec extends SpecBase with AppWithDefaultMockFixtur
       result.value.pages.last mustEqual AddAnotherSupplyChainActorPage(itemIndex)
     }
   }
+
 }

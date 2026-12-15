@@ -32,13 +32,15 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 
 import scala.concurrent.{ExecutionContext, Future}
 
-trait IdentifierAction extends ActionBuilder[IdentifierRequest, AnyContent] with ActionFunction[Request, IdentifierRequest]
+trait IdentifierAction
+    extends ActionBuilder[IdentifierRequest, AnyContent]
+    with ActionFunction[Request, IdentifierRequest]
 
 class IdentifierActionImpl @Inject() (
-  override val authConnector: AuthConnector,
-  config: FrontendAppConfig,
-  val parser: BodyParsers.Default,
-  enrolmentStoreConnector: EnrolmentStoreConnector
+    override val authConnector: AuthConnector,
+    config: FrontendAppConfig,
+    val parser: BodyParsers.Default,
+    enrolmentStoreConnector: EnrolmentStoreConnector
 )(implicit val executionContext: ExecutionContext)
     extends IdentifierAction
     with AuthorisedFunctions {
@@ -50,28 +52,27 @@ class IdentifierActionImpl @Inject() (
       .fromRequestAndSession(request, request.session)
 
     authorised(EmptyPredicate)
-      .retrieve(Retrievals.allEnrolments and Retrievals.groupIdentifier) {
-        case enrolments ~ maybeGroupId =>
-          enrolments.enrolments.filter(_.isActivated).find(_.key.equals(config.enrolmentKey)) match {
-            case Some(enrolment) =>
-              enrolment.getIdentifier(config.enrolmentIdentifierKey) match {
-                case Some(enrolmentIdentifier) =>
-                  block(IdentifierRequest(request, EoriNumber(enrolmentIdentifier.value)))
-                case None =>
-                  Future.successful(Redirect(config.unauthorisedUrl))
-              }
-            case None =>
-              maybeGroupId match {
-                case Some(groupId) =>
-                  enrolmentStoreConnector.checkGroupEnrolments(groupId, config.enrolmentKey).map {
-                    case true  => Redirect(config.unauthorisedWithGroupAccessUrl)
-                    case false => Redirect(config.eccEnrolmentSplashPage)
-                  }
-                case _ => Future.successful(Redirect(config.eccEnrolmentSplashPage))
-              }
-          }
+      .retrieve(Retrievals.allEnrolments.and(Retrievals.groupIdentifier)) { case enrolments ~ maybeGroupId =>
+        enrolments.enrolments.filter(_.isActivated).find(_.key.equals(config.enrolmentKey)) match {
+          case Some(enrolment) =>
+            enrolment.getIdentifier(config.enrolmentIdentifierKey) match {
+              case Some(enrolmentIdentifier) =>
+                block(IdentifierRequest(request, EoriNumber(enrolmentIdentifier.value)))
+              case None =>
+                Future.successful(Redirect(config.unauthorisedUrl))
+            }
+          case None =>
+            maybeGroupId match {
+              case Some(groupId) =>
+                enrolmentStoreConnector.checkGroupEnrolments(groupId, config.enrolmentKey).map {
+                  case true  => Redirect(config.unauthorisedWithGroupAccessUrl)
+                  case false => Redirect(config.eccEnrolmentSplashPage)
+                }
+              case _ => Future.successful(Redirect(config.eccEnrolmentSplashPage))
+            }
+        }
       }
-  } recover {
+  }.recover {
     case _: NoActiveSession =>
       Redirect(config.loginUrl, Map("continue" -> Seq(config.loginContinueUrl)))
     case _: AuthorisationException =>

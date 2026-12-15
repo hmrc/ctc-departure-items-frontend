@@ -27,8 +27,8 @@ import viewmodels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherAdditionalInformationViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "item.additionalInformation.addAnotherAdditionalInformation"
@@ -40,9 +40,9 @@ object AddAnotherAdditionalInformationViewModel {
 
   class AddAnotherAdditionalInformationViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-      messages: Messages,
-      config: FrontendAppConfig
+    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
     ): AddAnotherAdditionalInformationViewModel = {
       val helper = new AdditionalInformationAnswersHelper(userAnswers, mode, itemIndex)
 
@@ -56,5 +56,7 @@ object AddAnotherAdditionalInformationViewModel {
         onSubmitCall = routes.AddAnotherAdditionalInformationController.onSubmit(userAnswers.lrn, mode, itemIndex)
       )
     }
+
   }
+
 }

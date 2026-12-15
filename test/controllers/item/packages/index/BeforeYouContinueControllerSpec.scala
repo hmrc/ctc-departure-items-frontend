@@ -35,7 +35,8 @@ class BeforeYouContinueControllerSpec extends SpecBase with AppWithDefaultMockFi
 
   private val mode = arbitrary[Mode].sample.value
 
-  private lazy val beforeYouContinueRoute = routes.BeforeYouContinueController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
+  private lazy val beforeYouContinueRoute =
+    routes.BeforeYouContinueController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -99,4 +100,5 @@ class BeforeYouContinueControllerSpec extends SpecBase with AppWithDefaultMockFi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

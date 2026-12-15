@@ -35,14 +35,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SupplyChainActorTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: SupplyChainActorNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: SupplyChainActorTypeView,
-  service: SupplyChainActorTypesService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: SupplyChainActorNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: SupplyChainActorTypeView,
+    service: SupplyChainActorTypesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,32 +50,37 @@ class SupplyChainActorTypeController @Inject() (
   private def form(supplyChainActorTypes: Seq[SupplyChainActorType]): Form[SupplyChainActorType] =
     formProvider[SupplyChainActorType]("supplyChainActors.index.supplyChainActorType", supplyChainActorTypes)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, actorIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getSupplyChainActorTypes().map {
-        supplyChainActorTypes =>
-          val preparedForm = request.userAnswers.get(SupplyChainActorTypePage(itemIndex, actorIndex)) match {
-            case None        => form(supplyChainActorTypes)
-            case Some(value) => form(supplyChainActorTypes).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, actorIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getSupplyChainActorTypes().map { supplyChainActorTypes =>
+        val preparedForm = request.userAnswers.get(SupplyChainActorTypePage(itemIndex, actorIndex)) match {
+          case None        => form(supplyChainActorTypes)
+          case Some(value) => form(supplyChainActorTypes).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, supplyChainActorTypes, mode, itemIndex, actorIndex))
+        Ok(view(preparedForm, lrn, supplyChainActorTypes, mode, itemIndex, actorIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, actorIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getSupplyChainActorTypes().flatMap {
-        supplyChainActorTypes =>
-          form(supplyChainActorTypes)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, supplyChainActorTypes, mode, itemIndex, actorIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, actorIndex)
-                SupplyChainActorTypePage(itemIndex, actorIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, actorIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getSupplyChainActorTypes().flatMap { supplyChainActorTypes =>
+        form(supplyChainActorTypes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future
+                .successful(BadRequest(view(formWithErrors, lrn, supplyChainActorTypes, mode, itemIndex, actorIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, actorIndex)
+              SupplyChainActorTypePage(itemIndex, actorIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

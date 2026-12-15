@@ -26,5 +26,5 @@ sealed trait OpsError {
 
 object OpsError {
   case class ReaderError(page: Gettable[?], pages: Pages, message: Option[String] = None) extends OpsError
-  case class WriterError(page: Settable[?], message: Option[String] = None) extends OpsError
+  case class WriterError(page: Settable[?], message: Option[String] = None)               extends OpsError
 }

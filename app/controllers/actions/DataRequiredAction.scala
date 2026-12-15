@@ -27,8 +27,9 @@ import scala.concurrent.{ExecutionContext, Future}
 import models.UserAnswersResponse.{Answers, BadRequest}
 
 @Singleton
-class DataRequiredAction(lrn: LocalReferenceNumber, config: FrontendAppConfig)(implicit val executionContext: ExecutionContext)
-    extends ActionRefiner[OptionalDataRequest, DataRequest] {
+class DataRequiredAction(lrn: LocalReferenceNumber, config: FrontendAppConfig)(
+    implicit val executionContext: ExecutionContext
+) extends ActionRefiner[OptionalDataRequest, DataRequest] {
 
   override protected def refine[A](request: OptionalDataRequest[A]): Future[Either[Result, DataRequest[A]]] =
     request.userAnswers match {
@@ -38,14 +39,17 @@ class DataRequiredAction(lrn: LocalReferenceNumber, config: FrontendAppConfig)(i
       case _ =>
         Future.successful(Left(Redirect(config.sessionExpiredUrl(lrn))))
     }
+
 }
 
 trait DataRequiredActionProvider {
   def apply(lrn: LocalReferenceNumber): ActionRefiner[OptionalDataRequest, DataRequest]
 }
 
-class DataRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext, config: FrontendAppConfig) extends DataRequiredActionProvider {
+class DataRequiredActionImpl @Inject() (implicit val executionContext: ExecutionContext, config: FrontendAppConfig)
+    extends DataRequiredActionProvider {
 
   override def apply(lrn: LocalReferenceNumber): ActionRefiner[OptionalDataRequest, DataRequest] =
     new DataRequiredAction(lrn, config)
+
 }

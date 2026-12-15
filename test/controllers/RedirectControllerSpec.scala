@@ -45,4 +45,5 @@ class RedirectControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       redirectLocation(result).value mustEqual onwardRoute.url
     }
   }
+
 }

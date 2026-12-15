@@ -37,17 +37,17 @@ class RemovePackageViewSpec extends YesNoViewBehaviours with Generators {
 
   override val prefix: String = "item.packages.index.removePackage"
 
-  behave like pageWithTitle(packageType)
+  behave.like(pageWithTitle(packageType))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Packages")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Packages"))
 
-  behave like pageWithHeading(packageType)
+  behave.like(pageWithHeading(packageType))
 
-  behave like pageWithRadioItems(args = Seq(packageType))
+  behave.like(pageWithRadioItems(args = Seq(packageType)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 }
