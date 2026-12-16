@@ -49,16 +49,25 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
   private lazy val formProvider = new AdditionalReferenceNumberFormProvider()
 
   private lazy val form =
-    formProvider("item.additionalReference.index.additionalReferenceNumber", viewModel.otherAdditionalReferenceNumbers, isDocumentInCL234 = false)
-  private val mode                                = NormalMode
-  private lazy val additionalReferenceNumberRoute = routes.AdditionalReferenceNumberController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
+    formProvider(
+      "item.additionalReference.index.additionalReferenceNumber",
+      viewModel.otherAdditionalReferenceNumbers,
+      isDocumentInCL234 = false
+    )
+
+  private val mode = NormalMode
+
+  private lazy val additionalReferenceNumberRoute =
+    routes.AdditionalReferenceNumberController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
 
   private val mockViewModelProvider = mock[AdditionalReferenceNumberViewModelProvider]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalReferenceNavigatorProvider]).toInstance(fakeAdditionalReferenceNavigatorProvider)
+      )
       .overrides(bind(classOf[AdditionalReferenceNumberViewModelProvider]).toInstance(mockViewModelProvider))
 
   private val additionalReference = arbitrary[AdditionalReference].sample.value
@@ -89,12 +98,16 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(request, messages).toString
+        view(form, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      val userAnswers = baseAnswers.setValue(AdditionalReferenceNumberPage(itemIndex, additionalReferenceIndex), "test string")
+      val userAnswers =
+        baseAnswers.setValue(AdditionalReferenceNumberPage(itemIndex, additionalReferenceIndex), "test string")
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalReferenceNumberRoute)
@@ -108,7 +121,10 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(request, messages).toString
+        view(filledForm, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
@@ -129,7 +145,9 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       // ensures that additional references are still 'complete' if one without a reference number is removed
       val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
       verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-      userAnswersCaptor.getValue.get(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex)).value mustEqual true
+      userAnswersCaptor.getValue
+        .get(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex))
+        .value mustEqual true
     }
 
     "must return a Bad Request and errors when invalid data is submitted" in {
@@ -148,7 +166,10 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       val view = injector.instanceOf[AdditionalReferenceNumberView]
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(request, messages).toString
+        view(filledForm, lrn, mode, itemIndex, additionalReferenceIndex, viewModel.isReferenceNumberRequired)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -178,4 +199,5 @@ class AdditionalReferenceNumberControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

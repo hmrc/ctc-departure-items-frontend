@@ -32,4 +32,5 @@ class DeclarationTypeService @Inject() (referenceDataConnector: ReferenceDataCon
       .map(_.resolve())
       .map(_.filter(_.isOneOf(T1, T2, T2F)))
       .map(_.toSeq)
+
 }

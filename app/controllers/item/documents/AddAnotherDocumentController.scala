@@ -36,14 +36,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherDocumentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  navigatorProvider: ItemNavigatorProvider,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherDocumentView,
-  viewModelProvider: AddAnotherDocumentViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    navigatorProvider: ItemNavigatorProvider,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherDocumentView,
+    viewModelProvider: AddAnotherDocumentViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,8 +51,8 @@ class AddAnotherDocumentController @Inject() (
   private def form(viewModel: AddAnotherDocumentViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       viewModel.count match {
         case 0 =>
@@ -64,10 +64,10 @@ class AddAnotherDocumentController @Inject() (
           }
           Ok(view(preparedForm, lrn, viewModel, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       form(viewModel)
         .bindFromRequest()
@@ -80,12 +80,16 @@ class AddAnotherDocumentController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  _.navigateTo(controllers.item.documents.index.routes.DocumentController.onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex))
+                  _.navigateTo(
+                    controllers.item.documents.index.routes.DocumentController
+                      .onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex)
+                  )
                 } else {
                   val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

@@ -28,47 +28,45 @@ import utils.cyaHelpers.{AnswersHelper, RichListItems}
 import viewmodels.ListItem
 
 class DocumentAnswersHelper(
-  documentsService: DocumentsService
+    documentsService: DocumentsService
 )(
-  userAnswers: UserAnswers,
-  mode: Mode,
-  itemIndex: Index
+    userAnswers: UserAnswers,
+    mode: Mode,
+    itemIndex: Index
 )(implicit messages: Messages, config: FrontendAppConfig)
     extends AnswersHelper(userAnswers, mode) {
 
   def consignmentLevelListItems: Seq[ListItem] =
-    documentsService.getConsignmentLevelDocuments(userAnswers).map {
-      document =>
-        ListItem(
-          name = document.toString,
-          changeUrl = None,
-          removeUrl = None
-        )
+    documentsService.getConsignmentLevelDocuments(userAnswers).map { document =>
+      ListItem(
+        name = document.toString,
+        changeUrl = None,
+        removeUrl = None
+      )
     }
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(DocumentsSection(itemIndex)) {
-      documentIndex =>
-        val page = DocumentPage(itemIndex, documentIndex)
-        for {
-          changeUrl <- page.route(userAnswers, mode).map(_.url)
-          document  <- documentsService.getDocument(userAnswers, itemIndex, documentIndex)
-        } yield Right(
-          ListItem(
-            name = document.toString,
-            changeUrl = changeUrl,
-            removeUrl = if (documentsService.isPreviousDocumentRequired(userAnswers, itemIndex, documentIndex)) {
-              None
-            } else {
-              Some(routes.RemoveDocumentController.onPageLoad(lrn, mode, itemIndex, documentIndex).url)
-            }
-          )
+    buildListItems(DocumentsSection(itemIndex)) { documentIndex =>
+      val page = DocumentPage(itemIndex, documentIndex)
+      for {
+        changeUrl <- page.route(userAnswers, mode).map(_.url)
+        document  <- documentsService.getDocument(userAnswers, itemIndex, documentIndex)
+      } yield Right(
+        ListItem(
+          name = document.toString,
+          changeUrl = changeUrl,
+          removeUrl = if (documentsService.isPreviousDocumentRequired(userAnswers, itemIndex, documentIndex)) {
+            None
+          } else {
+            Some(routes.RemoveDocumentController.onPageLoad(lrn, mode, itemIndex, documentIndex).url)
+          }
         )
+      )
     }.checkRemoveLinks {
-      (
-        userAnswers.get(AddDocumentsYesNoPage(itemIndex)) orElse
-          userAnswers.get(InferredAddDocumentsYesNoPage(itemIndex))
-      ).isEmpty
+      userAnswers
+        .get(AddDocumentsYesNoPage(itemIndex))
+        .orElse(userAnswers.get(InferredAddDocumentsYesNoPage(itemIndex)))
+        .isEmpty
     }
 
 }

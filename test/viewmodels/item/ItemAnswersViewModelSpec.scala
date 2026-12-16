@@ -22,7 +22,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import services.{DocumentsService, TransportEquipmentService}
 import viewmodels.item.ItemAnswersViewModel.ItemAnswersViewModelProvider
 
-class ItemAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ItemAnswersViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val documentService           = new DocumentsService()
   private val transportEquipmentService = new TransportEquipmentService()
@@ -30,39 +34,37 @@ class ItemAnswersViewModelSpec extends SpecBase with AppWithDefaultMockFixtures 
   private val viewModelProvider = new ItemAnswersViewModelProvider(documentService, transportEquipmentService)
 
   "apply" - {
-    "must return all sections for transition" in {
+    "must return all sections for transition" in
+      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) { answers =>
+        val viewModel = viewModelProvider.apply(answers, itemIndex)
+        val sections  = viewModel.sections
 
-      forAll(arbitraryItemAnswers(emptyUserAnswers, itemIndex)) {
-        answers =>
-          val viewModel = viewModelProvider.apply(answers, itemIndex)
-          val sections  = viewModel.sections
+        sections.size mustEqual 10
 
-          sections.size mustEqual 10
+        sections.head.sectionTitle must not be defined
+        sections.head.rows must not be empty
+        sections.head.addAnotherLink must not be defined
 
-          sections.head.sectionTitle must not be defined
-          sections.head.rows must not be empty
-          sections.head.addAnotherLink must not be defined
+        sections(1: Int).sectionTitle.get mustEqual "Dangerous goods"
 
-          sections(1: Int).sectionTitle.get mustEqual "Dangerous goods"
+        sections(2: Int).sectionTitle.get mustEqual "Measurement"
+        sections(2: Int).addAnotherLink must not be defined
 
-          sections(2: Int).sectionTitle.get mustEqual "Measurement"
-          sections(2: Int).addAnotherLink must not be defined
+        sections(3: Int).sectionTitle.get mustEqual "Packages"
 
-          sections(3: Int).sectionTitle.get mustEqual "Packages"
+        sections(4: Int).sectionTitle.get mustEqual "Consignee"
 
-          sections(4: Int).sectionTitle.get mustEqual "Consignee"
+        sections(5: Int).sectionTitle.get mustEqual "Supply chain actors"
 
-          sections(5: Int).sectionTitle.get mustEqual "Supply chain actors"
+        sections(6: Int).sectionTitle.get mustEqual "Documents"
 
-          sections(6: Int).sectionTitle.get mustEqual "Documents"
+        sections(7: Int).sectionTitle.get mustEqual "Additional references"
 
-          sections(7: Int).sectionTitle.get mustEqual "Additional references"
+        sections(8: Int).sectionTitle.get mustEqual "Additional information"
 
-          sections(8: Int).sectionTitle.get mustEqual "Additional information"
-
-          sections(9: Int).sectionTitle.get mustEqual "Transport charges"
+        sections(9: Int).sectionTitle.get mustEqual "Transport charges"
 
       }
-    }
   }
+
 }

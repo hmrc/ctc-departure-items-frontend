@@ -44,4 +44,5 @@ object UserAnswersResponse {
         case BAD_REQUEST => BadRequest
         case status      => throw new RuntimeException(s"Unexpected http status: $status")
       }
+
 }

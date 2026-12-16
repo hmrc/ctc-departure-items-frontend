@@ -32,19 +32,19 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddItemNetWeightYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddItemNetWeightYesNoView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddItemNetWeightYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val form = formProvider("item.addItemNetWeightYesNo", itemIndex.display)
       val preparedForm = request.userAnswers.get(AddItemNetWeightYesNoPage(itemIndex)) match {
         case None        => form
@@ -52,10 +52,10 @@ class AddItemNetWeightYesNoController @Inject() (
       }
 
       Ok(view(preparedForm, lrn, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val form = formProvider("item.addItemNetWeightYesNo", itemIndex.display)
       form
         .bindFromRequest()
@@ -63,8 +63,13 @@ class AddItemNetWeightYesNoController @Inject() (
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-            AddItemNetWeightYesNoPage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            AddItemNetWeightYesNoPage(itemIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

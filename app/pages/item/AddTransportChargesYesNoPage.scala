@@ -39,4 +39,5 @@ case class AddTransportChargesYesNoPage(itemIndex: Index) extends QuestionPage[B
       case Some(false) => userAnswers.remove(TransportChargesMethodOfPaymentPage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

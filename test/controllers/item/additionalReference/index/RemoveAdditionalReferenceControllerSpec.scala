@@ -35,10 +35,12 @@ import views.html.item.additionalReference.index.RemoveAdditionalReferenceView
 
 class RemoveAdditionalReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                        = new YesNoFormProvider()
-  private val form                                = formProvider("item.additionalReference.index.removeAdditionalReference")
-  private val mode                                = NormalMode
-  private lazy val removeAdditionalReferenceRoute = routes.RemoveAdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.additionalReference.index.removeAdditionalReference")
+  private val mode         = NormalMode
+
+  private lazy val removeAdditionalReferenceRoute =
+    routes.RemoveAdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, additionalReferenceIndex).url
 
   private val `type` = arbitrary[AdditionalReference].sample.value
 
@@ -62,7 +64,10 @@ class RemoveAdditionalReferenceControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference.toString)(request, messages).toString
+        view(form, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference.toString)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page" - {
@@ -83,7 +88,9 @@ class RemoveAdditionalReferenceControllerSpec extends SpecBase with AppWithDefau
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
 
-        userAnswersCaptor.getValue.get(AdditionalReferenceSection(itemIndex, additionalReferenceIndex)) mustNot be(defined)
+        userAnswersCaptor.getValue.get(AdditionalReferenceSection(itemIndex, additionalReferenceIndex)) mustNot be(
+          defined
+        )
       }
 
       "when no is submitted" in {
@@ -118,7 +125,10 @@ class RemoveAdditionalReferenceControllerSpec extends SpecBase with AppWithDefau
       val view = injector.instanceOf[RemoveAdditionalReferenceView]
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference.toString)(request, messages).toString
+        view(boundForm, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference.toString)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect for a GET" - {
@@ -177,4 +187,5 @@ class RemoveAdditionalReferenceControllerSpec extends SpecBase with AppWithDefau
       }
     }
   }
+
 }

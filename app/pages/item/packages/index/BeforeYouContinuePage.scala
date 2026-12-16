@@ -31,4 +31,5 @@ case class BeforeYouContinuePage(itemIndex: Index, packageIndex: Index) extends 
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.BeforeYouContinueController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex))
+
 }

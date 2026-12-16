@@ -30,17 +30,17 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import scala.concurrent.ExecutionContext
 
 class UpdateTaskController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  def updateTask(lrn: LocalReferenceNumber, continue: RedirectUrl): Action[AnyContent] = actions.requireDataWithNoDependencies(lrn).async {
-    implicit request =>
+  def updateTask(lrn: LocalReferenceNumber, continue: RedirectUrl): Action[AnyContent] =
+    actions.requireDataWithNoDependencies(lrn).async { implicit request =>
       ItemsSection.updateTask().writeToSession(sessionRepository).navigateTo(continue)
-  }
+    }
 
 }

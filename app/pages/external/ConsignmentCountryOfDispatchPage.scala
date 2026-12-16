@@ -17,7 +17,7 @@
 package pages.external
 
 import models.reference.Country
-import pages.{preRequisitesPath, ReadOnlyPage}
+import pages.{ReadOnlyPage, preRequisitesPath}
 import play.api.libs.json.JsPath
 
 case object ConsignmentCountryOfDispatchPage extends ReadOnlyPage[Country] {

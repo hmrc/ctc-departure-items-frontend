@@ -38,15 +38,21 @@ import viewmodels.item.dangerousGoods.AddAnotherDangerousGoodsViewModel
 import viewmodels.item.dangerousGoods.AddAnotherDangerousGoodsViewModel.AddAnotherDangerousGoodsViewModelProvider
 import views.html.item.dangerousGoods.AddAnotherDangerousGoodsView
 
-class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherDangerousGoodsControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
   private def form(viewModel: AddAnotherDangerousGoodsViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
 
-  private val mode                               = NormalMode
-  private lazy val addAnotherDangerousGoodsRoute = routes.AddAnotherDangerousGoodsController.onPageLoad(lrn, mode, itemIndex).url
+  private val mode = NormalMode
+
+  private lazy val addAnotherDangerousGoodsRoute =
+    routes.AddAnotherDangerousGoodsController.onPageLoad(lrn, mode, itemIndex).url
 
   private val mockViewModelProvider = mock[AddAnotherDangerousGoodsViewModelProvider]
 
@@ -61,8 +67,8 @@ class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaul
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxDangerousGoods - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxDangerousGoods - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxDangerousGoods)(listItem)
 
   private val viewModel = arbitrary[AddAnotherDangerousGoodsViewModel].sample.value
@@ -106,7 +112,11 @@ class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaul
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -124,7 +134,11 @@ class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaul
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
     "must populate the view correctly on a GET when the question has previously been answered " - {
@@ -186,7 +200,9 @@ class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaul
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.item.dangerousGoods.index.routes.UNNumberController.onPageLoad(lrn, mode, itemIndex, Index(listItems.length)).url
+            controllers.item.dangerousGoods.index.routes.UNNumberController
+              .onPageLoad(lrn, mode, itemIndex, Index(listItems.length))
+              .url
 
           val userAnswerCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswerCaptor.capture())(any())
@@ -285,4 +301,5 @@ class AddAnotherDangerousGoodsControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

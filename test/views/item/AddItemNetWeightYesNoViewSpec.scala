@@ -29,19 +29,19 @@ class AddItemNetWeightYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addItemNetWeightYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the weight of the item’s goods, excluding all packaging.")
+  behave.like(pageWithContent("p", "This is the weight of the item’s goods, excluding all packaging."))
 
-  behave like pageWithHint("Adding the net weight is optional.")
+  behave.like(pageWithHint("Adding the net weight is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

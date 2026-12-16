@@ -29,4 +29,5 @@ case class ReaderSuccess[A](value: A, pages: Pages) {
 
   def toUserAnswersReader: UserAnswersReader[A] =
     UserAnswersReader.pure(value).apply(pages)
+
 }

@@ -39,4 +39,5 @@ case class AddConsigneeEoriNumberYesNoPage(itemIndex: Index) extends QuestionPag
       case Some(false) => userAnswers.remove(IdentificationNumberPage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

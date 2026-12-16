@@ -41,6 +41,7 @@ sealed abstract class BaseAddDocumentsYesNoPage(itemIndex: Index) extends Questi
       case Some(true)  => cleanup(userAnswers)
       case _           => super.cleanup(value, userAnswers)
     }
+
 }
 
 case class AddDocumentsYesNoPage(itemIndex: Index) extends BaseAddDocumentsYesNoPage(itemIndex) {
@@ -49,12 +50,16 @@ case class AddDocumentsYesNoPage(itemIndex: Index) extends BaseAddDocumentsYesNo
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(InferredAddDocumentsYesNoPage(itemIndex))
+
 }
 
-case class InferredAddDocumentsYesNoPage(itemIndex: Index) extends BaseAddDocumentsYesNoPage(itemIndex) with InferredPage[Boolean] {
+case class InferredAddDocumentsYesNoPage(itemIndex: Index)
+    extends BaseAddDocumentsYesNoPage(itemIndex)
+    with InferredPage[Boolean] {
 
   override def toString: String = "inferredAddDocumentsYesNo"
 
   override def cleanup(userAnswers: UserAnswers): Try[UserAnswers] =
     userAnswers.remove(AddDocumentsYesNoPage(itemIndex))
+
 }

@@ -25,9 +25,14 @@ import org.scalatest.BeforeAndAfterEach
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import services.DocumentsService
 
-class ItemLevelDocumentsSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators with BeforeAndAfterEach {
+class ItemLevelDocumentsSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators
+    with BeforeAndAfterEach {
 
-  implicit private val mockDocumentsService: DocumentsService = mock[DocumentsService]
+  private implicit val mockDocumentsService: DocumentsService = mock[DocumentsService]
 
   override def beforeEach(): Unit = {
     super.beforeEach()
@@ -41,114 +46,99 @@ class ItemLevelDocumentsSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        "and previous document" in {
-          forAll(Gen.choose(frontendAppConfig.maxPreviousDocuments, Int.MaxValue)) {
-            previous =>
-              val ild = ItemLevelDocuments(
-                previous = previous,
-                support = 0,
-                transport = 0,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Previous)(frontendAppConfig) mustEqual false
+        "and previous document" in
+          forAll(Gen.choose(frontendAppConfig.maxPreviousDocuments, Int.MaxValue)) { previous =>
+            val ild = ItemLevelDocuments(
+              previous = previous,
+              support = 0,
+              transport = 0,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Previous)(frontendAppConfig) mustEqual false
           }
-        }
 
-        "and supporting document" in {
-          forAll(Gen.choose(frontendAppConfig.maxSupportingDocuments, Int.MaxValue)) {
-            support =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = support,
-                transport = 0,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Support)(frontendAppConfig) mustEqual false
+        "and supporting document" in
+          forAll(Gen.choose(frontendAppConfig.maxSupportingDocuments, Int.MaxValue)) { support =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = support,
+              transport = 0,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Support)(frontendAppConfig) mustEqual false
           }
-        }
 
-        "and transport document" in {
-          forAll(Gen.choose(frontendAppConfig.maxTransportDocuments, Int.MaxValue)) {
-            transport =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = 0,
-                transport = transport,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Transport)(frontendAppConfig) mustEqual false
+        "and transport document" in
+          forAll(Gen.choose(frontendAppConfig.maxTransportDocuments, Int.MaxValue)) { transport =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = 0,
+              transport = transport,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Transport)(frontendAppConfig) mustEqual false
           }
-        }
 
-        "and previousExport document" in {
-          forAll(Gen.choose(frontendAppConfig.maxPreviousExportDocuments, Int.MaxValue)) {
-            previousExport =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = 0,
-                transport = 0,
-                previousExport = previousExport
-              )
-              ild.canAdd(DocumentType.PreviousExport)(frontendAppConfig) mustEqual false
+        "and previousExport document" in
+          forAll(Gen.choose(frontendAppConfig.maxPreviousExportDocuments, Int.MaxValue)) { previousExport =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = 0,
+              transport = 0,
+              previousExport = previousExport
+            )
+            ild.canAdd(DocumentType.PreviousExport)(frontendAppConfig) mustEqual false
           }
-        }
       }
     }
 
     "must allow addition of another document" - {
       "when current amount is less than maximum amount" - {
-        "and previous document" in {
-          forAll(Gen.choose(0, frontendAppConfig.maxPreviousDocuments - 1)) {
-            previous =>
-              val ild = ItemLevelDocuments(
-                previous = previous,
-                support = 0,
-                transport = 0,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Previous)(frontendAppConfig) mustEqual true
+        "and previous document" in
+          forAll(Gen.choose(0, frontendAppConfig.maxPreviousDocuments - 1)) { previous =>
+            val ild = ItemLevelDocuments(
+              previous = previous,
+              support = 0,
+              transport = 0,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Previous)(frontendAppConfig) mustEqual true
           }
-        }
 
-        "and supporting document" in {
-          forAll(Gen.choose(0, frontendAppConfig.maxSupportingDocuments - 1)) {
-            support =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = support,
-                transport = 0,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Support)(frontendAppConfig) mustEqual true
+        "and supporting document" in
+          forAll(Gen.choose(0, frontendAppConfig.maxSupportingDocuments - 1)) { support =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = support,
+              transport = 0,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Support)(frontendAppConfig) mustEqual true
           }
-        }
 
-        "and transport document" in {
-          forAll(Gen.choose(0, frontendAppConfig.maxTransportDocuments - 1)) {
-            transport =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = 0,
-                transport = transport,
-                previousExport = 0
-              )
-              ild.canAdd(DocumentType.Transport)(frontendAppConfig) mustEqual true
+        "and transport document" in
+          forAll(Gen.choose(0, frontendAppConfig.maxTransportDocuments - 1)) { transport =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = 0,
+              transport = transport,
+              previousExport = 0
+            )
+            ild.canAdd(DocumentType.Transport)(frontendAppConfig) mustEqual true
           }
-        }
 
-        "and previousExport document" in {
-          forAll(Gen.choose(0, frontendAppConfig.maxPreviousExportDocuments - 1)) {
-            previousExport =>
-              val ild = ItemLevelDocuments(
-                previous = 0,
-                support = 0,
-                transport = 0,
-                previousExport = previousExport
-              )
-              ild.canAdd(DocumentType.PreviousExport)(frontendAppConfig) mustEqual true
+        "and previousExport document" in
+          forAll(Gen.choose(0, frontendAppConfig.maxPreviousExportDocuments - 1)) { previousExport =>
+            val ild = ItemLevelDocuments(
+              previous = 0,
+              support = 0,
+              transport = 0,
+              previousExport = previousExport
+            )
+            ild.canAdd(DocumentType.PreviousExport)(frontendAppConfig) mustEqual true
           }
-        }
       }
     }
   }
+
 }

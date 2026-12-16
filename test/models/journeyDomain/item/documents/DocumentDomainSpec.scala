@@ -29,24 +29,22 @@ class DocumentDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gen
   "Document Domain" - {
 
     "can be read from user answers" - {
-      "when document is answered" in {
-        forAll(arbitrary[UUID]) {
-          document =>
-            val userAnswers = emptyUserAnswers
-              .setValue(DocumentPage(itemIndex, documentIndex), document)
+      "when document is answered" in
+        forAll(arbitrary[UUID]) { document =>
+          val userAnswers = emptyUserAnswers
+            .setValue(DocumentPage(itemIndex, documentIndex), document)
 
-            val expectedResult = DocumentDomain(
-              document = document
-            )(itemIndex, documentIndex)
+          val expectedResult = DocumentDomain(
+            document = document
+          )(itemIndex, documentIndex)
 
-            val result = DocumentDomain.userAnswersReader(itemIndex, documentIndex).apply(Nil).run(userAnswers)
+          val result = DocumentDomain.userAnswersReader(itemIndex, documentIndex).apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Seq(
-              DocumentPage(itemIndex, documentIndex)
-            )
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Seq(
+            DocumentPage(itemIndex, documentIndex)
+          )
         }
-      }
     }
 
     "cannot be read from user answers" - {
@@ -60,4 +58,5 @@ class DocumentDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gen
       }
     }
   }
+
 }

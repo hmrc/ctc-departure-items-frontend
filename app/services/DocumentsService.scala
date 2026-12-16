@@ -36,15 +36,17 @@ class DocumentsService @Inject() {
   }
 
   // these are the documents that are available to add to this item
-  def getDocuments(userAnswers: UserAnswers, itemIndex: Index, documentIndex: Option[Index]): SelectableList[Document] = {
+  def getDocuments(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      documentIndex: Option[Index]
+  ): SelectableList[Document] = {
     import models.Document.itemDocumentsReads
     val documents         = getDocuments(userAnswers)
     val document          = documentIndex.flatMap(getDocument(userAnswers, itemIndex, _))
     val itemDocumentUuids = userAnswers.get(ItemDocumentsSection(itemIndex)).validate[Seq[UUID]].getOrElse(Nil)
     val filteredDocuments = documents
-      .filter {
-        x => !itemDocumentUuids.contains(x.uuid) || document.map(_.uuid).contains(x.uuid)
-      }
+      .filter(x => !itemDocumentUuids.contains(x.uuid) || document.map(_.uuid).contains(x.uuid))
       .filter {
         !_.attachToAllItems
       }
@@ -53,7 +55,11 @@ class DocumentsService @Inject() {
 
   // these are the documents that have been added to this item
   // we ignore the current document index, if provided
-  def getItemLevelDocuments(userAnswers: UserAnswers, itemIndex: Index, documentIndex: Option[Index]): ItemLevelDocuments = {
+  def getItemLevelDocuments(
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      documentIndex: Option[Index]
+  ): ItemLevelDocuments = {
     val numberOfDocuments = userAnswers.getArraySize(ItemDocumentsSection(itemIndex))
     val itemLevelDocuments = (0 until numberOfDocuments).map(Index(_)).foldLeft[Seq[Document]](Nil) {
       case (documents, index) if !documentIndex.contains(index) =>
@@ -95,4 +101,5 @@ class DocumentsService @Inject() {
   def getPreviousDocuments(userAnswers: UserAnswers, itemIndex: Index, documentIndex: Index): SelectableList[Document] =
     getDocuments(userAnswers, itemIndex, Some(documentIndex))
       .filter(_.`type`.isPrevious)
+
 }

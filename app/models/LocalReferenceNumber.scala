@@ -36,19 +36,12 @@ object LocalReferenceNumber {
   implicit def reads: Reads[LocalReferenceNumber] =
     __.read[String].map(LocalReferenceNumber.apply).flatMap {
       case Some(lrn) =>
-        Reads(
-          _ => JsSuccess(lrn)
-        )
+        Reads(_ => JsSuccess(lrn))
       case None =>
-        Reads(
-          _ => JsError("Invalid Local Reference Number")
-        )
+        Reads(_ => JsError("Invalid Local Reference Number"))
     }
 
-  implicit def writes: Writes[LocalReferenceNumber] = Writes {
-    lrn =>
-      JsString(lrn.value)
-  }
+  implicit def writes: Writes[LocalReferenceNumber] = Writes(lrn => JsString(lrn.value))
 
   implicit def pathBindable: PathBindable[LocalReferenceNumber] = new PathBindable[LocalReferenceNumber] {
 
@@ -59,6 +52,7 @@ object LocalReferenceNumber {
       value.toString
   }
 
-  implicit val lrnJSLBinder: JavascriptLiteral[LocalReferenceNumber] = (value: LocalReferenceNumber) => s"""'${value.toString}'"""
+  implicit val lrnJSLBinder: JavascriptLiteral[LocalReferenceNumber] = (value: LocalReferenceNumber) =>
+    s"""'${value.toString}'"""
 
 }

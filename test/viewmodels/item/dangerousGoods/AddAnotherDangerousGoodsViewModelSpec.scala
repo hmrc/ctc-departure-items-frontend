@@ -24,42 +24,43 @@ import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import viewmodels.item.dangerousGoods.AddAnotherDangerousGoodsViewModel.AddAnotherDangerousGoodsViewModelProvider
 
-class AddAnotherDangerousGoodsViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherDangerousGoodsViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
-    "when there is one dangerous goods added" in {
-      forAll(arbitrary[Mode]) {
-        mode =>
-          val userAnswers = arbitraryDangerousGoodsAnswers(emptyUserAnswers, itemIndex, dangerousGoodsIndex).sample.value
+    "when there is one dangerous goods added" in
+      forAll(arbitrary[Mode]) { mode =>
+        val userAnswers = arbitraryDangerousGoodsAnswers(emptyUserAnswers, itemIndex, dangerousGoodsIndex).sample.value
 
-          val result = new AddAnotherDangerousGoodsViewModelProvider()(userAnswers, mode, itemIndex)
+        val result = new AddAnotherDangerousGoodsViewModelProvider()(userAnswers, mode, itemIndex)
 
-          result.listItems.length mustEqual 1
-          result.title mustEqual "You have added 1 UN number for dangerous goods"
-          result.heading mustEqual "You have added 1 UN number for dangerous goods"
-          result.legend mustEqual "Do you want to add another UN number?"
-          result.maxLimitLabel mustEqual "You cannot add any more UN numbers for dangerous goods. To add another, you need to remove one first."
+        result.listItems.length mustEqual 1
+        result.title mustEqual "You have added 1 UN number for dangerous goods"
+        result.heading mustEqual "You have added 1 UN number for dangerous goods"
+        result.legend mustEqual "Do you want to add another UN number?"
+        result.maxLimitLabel mustEqual "You cannot add any more UN numbers for dangerous goods. To add another, you need to remove one first."
       }
-    }
 
     "when there are multiple dangerous goods added" in {
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxDangerousGoods)) {
-        (mode, dangerousGoods) =>
-          val userAnswers = (0 until dangerousGoods).foldLeft(emptyUserAnswers) {
-            (acc, i) =>
-              arbitraryDangerousGoodsAnswers(acc, itemIndex, Index(i)).sample.value
-          }
+      forAll(arbitrary[Mode], Gen.choose(2, frontendAppConfig.maxDangerousGoods)) { (mode, dangerousGoods) =>
+        val userAnswers = (0 until dangerousGoods).foldLeft(emptyUserAnswers) { (acc, i) =>
+          arbitraryDangerousGoodsAnswers(acc, itemIndex, Index(i)).sample.value
+        }
 
-          val result = new AddAnotherDangerousGoodsViewModelProvider()(userAnswers, mode, itemIndex)
-          result.listItems.length mustEqual dangerousGoods
-          result.title mustEqual s"You have added ${formatter.format(dangerousGoods)} UN numbers for dangerous goods"
-          result.heading mustEqual s"You have added ${formatter.format(dangerousGoods)} UN numbers for dangerous goods"
-          result.legend mustEqual "Do you want to add another UN number?"
-          result.maxLimitLabel mustEqual "You cannot add any more UN numbers for dangerous goods. To add another, you need to remove one first."
+        val result = new AddAnotherDangerousGoodsViewModelProvider()(userAnswers, mode, itemIndex)
+        result.listItems.length mustEqual dangerousGoods
+        result.title mustEqual s"You have added ${formatter.format(dangerousGoods)} UN numbers for dangerous goods"
+        result.heading mustEqual s"You have added ${formatter.format(dangerousGoods)} UN numbers for dangerous goods"
+        result.legend mustEqual "Do you want to add another UN number?"
+        result.maxLimitLabel mustEqual "You cannot add any more UN numbers for dangerous goods. To add another, you need to remove one first."
       }
     }
   }
+
 }

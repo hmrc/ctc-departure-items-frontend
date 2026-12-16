@@ -26,7 +26,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AdditionalInformationService @Inject() (
-  val referenceDataConnector: ReferenceDataConnector
+    val referenceDataConnector: ReferenceDataConnector
 )(implicit val ec: ExecutionContext) {
   def predicate: AdditionalInformation => Boolean = _.code != Type30600
 
@@ -37,4 +37,5 @@ class AdditionalInformationService @Inject() (
       .map(_.toSeq)
       .map(_.filter(predicate))
       .map(SelectableList(_))
+
 }

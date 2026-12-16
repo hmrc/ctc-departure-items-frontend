@@ -41,7 +41,10 @@ class AdditionalReferencesServiceSpec extends SpecBase with BeforeAndAfterEach w
     AdditionalReference("C658", "Consignor / exporter (AEO certificate number)")
 
   private val additionalReference3: AdditionalReference =
-    AdditionalReference("Y016", "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009")
+    AdditionalReference(
+      "Y016",
+      "Electronic administrative document (e-AD), as referred to in Article 3(1) of Reg. (EC) No 684/2009"
+    )
 
   private val additionalReferences = NonEmptySet.of(additionalReference2, additionalReference1, additionalReference3)
 
@@ -65,4 +68,5 @@ class AdditionalReferencesServiceSpec extends SpecBase with BeforeAndAfterEach w
       }
     }
   }
+
 }

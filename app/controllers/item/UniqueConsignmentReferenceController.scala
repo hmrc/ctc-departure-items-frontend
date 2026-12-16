@@ -32,38 +32,43 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class UniqueConsignmentReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  formProvider: UCRFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: UniqueConsignmentReferenceView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    formProvider: UCRFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: UniqueConsignmentReferenceView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("item.uniqueConsignmentReference")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(UniqueConsignmentReferencePage(itemIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-            UniqueConsignmentReferencePage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            UniqueConsignmentReferencePage(itemIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

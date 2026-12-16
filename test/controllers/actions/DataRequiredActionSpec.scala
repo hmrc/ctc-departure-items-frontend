@@ -30,7 +30,11 @@ import play.api.test.Helpers._
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class DataRequiredActionSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DataRequiredActionSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private class Harness(lrn: LocalReferenceNumber) extends DataRequiredAction(lrn, frontendAppConfig) {
     def callRefine[A](request: OptionalDataRequest[A]): Future[Either[Result, DataRequest[A]]] = refine(request)
@@ -59,7 +63,8 @@ class DataRequiredActionSpec extends SpecBase with AppWithDefaultMockFixtures wi
 
           val harness = new Harness(lrn)
 
-          val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers))).map(_.left.value)
+          val result =
+            harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers))).map(_.left.value)
 
           status(result) mustEqual 303
           redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
@@ -67,23 +72,21 @@ class DataRequiredActionSpec extends SpecBase with AppWithDefaultMockFixtures wi
       }
 
       "and answers have not previously been submitted" - {
-        "must return Right with DataRequest" in {
-          forAll(arbitrary[SubmissionState].retryUntil(_ != SubmissionState.Submitted)) {
-            submissionStatus =>
-              val userAnswers = UserAnswers(lrn = lrn, eoriNumber = eoriNumber, status = submissionStatus)
+        "must return Right with DataRequest" in
+          forAll(arbitrary[SubmissionState].retryUntil(_ != SubmissionState.Submitted)) { submissionStatus =>
+            val userAnswers = UserAnswers(lrn = lrn, eoriNumber = eoriNumber, status = submissionStatus)
 
-              val harness = new Harness(lrn)
+            val harness = new Harness(lrn)
 
-              val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers)))
+            val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers)))
 
-              whenReady[Either[Result, DataRequest[?]], Assertion](result) {
-                result =>
-                  result.value.userAnswers mustEqual userAnswers
-                  result.value.eoriNumber mustEqual eoriNumber
-              }
+            whenReady[Either[Result, DataRequest[?]], Assertion](result) { result =>
+              result.value.userAnswers mustEqual userAnswers
+              result.value.eoriNumber mustEqual eoriNumber
+            }
           }
-        }
       }
     }
   }
+
 }

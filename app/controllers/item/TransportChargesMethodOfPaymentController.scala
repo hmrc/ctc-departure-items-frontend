@@ -35,14 +35,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TransportChargesMethodOfPaymentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: TransportMethodOfPaymentView,
-  methodOfPaymentService: TransportChargesMethodOfPaymentService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: TransportMethodOfPaymentView,
+    methodOfPaymentService: TransportChargesMethodOfPaymentService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,32 +50,36 @@ class TransportChargesMethodOfPaymentController @Inject() (
   private def form(methodOfPayment: Seq[TransportChargesMethodOfPayment]): Form[TransportChargesMethodOfPayment] =
     formProvider("item.transportMethodOfPayment", methodOfPayment)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      methodOfPaymentService.getTransportChargesMethodOfPaymentTypes().map {
-        methodOfPayment =>
-          val preparedForm = request.userAnswers.get(TransportChargesMethodOfPaymentPage(itemIndex)) match {
-            case None        => form(methodOfPayment)
-            case Some(value) => form(methodOfPayment).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      methodOfPaymentService.getTransportChargesMethodOfPaymentTypes().map { methodOfPayment =>
+        val preparedForm = request.userAnswers.get(TransportChargesMethodOfPaymentPage(itemIndex)) match {
+          case None        => form(methodOfPayment)
+          case Some(value) => form(methodOfPayment).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, methodOfPayment, mode, itemIndex))
+        Ok(view(preparedForm, lrn, methodOfPayment, mode, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      methodOfPaymentService.getTransportChargesMethodOfPaymentTypes().flatMap {
-        methodOfPayment =>
-          form(methodOfPayment)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, methodOfPayment, mode, itemIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                TransportChargesMethodOfPaymentPage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      methodOfPaymentService.getTransportChargesMethodOfPaymentTypes().flatMap { methodOfPayment =>
+        form(methodOfPayment)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, methodOfPayment, mode, itemIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
+              TransportChargesMethodOfPaymentPage(itemIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

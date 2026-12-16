@@ -41,24 +41,31 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
 
   private val formProvider = new AdditionalInformationTypeFormProvider()
   private val field        = formProvider.field
-  private val form         = formProvider("item.additionalInformation.index.additionalInformationType", additionalInformationList)
-  private val mode         = NormalMode
+
+  private val form =
+    formProvider("item.additionalInformation.index.additionalInformationType", additionalInformationList)
+
+  private val mode = NormalMode
 
   private val mockAdditionalInformationService: AdditionalInformationService = mock[AdditionalInformationService]
 
-  private lazy val additionalInformationTypeRoute = routes.AdditionalInformationTypeController.onPageLoad(lrn, mode, itemIndex, additionalInformationIndex).url
+  private lazy val additionalInformationTypeRoute =
+    routes.AdditionalInformationTypeController.onPageLoad(lrn, mode, itemIndex, additionalInformationIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
       .guiceApplicationBuilder()
-      .overrides(bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider))
+      .overrides(
+        bind(classOf[AdditionalInformationNavigatorProvider]).toInstance(fakeAdditionalInformationNavigatorProvider)
+      )
       .overrides(bind(classOf[AdditionalInformationService]).toInstance(mockAdditionalInformationService))
 
   "AdditionalInformationType Controller" - {
 
     "must return OK and the correct view for a GET" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any())).thenReturn(Future.successful(additionalInformationList))
+      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any()))
+        .thenReturn(Future.successful(additionalInformationList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request = FakeRequest(GET, additionalInformationTypeRoute)
@@ -70,13 +77,20 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(request, messages).toString
+        view(form, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must populate the view correctly on a GET when the question has previously been answered" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any())).thenReturn(Future.successful(additionalInformationList))
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformation1)
+      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any()))
+        .thenReturn(Future.successful(additionalInformationList))
+      val userAnswers = emptyUserAnswers.setValue(
+        AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+        additionalInformation1
+      )
       setExistingUserAnswers(userAnswers)
 
       val request = FakeRequest(GET, additionalInformationTypeRoute)
@@ -90,12 +104,16 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(request, messages).toString
+        view(filledForm, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any())).thenReturn(Future.successful(additionalInformationList))
+      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any()))
+        .thenReturn(Future.successful(additionalInformationList))
       when(mockSessionRepository.set(any())(any())).thenReturn(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
@@ -112,7 +130,8 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any())).thenReturn(Future.successful(additionalInformationList))
+      when(mockAdditionalInformationService.getAdditionalInformationTypes()(any()))
+        .thenReturn(Future.successful(additionalInformationList))
       setExistingUserAnswers(emptyUserAnswers)
 
       val request   = FakeRequest(POST, additionalInformationTypeRoute).withFormUrlEncodedBody((field, "invalid value"))
@@ -125,7 +144,10 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(request, messages).toString
+        view(boundForm, lrn, additionalInformationList.values, mode, itemIndex, additionalInformationIndex)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -154,4 +176,5 @@ class AdditionalInformationTypeControllerSpec extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

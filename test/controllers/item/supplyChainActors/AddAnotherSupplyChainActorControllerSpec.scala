@@ -37,11 +37,17 @@ import viewmodels.item.supplyChainActors.AddAnotherSupplyChainActorViewModel
 import viewmodels.item.supplyChainActors.AddAnotherSupplyChainActorViewModel.AddAnotherSupplyChainActorViewModelProvider
 import views.html.item.supplyChainActors.AddAnotherSupplyChainActorView
 
-class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar with Generators {
+class AddAnotherSupplyChainActorControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with MockitoSugar
+    with Generators {
 
-  private val formProvider                         = new AddAnotherFormProvider()
-  private val mode                                 = NormalMode
-  private lazy val addAnotherSupplyChainActorRoute = routes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new AddAnotherFormProvider()
+  private val mode         = NormalMode
+
+  private lazy val addAnotherSupplyChainActorRoute =
+    routes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode, itemIndex).url
 
   private def form(viewModel: AddAnotherSupplyChainActorViewModel) =
     formProvider(viewModel.prefix, viewModel.allowMore(frontendAppConfig))
@@ -59,8 +65,8 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
     reset(mockViewModelProvider)
   }
 
-  private val listItem          = arbitrary[ListItem].sample.value
-  private val listItems         = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
+  private val listItem  = arbitrary[ListItem].sample.value
+  private val listItems = Seq.fill(Gen.choose(1, frontendAppConfig.maxAdditionalInformation - 1).sample.value)(listItem)
   private val maxedOutListItems = Seq.fill(frontendAppConfig.maxAdditionalInformation)(listItem)
 
   private val viewModel = arbitrary[AddAnotherSupplyChainActorViewModel].sample.value
@@ -104,7 +110,11 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -122,7 +132,11 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
 
@@ -286,4 +300,5 @@ class AddAnotherSupplyChainActorControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

@@ -25,16 +25,15 @@ import play.api.libs.functional.syntax._
 
 case class TransportEquipment(number: Int, containerId: Option[String], uuid: UUID) extends Selectable {
 
-  override def toString: String = number.toString + containerId.fold("")(
-    value => s" - $value"
-  )
+  override def toString: String = number.toString + containerId.fold("")(value => s" - $value")
 
   def asString(implicit messages: Messages): String = containerId match {
     case Some(value) => messages("item.transportEquipment.withContainerId", number, value)
     case None        => messages("item.transportEquipment.withoutContainerId", number)
   }
 
-  override def toSelectItem(selected: Boolean = false)(implicit messages: Messages): SelectItem = SelectItem(Some(value), this.asString, selected)
+  override def toSelectItem(selected: Boolean = false)(implicit messages: Messages): SelectItem =
+    SelectItem(Some(value), this.asString, selected)
 
   override val value: String = s"$number"
 }
@@ -42,10 +41,9 @@ case class TransportEquipment(number: Int, containerId: Option[String], uuid: UU
 object TransportEquipment {
 
   implicit val equipmentReads: Int => Reads[TransportEquipment] = index =>
-    ((__ \ "containerIdentificationNumber").readNullable[String] and
-      (__ \ "uuid").read[UUID])
-      .apply {
-        (containerId, uuid) =>
-          TransportEquipment(index + 1, containerId, uuid)
-      }
+    (__ \ "containerIdentificationNumber")
+      .readNullable[String]
+      .and((__ \ "uuid").read[UUID])
+      .apply((containerId, uuid) => TransportEquipment(index + 1, containerId, uuid))
+
 }

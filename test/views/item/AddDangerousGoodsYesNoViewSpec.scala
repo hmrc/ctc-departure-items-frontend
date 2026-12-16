@@ -29,20 +29,22 @@ class AddDangerousGoodsYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addDangerousGoodsYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This means anything that poses a risk to health, safety or property, such as explosives, flammable liquids, oxidizers or toxic substances."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This means anything that poses a risk to health, safety or property, such as explosives, flammable liquids, oxidizers or toxic substances."
+    )
   )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

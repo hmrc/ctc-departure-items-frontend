@@ -24,25 +24,28 @@ import models.{CheckMode, Index, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class AdditionalInformationNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends AdditionalInformationNavigatorProvider {
+class AdditionalInformationNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends AdditionalInformationNavigatorProvider {
 
   override def apply(mode: Mode, itemIndex: Index, additionalInformationIndex: Index): UserAnswersNavigator =
     mode match {
       case NormalMode => new AdditionalInformationNavigator(mode, itemIndex, additionalInformationIndex)
       case CheckMode  => new ItemNavigator(mode, itemIndex)
     }
+
 }
 
 trait AdditionalInformationNavigatorProvider {
   def apply(mode: Mode, itemIndex: Index, additionalInformationIndex: Index): UserAnswersNavigator
 }
 
-class AdditionalInformationNavigator(override val mode: Mode, itemIndex: Index, additionalInformationIndex: Index)(implicit
-  override val config: FrontendAppConfig
+class AdditionalInformationNavigator(override val mode: Mode, itemIndex: Index, additionalInformationIndex: Index)(
+    implicit override val config: FrontendAppConfig
 ) extends UserAnswersNavigator {
 
   override type T = AdditionalInformationDomain
 
-  implicit override val reader: UserAnswersReader[AdditionalInformationDomain] =
+  override implicit val reader: UserAnswersReader[AdditionalInformationDomain] =
     AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil)
+
 }

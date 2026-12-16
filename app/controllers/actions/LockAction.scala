@@ -30,10 +30,14 @@ import uk.gov.hmrc.play.http.HeaderCarrierConverter
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class LockActionProviderImpl @Inject() (lockService: LockService)(implicit ec: ExecutionContext, config: FrontendAppConfig) extends LockActionProvider {
+class LockActionProviderImpl @Inject() (lockService: LockService)(
+    implicit ec: ExecutionContext,
+    config: FrontendAppConfig
+) extends LockActionProvider {
 
   def apply(): ActionFilter[DataRequest] =
     new LockAction(lockService)
+
 }
 
 trait LockActionProvider {
@@ -57,4 +61,5 @@ class LockAction(lockService: LockService)(implicit val executionContext: Execut
         Some(Redirect(config.technicalDifficultiesUrl))
     }
   }
+
 }

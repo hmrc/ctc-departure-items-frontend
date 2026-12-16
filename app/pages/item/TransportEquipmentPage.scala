@@ -33,4 +33,5 @@ case class TransportEquipmentPage(itemIndex: Index) extends QuestionPage[UUID] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.TransportEquipmentController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

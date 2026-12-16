@@ -30,42 +30,39 @@ class AddCommodityCodeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove commodity code and nomenclature code" in {
-          forAll(nonEmptyString, nonEmptyString) {
-            (commodityCode, nomenclatureCode) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
-                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
-                .setValue(CombinedNomenclatureCodePage(itemIndex), nomenclatureCode)
+        "must remove commodity code and nomenclature code" in
+          forAll(nonEmptyString, nonEmptyString) { (commodityCode, nomenclatureCode) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
+              .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+              .setValue(CombinedNomenclatureCodePage(itemIndex), nomenclatureCode)
 
-              val result = userAnswers.setValue(AddCommodityCodeYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddCommodityCodeYesNoPage(itemIndex), false)
 
-              result.get(CommodityCodePage(itemIndex)) must not be defined
-              result.get(AddCombinedNomenclatureCodeYesNoPage(itemIndex)) must not be defined
-              result.get(CombinedNomenclatureCodePage(itemIndex)) must not be defined
+            result.get(CommodityCodePage(itemIndex)) must not be defined
+            result.get(AddCombinedNomenclatureCodeYesNoPage(itemIndex)) must not be defined
+            result.get(CombinedNomenclatureCodePage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(nonEmptyString, nonEmptyString) {
-            (commodityCode, nomenclatureCode) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
-                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
-                .setValue(CombinedNomenclatureCodePage(itemIndex), nomenclatureCode)
+        "must do nothing" in
+          forAll(nonEmptyString, nonEmptyString) { (commodityCode, nomenclatureCode) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
+              .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+              .setValue(CombinedNomenclatureCodePage(itemIndex), nomenclatureCode)
 
-              val result = userAnswers.setValue(AddCommodityCodeYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddCommodityCodeYesNoPage(itemIndex), true)
 
-              result.get(CommodityCodePage(itemIndex)) mustBe defined
-              result.get(AddCombinedNomenclatureCodeYesNoPage(itemIndex)) mustBe defined
-              result.get(CombinedNomenclatureCodePage(itemIndex)) mustBe defined
+            result.get(CommodityCodePage(itemIndex)) mustBe defined
+            result.get(AddCombinedNomenclatureCodeYesNoPage(itemIndex)) mustBe defined
+            result.get(CombinedNomenclatureCodePage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }
+
 }

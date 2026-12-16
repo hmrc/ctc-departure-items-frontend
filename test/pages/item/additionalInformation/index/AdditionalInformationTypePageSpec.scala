@@ -31,36 +31,36 @@ class AdditionalInformationTypePageSpec extends PageBehaviours {
     beRemovable[AdditionalInformation](AdditionalInformationTypePage(itemIndex, additionalInformationIndex))
 
     "when value changes" - {
-      "must clean up additional information page" in {
-        forAll(arbitrary[AdditionalInformation]) {
-          value =>
-            forAll(arbitrary[AdditionalInformation].retryUntil(_ != value), nonEmptyString) {
-              (differentValue, additionalInformation) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
-                  .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), additionalInformation)
+      "must clean up additional information page" in
+        forAll(arbitrary[AdditionalInformation]) { value =>
+          forAll(arbitrary[AdditionalInformation].retryUntil(_ != value), nonEmptyString) {
+            (differentValue, additionalInformation) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
+                .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), additionalInformation)
 
-                val result = userAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), differentValue)
+              val result = userAnswers.setValue(
+                AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+                differentValue
+              )
 
-                result.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) mustNot be(defined)
-            }
+              result.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) mustNot be(defined)
+          }
         }
-      }
     }
 
     "when value has not changed" - {
-      "must not clean up additional information page" in {
-        forAll(arbitrary[AdditionalInformation], nonEmptyString) {
-          (value, additionalInformation) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
-              .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), additionalInformation)
+      "must not clean up additional information page" in
+        forAll(arbitrary[AdditionalInformation], nonEmptyString) { (value, additionalInformation) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
+            .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), additionalInformation)
 
-            val result = userAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
+          val result = userAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), value)
 
-            result.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) mustBe defined
+          result.get(AdditionalInformationPage(itemIndex, additionalInformationIndex)) mustBe defined
         }
-      }
     }
   }
+
 }

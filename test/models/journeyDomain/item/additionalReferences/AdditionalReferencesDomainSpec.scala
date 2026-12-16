@@ -41,4 +41,5 @@ class AdditionalReferencesDomainSpec extends SpecBase with AppWithDefaultMockFix
       result.value.pages.last mustEqual AddAnotherAdditionalReferencePage(itemIndex)
     }
   }
+
 }

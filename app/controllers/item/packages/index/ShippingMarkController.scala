@@ -32,38 +32,43 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ShippingMarkController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackageNavigatorProvider,
-  formProvider: ShippingMarkFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: ShippingMarkView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackageNavigatorProvider,
+    formProvider: ShippingMarkFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: ShippingMarkView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("item.packages.index.shippingMark")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(ShippingMarkPage(itemIndex, packageIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, itemIndex, packageIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, packageIndex))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, packageIndex)
-            ShippingMarkPage(itemIndex, packageIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            ShippingMarkPage(itemIndex, packageIndex)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

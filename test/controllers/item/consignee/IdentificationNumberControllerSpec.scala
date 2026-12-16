@@ -33,10 +33,12 @@ import scala.concurrent.Future
 
 class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                   = new EoriTinFormProvider()
-  private val form                           = formProvider("item.consignee.identificationNumber")
-  private val mode                           = NormalMode
-  private lazy val identificationNumberRoute = routes.IdentificationNumberController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new EoriTinFormProvider()
+  private val form         = formProvider("item.consignee.identificationNumber")
+  private val mode         = NormalMode
+
+  private lazy val identificationNumberRoute =
+    routes.IdentificationNumberController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -142,4 +144,5 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

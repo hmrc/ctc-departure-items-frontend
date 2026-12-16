@@ -58,4 +58,5 @@ class HSCodeServiceSpec extends SpecBase with BeforeAndAfterEach {
       verify(mockRefDataConnector).getHSCode(ArgumentMatchers.eq(code))(any(), any())
     }
   }
+
 }

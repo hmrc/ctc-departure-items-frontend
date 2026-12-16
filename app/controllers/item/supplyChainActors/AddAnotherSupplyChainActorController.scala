@@ -37,22 +37,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherSupplyChainActorController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  navigatorProvider: ItemNavigatorProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherSupplyChainActorView,
-  viewModelProvider: AddAnotherSupplyChainActorViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    navigatorProvider: ItemNavigatorProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherSupplyChainActorView,
+    viewModelProvider: AddAnotherSupplyChainActorViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherSupplyChainActorViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherSupplyChainActorViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       viewModel.count match {
         case 0 =>
@@ -64,10 +65,10 @@ class AddAnotherSupplyChainActorController @Inject() (
           }
           Ok(view(preparedForm, lrn, viewModel, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       form(viewModel)
         .bindFromRequest()
@@ -80,12 +81,16 @@ class AddAnotherSupplyChainActorController @Inject() (
               .writeToSession(sessionRepository)
               .and {
                 if (value) {
-                  _.navigateTo(supplyChainActorRoutes.SupplyChainActorTypeController.onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex))
+                  _.navigateTo(
+                    supplyChainActorRoutes.SupplyChainActorTypeController
+                      .onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex)
+                  )
                 } else {
                   val navigator = navigatorProvider(mode, itemIndex)
                   _.navigateWith(navigator)
                 }
               }
         )
-  }
+    }
+
 }

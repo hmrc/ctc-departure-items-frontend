@@ -32,4 +32,5 @@ object CountryCode {
 
   def queryParams(code: String): Seq[(String, String)] =
     Seq("keys" -> code)
+
 }

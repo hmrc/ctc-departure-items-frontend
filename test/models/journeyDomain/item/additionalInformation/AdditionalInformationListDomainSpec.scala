@@ -41,4 +41,5 @@ class AdditionalInformationListDomainSpec extends SpecBase with AppWithDefaultMo
       result.value.pages.last mustEqual AddAnotherAdditionalInformationPage(itemIndex)
     }
   }
+
 }

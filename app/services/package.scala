@@ -37,6 +37,7 @@ package object services {
         case Left(_: NoReferenceDataFoundException) => false
         case Left(ex)                               => throw ex
       }
+
   }
 
   implicit class RichResponses[T](value: Responses[T]) {
@@ -46,5 +47,7 @@ package object services {
         case Right(value) => value
         case Left(ex)     => throw ex
       }
+
   }
+
 }

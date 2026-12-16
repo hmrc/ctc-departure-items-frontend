@@ -58,6 +58,7 @@ class AddDocumentsYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }
 
 class InferredAddDocumentsYesNoPageSpec extends PageBehaviours {
@@ -98,4 +99,5 @@ class InferredAddDocumentsYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

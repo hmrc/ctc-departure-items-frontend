@@ -33,10 +33,12 @@ import scala.concurrent.Future
 
 class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  private val formProvider                         = new UCRFormProvider()
-  private val form                                 = formProvider("item.uniqueConsignmentReference")
-  private val mode                                 = NormalMode
-  private lazy val uniqueConsignmentReferenceRoute = routes.UniqueConsignmentReferenceController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new UCRFormProvider()
+  private val form         = formProvider("item.uniqueConsignmentReference")
+  private val mode         = NormalMode
+
+  private lazy val uniqueConsignmentReferenceRoute =
+    routes.UniqueConsignmentReferenceController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -142,4 +144,5 @@ class UniqueConsignmentReferenceControllerSpec extends SpecBase with AppWithDefa
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

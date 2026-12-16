@@ -31,8 +31,7 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
 
       "when in transition" - {
 
-        "when package type is unpacked" in {
-
+        "when package type is unpacked" in
           forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts, nonEmptyString) {
             (packageType, numberOfPackages, shippingMark) =>
               val userAnswers = emptyUserAnswers
@@ -57,34 +56,31 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                 ShippingMarkPage(itemIndex, packageIndex)
               )
           }
-        }
 
-        "when package type is Bulk" in {
-          forAll(arbitrary[PackageType](arbitraryBulkPackageType), nonEmptyString) {
-            (packageType, shippingMark) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "when package type is Bulk" in
+          forAll(arbitrary[PackageType](arbitraryBulkPackageType), nonEmptyString) { (packageType, shippingMark) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val expectedResult = PackageDomain(
-                `type` = packageType,
-                numberOfPackages = None,
-                shippingMark = Some(shippingMark)
-              )(itemIndex, packageIndex)
+            val expectedResult = PackageDomain(
+              `type` = packageType,
+              numberOfPackages = None,
+              shippingMark = Some(shippingMark)
+            )(itemIndex, packageIndex)
 
-              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+            val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                PackageTypePage(itemIndex, packageIndex),
-                AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                ShippingMarkPage(itemIndex, packageIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              PackageTypePage(itemIndex, packageIndex),
+              AddShippingMarkYesNoPage(itemIndex, packageIndex),
+              ShippingMarkPage(itemIndex, packageIndex)
+            )
           }
-        }
 
-        "when package type is Other" in {
+        "when package type is Other" in
           forAll(arbitrary[PackageType](arbitraryOtherPackageType), positiveInts, nonEmptyString) {
             (packageType, numberOfPackages, shippingMark) =>
               val userAnswers = emptyUserAnswers
@@ -107,11 +103,10 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                 ShippingMarkPage(itemIndex, packageIndex)
               )
           }
-        }
       }
 
       "when in post-transition" - {
-        "when package type is Unpacked" in {
+        "when package type is Unpacked" in
           forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts, nonEmptyString) {
             (packageType, numberOfPackages, shippingMark) =>
               val userAnswers = emptyUserAnswers
@@ -136,34 +131,31 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                 ShippingMarkPage(itemIndex, packageIndex)
               )
           }
-        }
 
-        "when package type is Bulk" in {
-          forAll(arbitrary[PackageType](arbitraryBulkPackageType), nonEmptyString) {
-            (packageType, shippingMark) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "when package type is Bulk" in
+          forAll(arbitrary[PackageType](arbitraryBulkPackageType), nonEmptyString) { (packageType, shippingMark) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val expectedResult = PackageDomain(
-                `type` = packageType,
-                numberOfPackages = None,
-                shippingMark = Some(shippingMark)
-              )(itemIndex, packageIndex)
+            val expectedResult = PackageDomain(
+              `type` = packageType,
+              numberOfPackages = None,
+              shippingMark = Some(shippingMark)
+            )(itemIndex, packageIndex)
 
-              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+            val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                PackageTypePage(itemIndex, packageIndex),
-                AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                ShippingMarkPage(itemIndex, packageIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              PackageTypePage(itemIndex, packageIndex),
+              AddShippingMarkYesNoPage(itemIndex, packageIndex),
+              ShippingMarkPage(itemIndex, packageIndex)
+            )
           }
-        }
 
-        "when package type is Other" in {
+        "when package type is Other" in
           forAll(arbitrary[PackageType](arbitraryOtherPackageType), nonEmptyString, positiveInts) {
             (packageType, shippingMark, numberOfPackages) =>
               val userAnswers = emptyUserAnswers
@@ -186,7 +178,6 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                 ShippingMarkPage(itemIndex, packageIndex)
               )
           }
-        }
       }
     }
 
@@ -203,23 +194,21 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
         }
 
         "when package type is Unpacked" - {
-          "and number of packages is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and number of packages is not answered" in
+            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and add shipping mark yes/no is not answered" in {
+          "and add shipping mark yes/no is not answered" in
             forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts) {
               (packageType, numberOfPackages) =>
                 val userAnswers = emptyUserAnswers
@@ -235,9 +224,8 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                   AddShippingMarkYesNoPage(itemIndex, packageIndex)
                 )
             }
-          }
 
-          "and shipping mark is not answered" in {
+          "and shipping mark is not answered" in
             forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts) {
               (packageType, numberOfPackages) =>
                 val userAnswers = emptyUserAnswers
@@ -255,81 +243,72 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                   ShippingMarkPage(itemIndex, packageIndex)
                 )
             }
-          }
         }
 
         "when package type is Bulk" - {
 
-          "and add shipping mark is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and add shipping mark is not answered" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual AddShippingMarkYesNoPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  AddShippingMarkYesNoPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual AddShippingMarkYesNoPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                AddShippingMarkYesNoPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and shipping mark is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+          "and shipping mark is not answered" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                  ShippingMarkPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                AddShippingMarkYesNoPage(itemIndex, packageIndex),
+                ShippingMarkPage(itemIndex, packageIndex)
+              )
             }
-          }
         }
 
         "when package type is Other" - {
 
-          "and number of packages is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and number of packages is not answered" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and shipping mark is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType), positiveInts) {
-              (packageType, numberOfPackages) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
+          "and shipping mark is not answered" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType), positiveInts) { (packageType, numberOfPackages) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex),
-                  ShippingMarkPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex),
+                ShippingMarkPage(itemIndex, packageIndex)
+              )
             }
-          }
         }
       }
 
@@ -344,41 +323,37 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
         }
 
         "when package type is Unpacked" - {
-          "and number of packages is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and number of packages is not answered" in
+            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and number of packages is 0" in {
-            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(NumberOfPackagesPage(itemIndex, packageIndex), 0)
+          "and number of packages is 0" in
+            forAll(arbitrary[PackageType](arbitraryUnpackedPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), 0)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual BeforeYouContinuePage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex),
-                  BeforeYouContinuePage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual BeforeYouContinuePage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex),
+                BeforeYouContinuePage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and add shipping mark yes/no is not answered" in {
+          "and add shipping mark yes/no is not answered" in
             forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts) {
               (packageType, numberOfPackages) =>
                 val userAnswers = emptyUserAnswers
@@ -394,9 +369,8 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                   AddShippingMarkYesNoPage(itemIndex, packageIndex)
                 )
             }
-          }
 
-          "and shipping mark is not answered" in {
+          "and shipping mark is not answered" in
             forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), positiveInts) {
               (packageType, numberOfPackages) =>
                 val userAnswers = emptyUserAnswers
@@ -414,101 +388,91 @@ class PackageDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
                   ShippingMarkPage(itemIndex, packageIndex)
                 )
             }
-          }
         }
 
         "when package type is Bulk" - {
 
-          "and add shipping mark yes/no is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and add shipping mark yes/no is not answered" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual AddShippingMarkYesNoPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  AddShippingMarkYesNoPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual AddShippingMarkYesNoPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                AddShippingMarkYesNoPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and shipping mark is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+          "and shipping mark is not answered" in
+            forAll(arbitrary[PackageType](arbitraryBulkPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                  ShippingMarkPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                AddShippingMarkYesNoPage(itemIndex, packageIndex),
+                ShippingMarkPage(itemIndex, packageIndex)
+              )
             }
-          }
         }
 
         "when package type is Other" - {
 
-          "and number of packages is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+          "and number of packages is not answered" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual NumberOfPackagesPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and number of packages is 0" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) {
-              packageType =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(NumberOfPackagesPage(itemIndex, packageIndex), 0)
+          "and number of packages is 0" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType)) { packageType =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), 0)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual BeforeYouContinuePage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex),
-                  BeforeYouContinuePage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual BeforeYouContinuePage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex),
+                BeforeYouContinuePage(itemIndex, packageIndex)
+              )
             }
-          }
 
-          "and shipping mark is not answered" in {
-            forAll(arbitrary[PackageType](arbitraryOtherPackageType), positiveInts) {
-              (packageType, numberOfPackages) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                  .setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
+          "and shipping mark is not answered" in
+            forAll(arbitrary[PackageType](arbitraryOtherPackageType), positiveInts) { (packageType, numberOfPackages) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), numberOfPackages)
 
-                val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
+              val result = PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
-                result.left.value.pages mustEqual Seq(
-                  PackageTypePage(itemIndex, packageIndex),
-                  NumberOfPackagesPage(itemIndex, packageIndex),
-                  ShippingMarkPage(itemIndex, packageIndex)
-                )
+              result.left.value.page mustEqual ShippingMarkPage(itemIndex, packageIndex)
+              result.left.value.pages mustEqual Seq(
+                PackageTypePage(itemIndex, packageIndex),
+                NumberOfPackagesPage(itemIndex, packageIndex),
+                ShippingMarkPage(itemIndex, packageIndex)
+              )
             }
-          }
         }
       }
     }
   }
+
 }

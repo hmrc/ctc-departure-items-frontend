@@ -39,11 +39,9 @@ case class GrossWeightPage(itemIndex: Index) extends QuestionPage[BigDecimal] {
       case Some(value) =>
         userAnswers
           .remove(NetWeightPage(itemIndex))
-          .flatMap {
-            ua =>
-              if (value > 0) ua.remove(GrossWeightBeforeYouContinuePage(itemIndex)) else Success(ua)
-          }
+          .flatMap(ua => if (value > 0) ua.remove(GrossWeightBeforeYouContinuePage(itemIndex)) else Success(ua))
 
       case _ => super.cleanup(value, userAnswers)
     }
+
 }

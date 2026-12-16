@@ -45,22 +45,16 @@ trait UserAnswersSpecHelper {
 
     def unsafeSetSeq[A: Writes](pageFn: Int => QuestionPage[A])(value: Seq[A]): UserAnswers =
       value.zipWithIndex
-        .map {
-          case (value, index) => (pageFn(index), value)
-        }
-        .foldLeft(userAnswers) {
-          case (ua, (page, value)) =>
-            ua.unsafeSetVal(page)(value)
+        .map { case (value, index) => (pageFn(index), value) }
+        .foldLeft(userAnswers) { case (ua, (page, value)) =>
+          ua.unsafeSetVal(page)(value)
         }
 
     def unsafeSetSeqIndex[A: Writes](pageFn: Index => QuestionPage[A])(value: Seq[A]): UserAnswers =
       value.zipWithIndex
-        .map {
-          case (value, index) => (pageFn(Index(index)), value)
-        }
-        .foldLeft(userAnswers) {
-          case (ua, (page, value)) =>
-            ua.unsafeSetVal(page)(value)
+        .map { case (value, index) => (pageFn(Index(index)), value) }
+        .foldLeft(userAnswers) { case (ua, (page, value)) =>
+          ua.unsafeSetVal(page)(value)
         }
 
     def unsafeSetPFn[A, B: Writes](page: QuestionPage[B])(value: A)(pf: PartialFunction[A, B]): UserAnswers =
@@ -88,7 +82,11 @@ trait UserAnswersSpecHelper {
       }
 
     def unsafeGet[A: Reads](gettable: Gettable[A]): A =
-      userAnswers.get(gettable).getOrElse(throw UserAnswersNoErrorException("unsafeGet", "Value not defined. It must be set prior to this get call."))
+      userAnswers
+        .get(gettable)
+        .getOrElse(
+          throw UserAnswersNoErrorException("unsafeGet", "Value not defined. It must be set prior to this get call.")
+        )
 
   }
 
@@ -96,7 +94,10 @@ trait UserAnswersSpecHelper {
       extends TestFailedException(_ => Some(s"Failed while calling $method. Message: $message"), None, pos)
 
   object UserAnswersNoErrorException {
-    def apply(method: String, message: String)(implicit pos: Position) = new UserAnswersNoErrorException(method, message, pos)
+
+    def apply(method: String, message: String)(implicit pos: Position) =
+      new UserAnswersNoErrorException(method, message, pos)
+
   }
 
 }

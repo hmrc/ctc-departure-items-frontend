@@ -39,4 +39,5 @@ case class AddCUSCodeYesNoPage(itemIndex: Index) extends QuestionPage[Boolean] {
       case Some(false) => userAnswers.remove(CustomsUnionAndStatisticsCodePage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

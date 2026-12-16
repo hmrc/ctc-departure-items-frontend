@@ -26,19 +26,18 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewmodels.ListItem
 
-class PackageAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class PackageAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(PackagesSection(itemIndex)) {
-      packageIndex =>
-        buildListItem[PackageDomain](
-          nameWhenComplete = _.toString,
-          nameWhenInProgress = userAnswers.get(PackageTypePage(itemIndex, packageIndex)).map(_.toString),
-          removeRoute = Some(routes.RemovePackageController.onPageLoad(lrn, mode, itemIndex, packageIndex))
-        )(PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil))
+    buildListItems(PackagesSection(itemIndex)) { packageIndex =>
+      buildListItem[PackageDomain](
+        nameWhenComplete = _.toString,
+        nameWhenInProgress = userAnswers.get(PackageTypePage(itemIndex, packageIndex)).map(_.toString),
+        removeRoute = Some(routes.RemovePackageController.onPageLoad(lrn, mode, itemIndex, packageIndex))
+      )(PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil))
     }
 
 }

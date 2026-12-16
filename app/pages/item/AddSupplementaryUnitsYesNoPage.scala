@@ -39,4 +39,5 @@ case class AddSupplementaryUnitsYesNoPage(itemIndex: Index) extends QuestionPage
       case Some(false) => userAnswers.remove(SupplementaryUnitsPage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

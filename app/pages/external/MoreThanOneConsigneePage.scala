@@ -16,7 +16,7 @@
 
 package pages.external
 
-import pages.{consignmentPath, ReadOnlyPage}
+import pages.{ReadOnlyPage, consignmentPath}
 import play.api.libs.json.JsPath
 
 object MoreThanOneConsigneePage extends ReadOnlyPage[Boolean] {

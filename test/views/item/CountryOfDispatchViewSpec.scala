@@ -34,23 +34,28 @@ class CountryOfDispatchViewSpec extends InputSelectViewBehaviours[Country] {
   override def applyView(form: Form[Country]): HtmlFormat.Appendable =
     injector.instanceOf[CountryOfDispatchView].apply(form, lrn, values, NormalMode, itemIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[Country] = arbitraryCountry
+  override implicit val arbitraryT: Arbitrary[Country] = arbitraryCountry
 
   override val prefix: String = "item.countryOfDispatch"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the country the item was originally dispatched from. It may not be where the transit movement begins.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is the country the item was originally dispatched from. It may not be where the transit movement begins."
+    )
+  )
 
-  behave like pageWithHint("Enter the country, like France or Portugal.")
+  behave.like(pageWithHint("Enter the country, like France or Portugal."))
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

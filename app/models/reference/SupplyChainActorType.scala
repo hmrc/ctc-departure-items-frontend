@@ -20,7 +20,7 @@ import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import org.apache.commons.text.StringEscapeUtils
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class SupplyChainActorType(role: String, description: String) extends Radioable[SupplyChainActorType] {
 
@@ -35,12 +35,11 @@ case class SupplyChainActorType(role: String, description: String) extends Radio
 object SupplyChainActorType extends DynamicEnumerableType[SupplyChainActorType] {
 
   val reads: Reads[SupplyChainActorType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(SupplyChainActorType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(SupplyChainActorType.apply)
 
   implicit val format: Format[SupplyChainActorType] = Json.format[SupplyChainActorType]
 
-  implicit val order: Order[SupplyChainActorType] = (x: SupplyChainActorType, y: SupplyChainActorType) => (x, y).compareBy(_.role)
+  implicit val order: Order[SupplyChainActorType] = (x: SupplyChainActorType, y: SupplyChainActorType) =>
+    (x, y).compareBy(_.role)
+
 }

@@ -25,8 +25,6 @@ trait ErrorMessageAwareness {
 
   def errorMessage(field: Field)(implicit messages: Messages): Option[ErrorMessage] =
     field.error
-      .map {
-        err =>
-          ErrorMessage(content = Text(messages(err.message, err.args*)))
-      }
+      .map(err => ErrorMessage(content = Text(messages(err.message, err.args*))))
+
 }

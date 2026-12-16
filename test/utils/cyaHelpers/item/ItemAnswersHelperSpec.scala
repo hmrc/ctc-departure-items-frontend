@@ -27,13 +27,27 @@ import controllers.item.routes.*
 import controllers.item.supplyChainActors.index.routes.SupplyChainActorTypeController
 import generators.Generators
 import models.reference.*
-import models.{CheckMode, DeclarationTypeItemLevel, Document, DynamicAddress, Index, Mode, SubmissionState, TransportEquipment, UserAnswers}
+import models.{
+  CheckMode,
+  DeclarationTypeItemLevel,
+  Document,
+  DynamicAddress,
+  Index,
+  Mode,
+  SubmissionState,
+  TransportEquipment,
+  UserAnswers
+}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.item.*
 import pages.item.additionalInformation.index.{AdditionalInformationPage, AdditionalInformationTypePage}
-import pages.item.additionalReference.index.{AddAdditionalReferenceNumberYesNoPage, AdditionalReferenceNumberPage, AdditionalReferencePage}
+import pages.item.additionalReference.index.{
+  AddAdditionalReferenceNumberYesNoPage,
+  AdditionalReferenceNumberPage,
+  AdditionalReferencePage
+}
 import pages.item.dangerousGoods.index.UNNumberPage
 import pages.item.documents.index.DocumentPage
 import pages.item.packages.index.{AddShippingMarkYesNoPage, NumberOfPackagesPage, PackageTypePage, ShippingMarkPage}
@@ -48,11 +62,15 @@ import play.api.libs.json.Json
 import services.{DocumentsService, TransportEquipmentService}
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 
-class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ItemAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val mode: Mode = CheckMode
 
-  implicit private val mockTransportEquipmentsService: TransportEquipmentService = mock[TransportEquipmentService]
+  private implicit val mockTransportEquipmentsService: TransportEquipmentService = mock[TransportEquipmentService]
   implicit val mockDocumentsService: DocumentsService                            = mock[DocumentsService]
 
   private def buildHelper(userAnswers: UserAnswers, index: Index): ItemAnswersHelper =
@@ -70,26 +88,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when DescriptionPage is defined" in {
-          forAll(nonEmptyString) {
-            description =>
-              val answers = emptyUserAnswers.setValue(DescriptionPage(itemIndex), description)
+        "when DescriptionPage is defined" in
+          forAll(nonEmptyString) { description =>
+            val answers = emptyUserAnswers.setValue(DescriptionPage(itemIndex), description)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.itemDescription.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.itemDescription.get
 
-              result.key.value mustEqual "Description"
-              result.value.value mustEqual description
+            result.key.value mustEqual "Description"
+            result.value.value mustEqual description
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual DescriptionController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "description for item 1"
-              action.id mustEqual "change-description"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual DescriptionController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "description for item 1"
+            action.id mustEqual "change-description"
           }
-        }
       }
     }
 
@@ -107,26 +123,25 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when TransportEquipmentPage is defined" in {
-          forAll(arbitrary[TransportEquipment]) {
-            transportEquipment =>
-              when(mockTransportEquipmentsService.getTransportEquipment(any(), any())).thenReturn(Some(transportEquipment))
-              val answers = emptyUserAnswers.setValue(TransportEquipmentPage(itemIndex), transportEquipment.uuid)
+        "when TransportEquipmentPage is defined" in
+          forAll(arbitrary[TransportEquipment]) { transportEquipment =>
+            when(mockTransportEquipmentsService.getTransportEquipment(any(), any()))
+              .thenReturn(Some(transportEquipment))
+            val answers = emptyUserAnswers.setValue(TransportEquipmentPage(itemIndex), transportEquipment.uuid)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.transportEquipment.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.transportEquipment.get
 
-              result.key.value mustEqual "Transport equipment"
-              result.value.value mustEqual transportEquipment.toString
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual TransportEquipmentController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "transport equipment for item 1"
-              action.id mustEqual "change-transport-equipment"
+            result.key.value mustEqual "Transport equipment"
+            result.value.value mustEqual transportEquipment.toString
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual TransportEquipmentController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "transport equipment for item 1"
+            action.id mustEqual "change-transport-equipment"
           }
-        }
       }
     }
 
@@ -142,23 +157,22 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       "must return Some(Row)" - {
         "when DeclarationTypePage is defined" in {
           val userAnswers = emptyUserAnswers
-          forAll(arbitrary[DeclarationTypeItemLevel]) {
-            declarationType =>
-              val answers = userAnswers.setValue(DeclarationTypePage(itemIndex), declarationType)
+          forAll(arbitrary[DeclarationTypeItemLevel]) { declarationType =>
+            val answers = userAnswers.setValue(DeclarationTypePage(itemIndex), declarationType)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.declarationType.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.declarationType.get
 
-              result.key.value mustEqual "Declaration type"
-              val key = s"item.declarationType.${declarationType.code}"
-              messages.isDefinedAt(key) mustEqual true
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual DeclarationTypeController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "declaration type for item 1"
-              action.id mustEqual "change-declaration-type"
+            result.key.value mustEqual "Declaration type"
+            val key = s"item.declarationType.${declarationType.code}"
+            messages.isDefinedAt(key) mustEqual true
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual DeclarationTypeController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "declaration type for item 1"
+            action.id mustEqual "change-declaration-type"
           }
         }
       }
@@ -174,25 +188,23 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when CountryOfDispatchPage is defined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val answers = emptyUserAnswers.setValue(CountryOfDispatchPage(itemIndex), country)
-              val helper  = buildHelper(answers, itemIndex)
-              val result  = helper.countryOfDispatch.get
+        "when CountryOfDispatchPage is defined" in
+          forAll(arbitrary[Country]) { country =>
+            val answers = emptyUserAnswers.setValue(CountryOfDispatchPage(itemIndex), country)
+            val helper  = buildHelper(answers, itemIndex)
+            val result  = helper.countryOfDispatch.get
 
-              result.key.value mustEqual "Country of dispatch"
-              result.value.value mustEqual country.toString
+            result.key.value mustEqual "Country of dispatch"
+            result.value.value mustEqual country.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual CountryOfDispatchController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "country of dispatch for item 1"
-              action.id mustEqual "change-country-of-dispatch"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual CountryOfDispatchController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "country of dispatch for item 1"
+            action.id mustEqual "change-country-of-dispatch"
           }
-        }
       }
     }
 
@@ -206,25 +218,23 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when CountryOfDestinationPage is defined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val answers = emptyUserAnswers.setValue(CountryOfDestinationPage(itemIndex), country)
-              val helper  = buildHelper(answers, itemIndex)
-              val result  = helper.countryOfDestination.get
+        "when CountryOfDestinationPage is defined" in
+          forAll(arbitrary[Country]) { country =>
+            val answers = emptyUserAnswers.setValue(CountryOfDestinationPage(itemIndex), country)
+            val helper  = buildHelper(answers, itemIndex)
+            val result  = helper.countryOfDestination.get
 
-              result.key.value mustEqual "Country of destination"
-              result.value.value mustEqual country.toString
+            result.key.value mustEqual "Country of destination"
+            result.value.value mustEqual country.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual CountryOfDestinationController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "country of destination for item 1"
-              action.id mustEqual "change-country-of-destination"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual CountryOfDestinationController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "country of destination for item 1"
+            action.id mustEqual "change-country-of-destination"
           }
-        }
       }
     }
 
@@ -268,26 +278,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when UniqueConsignmentReferencePage is defined" in {
-          forAll(nonEmptyString) {
-            ucr =>
-              val answers = emptyUserAnswers.setValue(UniqueConsignmentReferencePage(itemIndex), ucr)
+        "when UniqueConsignmentReferencePage is defined" in
+          forAll(nonEmptyString) { ucr =>
+            val answers = emptyUserAnswers.setValue(UniqueConsignmentReferencePage(itemIndex), ucr)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.uniqueConsignmentReference.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.uniqueConsignmentReference.get
 
-              result.key.value mustEqual "Unique Consignment Reference (UCR)"
-              result.value.value mustEqual ucr
+            result.key.value mustEqual "Unique Consignment Reference (UCR)"
+            result.value.value mustEqual ucr
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual UniqueConsignmentReferenceController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "Unique Consignment Reference (UCR) for item 1"
-              action.id mustEqual "change-ucr"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual UniqueConsignmentReferenceController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "Unique Consignment Reference (UCR) for item 1"
+            action.id mustEqual "change-ucr"
           }
-        }
       }
     }
 
@@ -331,26 +339,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when CustomsUnionAndStatisticsCodePage is defined" in {
-          forAll(nonEmptyString) {
-            cusCode =>
-              val answers = emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(itemIndex), cusCode)
+        "when CustomsUnionAndStatisticsCodePage is defined" in
+          forAll(nonEmptyString) { cusCode =>
+            val answers = emptyUserAnswers.setValue(CustomsUnionAndStatisticsCodePage(itemIndex), cusCode)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.customsUnionAndStatisticsCode.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.customsUnionAndStatisticsCode.get
 
-              result.key.value mustEqual "Customs Union and Statistics (CUS) code"
-              result.value.value mustEqual cusCode
+            result.key.value mustEqual "Customs Union and Statistics (CUS) code"
+            result.value.value mustEqual cusCode
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual CustomsUnionAndStatisticsCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "Customs Union and Statistics (CUS) code for item 1"
-              action.id mustEqual "change-cus-code"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual CustomsUnionAndStatisticsCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "Customs Union and Statistics (CUS) code for item 1"
+            action.id mustEqual "change-cus-code"
           }
-        }
       }
     }
 
@@ -412,46 +418,42 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when CommodityCodePage is defined with action" in {
-          forAll(nonEmptyString) {
-            commodityCode =>
-              val answers = emptyUserAnswers
-                .copy(status = SubmissionState.NotSubmitted)
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
+        "when CommodityCodePage is defined with action" in
+          forAll(nonEmptyString) { commodityCode =>
+            val answers = emptyUserAnswers
+              .copy(status = SubmissionState.NotSubmitted)
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.commodityCode.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.commodityCode.get
 
-              result.key.value mustEqual "Commodity code"
-              result.value.value mustEqual commodityCode
+            result.key.value mustEqual "Commodity code"
+            result.value.value mustEqual commodityCode
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual CommodityCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "commodity code for item 1"
-              action.id mustEqual "change-commodity-code"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual CommodityCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "commodity code for item 1"
+            action.id mustEqual "change-commodity-code"
           }
-        }
 
-        "when CommodityCodePage is defined without action" in {
-          forAll(nonEmptyString) {
-            commodityCode =>
-              val answers = emptyUserAnswers
-                .copy(status = SubmissionState.Amendment)
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
+        "when CommodityCodePage is defined without action" in
+          forAll(nonEmptyString) { commodityCode =>
+            val answers = emptyUserAnswers
+              .copy(status = SubmissionState.Amendment)
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.commodityCode.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.commodityCode.get
 
-              result.key.value mustEqual "Commodity code"
-              result.value.value mustEqual commodityCode
+            result.key.value mustEqual "Commodity code"
+            result.value.value mustEqual commodityCode
 
-              val actions = result.actions
-              actions.isDefined mustEqual false
+            val actions = result.actions
+            actions.isDefined mustEqual false
           }
-        }
       }
     }
 
@@ -495,26 +497,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when CombinedNomenclatureCodePage is defined" in {
-          forAll(nonEmptyString) {
-            combinedNomenclatureCode =>
-              val answers = emptyUserAnswers.setValue(CombinedNomenclatureCodePage(itemIndex), combinedNomenclatureCode)
+        "when CombinedNomenclatureCodePage is defined" in
+          forAll(nonEmptyString) { combinedNomenclatureCode =>
+            val answers = emptyUserAnswers.setValue(CombinedNomenclatureCodePage(itemIndex), combinedNomenclatureCode)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.combinedNomenclatureCode.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.combinedNomenclatureCode.get
 
-              result.key.value mustEqual "Combined nomenclature code"
-              result.value.value mustEqual combinedNomenclatureCode
+            result.key.value mustEqual "Combined nomenclature code"
+            result.value.value mustEqual combinedNomenclatureCode
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual CombinedNomenclatureCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual "combined nomenclature code for item 1"
-              action.id mustEqual "change-combined-nomenclature-code"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual CombinedNomenclatureCodeController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual "combined nomenclature code for item 1"
+            action.id mustEqual "change-combined-nomenclature-code"
           }
-        }
       }
     }
 
@@ -558,24 +558,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when dangerousGoods is defined" in {
-          forAll(nonEmptyString) {
-            unNumber =>
-              val userAnswers = emptyUserAnswers.setValue(UNNumberPage(itemIndex, dangerousGoodsIndex), unNumber)
-              val helper      = buildHelper(userAnswers, itemIndex)
-              val result      = helper.dangerousGoods(dangerousGoodsIndex).get
+        "when dangerousGoods is defined" in
+          forAll(nonEmptyString) { unNumber =>
+            val userAnswers = emptyUserAnswers.setValue(UNNumberPage(itemIndex, dangerousGoodsIndex), unNumber)
+            val helper      = buildHelper(userAnswers, itemIndex)
+            val result      = helper.dangerousGoods(dangerousGoodsIndex).get
 
-              result.key.value mustEqual "UN number 1"
-              result.value.value mustEqual unNumber
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, dangerousGoodsIndex).url
-              action.visuallyHiddenText.get mustEqual s"UN number 1"
-              action.id mustEqual "change-dangerous-goods-1"
+            result.key.value mustEqual "UN number 1"
+            result.value.value mustEqual unNumber
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual UNNumberController
+              .onPageLoad(userAnswers.lrn, mode, itemIndex, dangerousGoodsIndex)
+              .url
+            action.visuallyHiddenText.get mustEqual s"UN number 1"
+            action.id mustEqual "change-dangerous-goods-1"
           }
-        }
       }
     }
 
@@ -596,7 +596,9 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
           result.id mustEqual "add-or-remove-dangerous-goods"
           result.text mustEqual "Add or remove dangerous goods"
-          result.href mustEqual controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController.onPageLoad(answers.lrn, mode, itemIndex).url
+          result.href mustEqual controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController
+            .onPageLoad(answers.lrn, mode, itemIndex)
+            .url
 
         }
       }
@@ -612,26 +614,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when GrossWeightPage is defined" in {
-          forAll(arbitrary[BigDecimal]) {
-            grossWeight =>
-              val answers = emptyUserAnswers.setValue(GrossWeightPage(itemIndex), grossWeight)
+        "when GrossWeightPage is defined" in
+          forAll(arbitrary[BigDecimal]) { grossWeight =>
+            val answers = emptyUserAnswers.setValue(GrossWeightPage(itemIndex), grossWeight)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.grossWeight.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.grossWeight.get
 
-              result.key.value mustEqual "Gross weight"
-              result.value.value mustEqual s"${grossWeight}kg"
+            result.key.value mustEqual "Gross weight"
+            result.value.value mustEqual s"${grossWeight}kg"
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual GrossWeightController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual s"gross weight of item 1"
-              action.id mustEqual "change-gross-weight"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual GrossWeightController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual s"gross weight of item 1"
+            action.id mustEqual "change-gross-weight"
           }
-        }
       }
     }
 
@@ -675,26 +675,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when NetWeightPage is defined" in {
-          forAll(arbitrary[BigDecimal]) {
-            netWeight =>
-              val answers = emptyUserAnswers.setValue(NetWeightPage(itemIndex), netWeight)
+        "when NetWeightPage is defined" in
+          forAll(arbitrary[BigDecimal]) { netWeight =>
+            val answers = emptyUserAnswers.setValue(NetWeightPage(itemIndex), netWeight)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.netWeight.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.netWeight.get
 
-              result.key.value mustEqual "Net weight"
-              result.value.value mustEqual s"${netWeight}kg"
+            result.key.value mustEqual "Net weight"
+            result.value.value mustEqual s"${netWeight}kg"
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual NetWeightController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual s"net weight of item 1"
-              action.id mustEqual "change-net-weight"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual NetWeightController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual s"net weight of item 1"
+            action.id mustEqual "change-net-weight"
           }
-        }
       }
     }
 
@@ -738,27 +736,25 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when SupplementaryUnitsPage is defined" in {
-          forAll(arbitrary[BigDecimal]) {
-            units =>
-              val answers = emptyUserAnswers
-                .setValue(SupplementaryUnitsPage(itemIndex), units)
+        "when SupplementaryUnitsPage is defined" in
+          forAll(arbitrary[BigDecimal]) { units =>
+            val answers = emptyUserAnswers
+              .setValue(SupplementaryUnitsPage(itemIndex), units)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.supplementaryUnits.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.supplementaryUnits.get
 
-              result.key.value mustEqual "Number of supplementary units"
-              result.value.value mustEqual units.toString()
+            result.key.value mustEqual "Number of supplementary units"
+            result.value.value mustEqual units.toString()
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual SupplementaryUnitsController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual s"number of supplementary units for item 1"
-              action.id mustEqual "change-supplementary-units"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual SupplementaryUnitsController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual s"number of supplementary units for item 1"
+            action.id mustEqual "change-supplementary-units"
           }
-        }
       }
     }
 
@@ -780,20 +776,19 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
             .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
             .setValue(ShippingMarkPage(itemIndex, packageIndex), nonEmptyString.sample.value)
 
-          forAll(arbitraryPackageAnswers(initialUserAnswers, itemIndex, packageIndex)) {
-            userAnswers =>
-              val helper = buildHelper(userAnswers, itemIndex)
-              val result = helper.`package`(packageIndex).get
+          forAll(arbitraryPackageAnswers(initialUserAnswers, itemIndex, packageIndex)) { userAnswers =>
+            val helper = buildHelper(userAnswers, itemIndex)
+            val result = helper.`package`(packageIndex).get
 
-              result.key.value mustEqual "Package 1"
-              result.value.value mustEqual s"1 * ${packageType.toString}"
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex).url
-              action.visuallyHiddenText.get mustEqual s"package 1"
-              action.id mustEqual "change-package-1"
+            result.key.value mustEqual "Package 1"
+            result.value.value mustEqual s"1 * ${packageType.toString}"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex).url
+            action.visuallyHiddenText.get mustEqual s"package 1"
+            action.id mustEqual "change-package-1"
           }
         }
 
@@ -806,21 +801,20 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
             .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
             .setValue(ShippingMarkPage(itemIndex, packageIndex), nonEmptyString.sample.value)
 
-          forAll(arbitraryPackageAnswers(initialUserAnswers, itemIndex, packageIndex)) {
-            userAnswers =>
-              val helper = buildHelper(userAnswers, itemIndex)
-              val result = helper.`package`(packageIndex).get
+          forAll(arbitraryPackageAnswers(initialUserAnswers, itemIndex, packageIndex)) { userAnswers =>
+            val helper = buildHelper(userAnswers, itemIndex)
+            val result = helper.`package`(packageIndex).get
 
-              result.key.value mustEqual "Package 1"
-              val quantityString = String.format("%,d", quantity)
-              result.value.value mustEqual s"$quantityString * ${packageType.toString}"
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex).url
-              action.visuallyHiddenText.get mustEqual "package 1"
-              action.id mustEqual "change-package-1"
+            result.key.value mustEqual "Package 1"
+            val quantityString = String.format("%,d", quantity)
+            result.value.value mustEqual s"$quantityString * ${packageType.toString}"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex).url
+            action.visuallyHiddenText.get mustEqual "package 1"
+            action.id mustEqual "change-package-1"
           }
         }
       }
@@ -843,7 +837,9 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
           result.id mustEqual "add-or-remove-packages"
           result.text mustEqual "Add or remove packages"
-          result.href mustEqual controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(answers.lrn, mode, itemIndex).url
+          result.href mustEqual controllers.item.packages.routes.AddAnotherPackageController
+            .onPageLoad(answers.lrn, mode, itemIndex)
+            .url
         }
       }
     }
@@ -888,26 +884,26 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when supplyChainActor is defined" in {
-          forAll(arbitrary[SupplyChainActorType], nonEmptyString) {
-            (actorType, identificationNumber) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(SupplyChainActorTypePage(itemIndex, actorIndex), actorType)
-                .setValue(IdentificationNumberPage(itemIndex, actorIndex), identificationNumber)
-              val helper = buildHelper(userAnswers, itemIndex)
-              val result = helper.supplyChainActor(actorIndex).get
+        "when supplyChainActor is defined" in
+          forAll(arbitrary[SupplyChainActorType], nonEmptyString) { (actorType, identificationNumber) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SupplyChainActorTypePage(itemIndex, actorIndex), actorType)
+              .setValue(IdentificationNumberPage(itemIndex, actorIndex), identificationNumber)
+            val helper = buildHelper(userAnswers, itemIndex)
+            val result = helper.supplyChainActor(actorIndex).get
 
-              result.key.value mustEqual "Supply chain actor 1"
-              result.value.value mustEqual s"${actorType.toString} - $identificationNumber"
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual SupplyChainActorTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex).url
-              action.visuallyHiddenText.get mustEqual s"supply chain actor 1"
-              action.id mustEqual "change-supply-chain-actor-1"
+            result.key.value mustEqual "Supply chain actor 1"
+            result.value.value mustEqual s"${actorType.toString} - $identificationNumber"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual SupplyChainActorTypeController
+              .onPageLoad(userAnswers.lrn, mode, itemIndex, actorIndex)
+              .url
+            action.visuallyHiddenText.get mustEqual s"supply chain actor 1"
+            action.id mustEqual "change-supply-chain-actor-1"
           }
-        }
       }
     }
 
@@ -980,19 +976,17 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return List(Row)" - {
-        "when document is defined" in {
-          forAll(arbitrary[Document]) {
-            document =>
-              when(mockDocumentsService.getConsignmentLevelDocuments(any())).thenReturn(List(document))
-              val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
+        "when document is defined" in
+          forAll(arbitrary[Document]) { document =>
+            when(mockDocumentsService.getConsignmentLevelDocuments(any())).thenReturn(List(document))
+            val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
 
-              val helper                 = buildHelper(userAnswers, itemIndex)
-              val result: SummaryListRow = helper.consignmentDocuments.head
+            val helper                 = buildHelper(userAnswers, itemIndex)
+            val result: SummaryListRow = helper.consignmentDocuments.head
 
-              result.key.value mustEqual "Consignment Document 1"
-              result.value.value mustEqual document.toString
+            result.key.value mustEqual "Consignment Document 1"
+            result.value.value mustEqual document.toString
           }
-        }
       }
 
     }
@@ -1011,26 +1005,24 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when document is defined" in {
-          forAll(arbitrary[Document]) {
-            document =>
-              when(mockDocumentsService.getDocument(any(), any(), any())).thenReturn(Some(document))
-              val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
+        "when document is defined" in
+          forAll(arbitrary[Document]) { document =>
+            when(mockDocumentsService.getDocument(any(), any(), any())).thenReturn(Some(document))
+            val userAnswers = emptyUserAnswers.setValue(DocumentPage(itemIndex, documentIndex), document.uuid)
 
-              val helper = buildHelper(userAnswers, itemIndex)
-              val result = helper.document(documentIndex).get
+            val helper = buildHelper(userAnswers, itemIndex)
+            val result = helper.document(documentIndex).get
 
-              result.key.value mustEqual "Document 1"
-              result.value.value mustEqual document.toString
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual DocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex, documentIndex).url
-              action.visuallyHiddenText.get mustEqual "document 1"
-              action.id mustEqual "change-document-1"
+            result.key.value mustEqual "Document 1"
+            result.value.value mustEqual document.toString
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual DocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex, documentIndex).url
+            action.visuallyHiddenText.get mustEqual "document 1"
+            action.id mustEqual "change-document-1"
           }
-        }
       }
     }
 
@@ -1051,7 +1043,9 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
           result.id mustEqual "add-or-remove-documents"
           result.text mustEqual "Add or remove documents"
-          result.href mustEqual controllers.item.documents.routes.AddAnotherDocumentController.onPageLoad(answers.lrn, mode, itemIndex).url
+          result.href mustEqual controllers.item.documents.routes.AddAnotherDocumentController
+            .onPageLoad(answers.lrn, mode, itemIndex)
+            .url
         }
       }
     }
@@ -1096,27 +1090,27 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when additionalReference is defined" in {
-          forAll(arbitrary[AdditionalReference], nonEmptyString) {
-            (additionalReference, additionalReferenceNumber) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), additionalReference)
-                .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), true)
-                .setValue(AdditionalReferenceNumberPage(itemIndex, additionalReferenceIndex), additionalReferenceNumber)
-              val helper = buildHelper(userAnswers, itemIndex)
-              val result = helper.additionalReference(additionalReferenceIndex).get
+        "when additionalReference is defined" in
+          forAll(arbitrary[AdditionalReference], nonEmptyString) { (additionalReference, additionalReferenceNumber) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), additionalReference)
+              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), true)
+              .setValue(AdditionalReferenceNumberPage(itemIndex, additionalReferenceIndex), additionalReferenceNumber)
+            val helper = buildHelper(userAnswers, itemIndex)
+            val result = helper.additionalReference(additionalReferenceIndex).get
 
-              result.key.value mustEqual "Additional reference 1"
-              result.value.value mustEqual s"$additionalReference - $additionalReferenceNumber"
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual AdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex).url
-              action.visuallyHiddenText.get mustEqual s"additional reference 1"
-              action.id mustEqual "change-additional-reference-1"
+            result.key.value mustEqual "Additional reference 1"
+            result.value.value mustEqual s"$additionalReference - $additionalReferenceNumber"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual AdditionalReferenceController
+              .onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex)
+              .url
+            action.visuallyHiddenText.get mustEqual s"additional reference 1"
+            action.id mustEqual "change-additional-reference-1"
           }
-        }
       }
     }
 
@@ -1131,9 +1125,10 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
       "must return Some(Link)" - {
         "when additional references array is non-empty" in {
-          val answers = emptyUserAnswers.setValue(AdditionalReferenceSection(Index(0), Index(0)), Json.obj("foo" -> "bar"))
-          val helper  = buildHelper(answers, itemIndex)
-          val result  = helper.addOrRemoveAdditionalReferences.get
+          val answers =
+            emptyUserAnswers.setValue(AdditionalReferenceSection(Index(0), Index(0)), Json.obj("foo" -> "bar"))
+          val helper = buildHelper(answers, itemIndex)
+          val result = helper.addOrRemoveAdditionalReferences.get
 
           result.id mustEqual "add-or-remove-additional-references"
           result.text mustEqual "Add or remove additional references"
@@ -1186,11 +1181,14 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when additionalInformation is defined" in {
+        "when additionalInformation is defined" in
           forAll(nonEmptyString, arbitrary[AdditionalInformation]) {
             (additionalInformation, additionalInformationType) =>
               val userAnswers = emptyUserAnswers
-                .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformationType)
+                .setValue(
+                  AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+                  additionalInformationType
+                )
                 .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), additionalInformation)
               val helper = buildHelper(userAnswers, itemIndex)
               val result = helper.additionalInformation(additionalInformationIndex).get
@@ -1201,11 +1199,12 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
               actions.size mustEqual 1
               val action = actions.head
               action.content.value mustEqual "Change"
-              action.href mustEqual AdditionalInformationTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex).url
+              action.href mustEqual AdditionalInformationTypeController
+                .onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex)
+                .url
               action.visuallyHiddenText.get mustEqual "additional information 1"
               action.id mustEqual "change-additional-information-1"
           }
-        }
       }
     }
 
@@ -1220,9 +1219,10 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
 
       "must return Some(Link)" - {
         "when additional information array is non-empty" in {
-          val answers = emptyUserAnswers.setValue(AdditionalInformationSection(Index(0), Index(0)), Json.obj("foo" -> "bar"))
-          val helper  = buildHelper(answers, itemIndex)
-          val result  = helper.addOrRemoveAdditionalInformation.get
+          val answers =
+            emptyUserAnswers.setValue(AdditionalInformationSection(Index(0), Index(0)), Json.obj("foo" -> "bar"))
+          val helper = buildHelper(answers, itemIndex)
+          val result = helper.addOrRemoveAdditionalInformation.get
 
           result.id mustEqual "add-or-remove-additional-information"
           result.text mustEqual "Add or remove additional information"
@@ -1434,28 +1434,27 @@ class ItemAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
 
       "must return Some(Row)" - {
-        "when transportCharges is defined" in {
-          forAll(arbitrary[TransportChargesMethodOfPayment]) {
-            paymentMethod =>
-              val answers = emptyUserAnswers.setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
+        "when transportCharges is defined" in
+          forAll(arbitrary[TransportChargesMethodOfPayment]) { paymentMethod =>
+            val answers = emptyUserAnswers.setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
 
-              val helper = buildHelper(answers, itemIndex)
-              val result = helper.transportCharges.get
+            val helper = buildHelper(answers, itemIndex)
+            val result = helper.transportCharges.get
 
-              result.key.value mustEqual "Payment method"
-              result.value.value mustEqual paymentMethod.toString
+            result.key.value mustEqual "Payment method"
+            result.value.value mustEqual paymentMethod.toString
 
-              val actions = result.actions.get.items
-              actions.size mustEqual 1
-              val action = actions.head
-              action.content.value mustEqual "Change"
-              action.href mustEqual TransportChargesMethodOfPaymentController.onPageLoad(answers.lrn, mode, itemIndex).url
-              action.visuallyHiddenText.get mustEqual s"payment method for this item’s transport charges"
-              action.id mustEqual "change-payment-method"
+            val actions = result.actions.get.items
+            actions.size mustEqual 1
+            val action = actions.head
+            action.content.value mustEqual "Change"
+            action.href mustEqual TransportChargesMethodOfPaymentController.onPageLoad(answers.lrn, mode, itemIndex).url
+            action.visuallyHiddenText.get mustEqual s"payment method for this item’s transport charges"
+            action.id mustEqual "change-payment-method"
           }
-        }
       }
 
     }
   }
+
 }

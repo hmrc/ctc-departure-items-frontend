@@ -31,34 +31,31 @@ class AddShippingMarkYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove shipping mark" in {
-          forAll(arbitrary[String]) {
-            shippingMark =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "must remove shipping mark" in
+          forAll(arbitrary[String]) { shippingMark =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val result = userAnswers.setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), false)
+            val result = userAnswers.setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), false)
 
-              result.get(ShippingMarkPage(itemIndex, packageIndex)) must not be defined
+            result.get(ShippingMarkPage(itemIndex, packageIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String]) {
-            shippingMark =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "must do nothing" in
+          forAll(arbitrary[String]) { shippingMark =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val result = userAnswers.setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+            val result = userAnswers.setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
 
-              result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
+            result.get(ShippingMarkPage(itemIndex, packageIndex)) mustBe defined
           }
-        }
       }
     }
   }
+
 }

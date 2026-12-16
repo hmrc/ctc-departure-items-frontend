@@ -24,9 +24,9 @@ import pages.item.packages.index.*
 import play.api.mvc.Call
 
 case class PackageDomain(
-  `type`: PackageType,
-  numberOfPackages: Option[Int],
-  shippingMark: Option[String]
+    `type`: PackageType,
+    numberOfPackages: Option[Int],
+    shippingMark: Option[String]
 )(itemIndex: Index, packageIndex: Index)
     extends JourneyDomainModel {
 
@@ -35,11 +35,13 @@ case class PackageDomain(
   override def routeIfCompleted(userAnswers: UserAnswers, mode: Mode, stage: Stage): Option[Call] = Some {
     stage match {
       case AccessingJourney =>
-        controllers.item.packages.index.routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex)
+        controllers.item.packages.index.routes.PackageTypeController
+          .onPageLoad(userAnswers.lrn, mode, itemIndex, packageIndex)
       case CompletingJourney =>
         controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(userAnswers.lrn, mode, itemIndex)
     }
   }
+
 }
 
 object PackageDomain {
@@ -52,16 +54,13 @@ object PackageDomain {
     def numberOfPackagesReads(isPackingTypeInCL182: Boolean, isPackingTypeInCL181: Boolean): Read[Option[Int]] =
       (isPackingTypeInCL182, isPackingTypeInCL181) match {
         case (true, _) | (false, false) =>
-          NumberOfPackagesPage(itemIndex, packageIndex).reader.to {
-            numberOfPackages =>
-              lazy val reader = Read.apply(numberOfPackages).toOption
-              numberOfPackages match {
-                case 0 =>
-                  BeforeYouContinuePage(itemIndex, packageIndex).reader.to {
-                    _ => reader
-                  }
-                case _ => reader
-              }
+          NumberOfPackagesPage(itemIndex, packageIndex).reader.to { numberOfPackages =>
+            lazy val reader = Read.apply(numberOfPackages).toOption
+            numberOfPackages match {
+              case 0 =>
+                BeforeYouContinuePage(itemIndex, packageIndex).reader.to(_ => reader)
+              case _ => reader
+            }
           }
         case _ =>
           UserAnswersReader.none
@@ -85,4 +84,5 @@ object PackageDomain {
         ).map(PackageDomain.apply(value, _, _)(itemIndex, packageIndex))
     }
   }
+
 }

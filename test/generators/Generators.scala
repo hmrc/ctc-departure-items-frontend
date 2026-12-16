@@ -62,17 +62,13 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
   def positiveBigDecimals: Gen[BigDecimal] = positiveInts.map(BigDecimal(_))
 
   def intsLargerThanMaxValue: Gen[BigInt] =
-    arbitrary[BigInt] retryUntil (
-      x => x > Int.MaxValue
-    )
+    arbitrary[BigInt].retryUntil(x => x > Int.MaxValue)
 
   def intsSmallerThanMinValue: Gen[BigInt] =
-    arbitrary[BigInt] retryUntil (
-      x => x < Int.MinValue
-    )
+    arbitrary[BigInt].retryUntil(x => x < Int.MinValue)
 
   def nonNumerics: Gen[String] =
-    alphaStr suchThat (_.nonEmpty)
+    alphaStr.suchThat(_.nonEmpty)
 
   def decimals: Gen[String] =
     arbitrary[BigDecimal]
@@ -82,37 +78,29 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
 
   def decimalsPositive: Gen[String] =
     arbitrary[BigDecimal]
-      .retryUntil(
-        x => x.signum >= 0
-      )
-      .retryUntil(
-        x => x.abs <= Int.MaxValue
-      )
+      .retryUntil(x => x.signum >= 0)
+      .retryUntil(x => x.abs <= Int.MaxValue)
       .retryUntil(!_.isValidInt)
       .map("%f".format(_))
 
   def intsBelowValue(value: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (_ < value)
+    arbitrary[Int].retryUntil(_ < value)
 
   def intsAboveValue(value: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (_ > value)
+    arbitrary[Int].retryUntil(_ > value)
 
   def doublesBelowValue(value: Double): Gen[Double] =
-    arbitrary[Double] retryUntil (_ < value)
+    arbitrary[Double].retryUntil(_ < value)
 
   def positiveInts: Gen[Int] = Gen.choose(0, Int.MaxValue)
 
   def positiveIntsMinMax(min: Int, max: Int): Gen[Int] = Gen.choose(min, max)
 
   def intsOutsideRange(min: Int, max: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (
-      x => x < min || x > max
-    )
+    arbitrary[Int].retryUntil(x => x < min || x > max)
 
   def intsInsideRange(min: Int, max: Int): Gen[Int] =
-    arbitrary[Int] retryUntil (
-      x => x > min && x < max
-    )
+    arbitrary[Int].retryUntil(x => x > min && x < max)
 
   def nonBooleans: Gen[String] =
     nonEmptyString
@@ -158,7 +146,7 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
   } yield chars.mkString
 
   def stringsExceptSpecificValues(excluded: Seq[String]): Gen[String] =
-    nonEmptyString retryUntil (!excluded.contains(_))
+    nonEmptyString.retryUntil(!excluded.contains(_))
 
   def oneOf[T](xs: Seq[Gen[T]]): Gen[T] =
     if (xs.isEmpty) {
@@ -173,9 +161,8 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
     def toMillis(date: LocalDate): Long =
       date.atStartOfDay.atZone(ZoneOffset.UTC).toInstant.toEpochMilli
 
-    Gen.choose(toMillis(min), toMillis(max)).map {
-      millis =>
-        Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDate
+    Gen.choose(toMillis(min), toMillis(max)).map { millis =>
+      Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDate
     }
   }
 
@@ -184,9 +171,8 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
     def toMillis(date: LocalDateTime): Long =
       date.atZone(ZoneOffset.UTC).toInstant.toEpochMilli
 
-    Gen.choose(toMillis(min), toMillis(max)).map {
-      millis =>
-        Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDateTime
+    Gen.choose(toMillis(min), toMillis(max)).map { millis =>
+      Instant.ofEpochMilli(millis).atOffset(ZoneOffset.UTC).toLocalDateTime
     }
   }
 
@@ -220,28 +206,23 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
     dateTimesBetween(
       LocalDateTime.of(1900, 1, 1, 0, 0, 0),
       LocalDateTime.of(2100, 1, 1, 0, 0, 0)
-    ).map(
-      result => result.toLocalTime.minusSeconds(result.getSecond).minusNanos(result.getNano)
-    )
+    ).map(result => result.toLocalTime.minusSeconds(result.getSecond).minusNanos(result.getNano))
   }
 
   implicit lazy val arbitraryLocalDateTime: Arbitrary[LocalDateTime] = Arbitrary {
     dateTimesBetween(
       LocalDateTime.of(1900, 1, 1, 0, 0, 0),
       LocalDateTime.of(2100, 1, 1, 0, 0, 0)
-    ).map(
-      x => x.withNano(0).withSecond(0)
-    )
+    ).map(x => x.withNano(0).withSecond(0))
   }
 
   implicit lazy val arbitraryDateTime: Arbitrary[DateTime] = Arbitrary {
     dateTimesBetween(
       min = LocalDateTime.of(2000, 1, 1, 23, 55, 0),
       max = LocalDateTime.now(ZoneOffset.UTC)
-    ).map {
-      localDateTime =>
-        val dateTimeWithoutSeconds = localDateTime.minusSeconds(localDateTime.getSecond).minusNanos(localDateTime.getNano)
-        DateTime(dateTimeWithoutSeconds)
+    ).map { localDateTime =>
+      val dateTimeWithoutSeconds = localDateTime.minusSeconds(localDateTime.getSecond).minusNanos(localDateTime.getNano)
+      DateTime(dateTimeWithoutSeconds)
     }
   }
 
@@ -259,5 +240,7 @@ trait Generators extends UserAnswersGenerator with ModelGenerators with DomainMo
   implicit lazy val arbitraryAny: Arbitrary[Any] = Arbitrary {
     Gen.oneOf[Any](Gen.alphaNumStr, arbitrary[Int])
   }
+
 }
+
 // scalastyle:on number.of.methods

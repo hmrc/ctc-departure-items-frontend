@@ -31,4 +31,5 @@ case class DescriptionPage(itemIndex: Index) extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.DescriptionController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

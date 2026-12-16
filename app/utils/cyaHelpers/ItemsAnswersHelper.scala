@@ -26,17 +26,17 @@ import play.api.i18n.Messages
 import viewmodels.ListItem
 
 class ItemsAnswersHelper(
-  userAnswers: UserAnswers
+    userAnswers: UserAnswers
 )(implicit messages: Messages, config: FrontendAppConfig)
     extends AnswersHelper(userAnswers, NormalMode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(ItemsSection) {
-      itemIndex =>
-        buildListItem[ItemDomain](
-          nameWhenComplete = _.label,
-          nameWhenInProgress = userAnswers.get(DescriptionPage(itemIndex)),
-          removeRoute = Some(routes.RemoveItemController.onPageLoad(lrn, itemIndex))
-        )(ItemDomain.userAnswersReader(itemIndex).apply(Nil))
+    buildListItems(ItemsSection) { itemIndex =>
+      buildListItem[ItemDomain](
+        nameWhenComplete = _.label,
+        nameWhenInProgress = userAnswers.get(DescriptionPage(itemIndex)),
+        removeRoute = Some(routes.RemoveItemController.onPageLoad(lrn, itemIndex))
+      )(ItemDomain.userAnswersReader(itemIndex).apply(Nil))
     }
+
 }

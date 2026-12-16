@@ -24,25 +24,28 @@ import models.{CheckMode, Index, Mode, NormalMode}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class DangerousGoodsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) extends DangerousGoodsNavigatorProvider {
+class DangerousGoodsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig)
+    extends DangerousGoodsNavigatorProvider {
 
   override def apply(mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index): UserAnswersNavigator =
     mode match {
       case NormalMode => new DangerousGoodsNavigator(mode, itemIndex, dangerousGoodsIndex)
       case CheckMode  => new ItemNavigator(mode, itemIndex)
     }
+
 }
 
 trait DangerousGoodsNavigatorProvider {
   def apply(mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index): UserAnswersNavigator
 }
 
-class DangerousGoodsNavigator(override val mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index)(implicit
-  override val config: FrontendAppConfig
+class DangerousGoodsNavigator(override val mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index)(
+    implicit override val config: FrontendAppConfig
 ) extends UserAnswersNavigator {
 
   override type T = DangerousGoodsDomain
 
-  implicit override val reader: UserAnswersReader[DangerousGoodsDomain] =
+  override implicit val reader: UserAnswersReader[DangerousGoodsDomain] =
     DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil)
+
 }

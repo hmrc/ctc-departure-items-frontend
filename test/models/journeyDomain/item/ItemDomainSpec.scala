@@ -109,23 +109,21 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
         .as[JsArray]
 
       "can be read from user answers" - {
-        "when transport equipment sequence is present" in {
-          forAll(arbitrary[UUID]) {
-            uuid =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransportEquipmentsSection, equipments(uuid))
-                .setValue(TransportEquipmentPage(itemIndex), uuid)
+        "when transport equipment sequence is present" in
+          forAll(arbitrary[UUID]) { uuid =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransportEquipmentsSection, equipments(uuid))
+              .setValue(TransportEquipmentPage(itemIndex), uuid)
 
-              val expectedResult = Some(uuid)
+            val expectedResult = Some(uuid)
 
-              val result = ItemDomain.transportEquipmentReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.transportEquipmentReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                TransportEquipmentPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              TransportEquipmentPage(itemIndex)
+            )
           }
-        }
 
         "when transport equipment sequence is not present" in {
           val expectedResult = None
@@ -156,37 +154,33 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "declarationTypeReader" - {
       "can be read from user answers" - {
-        "when declaration type is not T" in {
-          forAll(arbitrary[String](arbitraryNonTDeclarationType)) {
-            declarationType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, declarationType)
+        "when declaration type is not T" in
+          forAll(arbitrary[String](arbitraryNonTDeclarationType)) { declarationType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
 
-              val expectedResult = None
+            val expectedResult = None
 
-              val result = ItemDomain.declarationTypeReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.declarationTypeReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
+            result.value.value mustEqual expectedResult
           }
-        }
 
-        "when declaration type is T" in {
-          forAll(arbitrary[DeclarationTypeItemLevel]) {
-            declarationType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, T)
-                .setValue(DeclarationTypePage(itemIndex), declarationType)
+        "when declaration type is T" in
+          forAll(arbitrary[DeclarationTypeItemLevel]) { declarationType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, T)
+              .setValue(DeclarationTypePage(itemIndex), declarationType)
 
-              val expectedResult = Some(declarationType)
+            val expectedResult = Some(declarationType)
 
-              val result = ItemDomain.declarationTypeReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.declarationTypeReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                DeclarationTypePage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              DeclarationTypePage(itemIndex)
+            )
           }
-        }
       }
 
       "can not be read from user answers" - {
@@ -205,82 +199,72 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
         }
       }
 
-      "and consignment country of dispatch is defined" in {
-        forAll(arbitrary[String](arbitraryConsignmentDeclarationType)) {
-          declarationType =>
-            forAll(arbitrary[Country]) {
-              country =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationDeclarationTypePage, declarationType)
-                  .setValue(ConsignmentCountryOfDispatchPage, country)
+      "and consignment country of dispatch is defined" in
+        forAll(arbitrary[String](arbitraryConsignmentDeclarationType)) { declarationType =>
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(ConsignmentCountryOfDispatchPage, country)
 
-                val expectedResult = None
+            val expectedResult = None
 
-                val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Nil
-            }
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Nil
+          }
         }
-      }
 
-      "and consignment country of dispatch is undefined" in {
-        forAll(arbitrary[String](arbitraryConsignmentDeclarationType)) {
-          declarationType =>
-            forAll(arbitrary[Country]) {
-              country =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationDeclarationTypePage, declarationType)
-                  .setValue(CountryOfDispatchPage(itemIndex), country)
+      "and consignment country of dispatch is undefined" in
+        forAll(arbitrary[String](arbitraryConsignmentDeclarationType)) { declarationType =>
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, declarationType)
+              .setValue(CountryOfDispatchPage(itemIndex), country)
 
-                val expectedResult = Some(country)
+            val expectedResult = Some(country)
 
-                val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  CountryOfDispatchPage(itemIndex)
-                )
-            }
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              CountryOfDispatchPage(itemIndex)
+            )
+          }
         }
-      }
     }
 
     "countryOfDispatchReader" - {
       "can be read from user answers" - {
-        "and consignment country of dispatch is defined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, TIR)
-                .setValue(ConsignmentCountryOfDispatchPage, country)
+        "and consignment country of dispatch is defined" in
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, TIR)
+              .setValue(ConsignmentCountryOfDispatchPage, country)
 
-              val expectedResult = None
+            val expectedResult = None
 
-              val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Nil
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Nil
           }
-        }
 
-        "and consignment country of dispatch is undefined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, TIR)
-                .setValue(CountryOfDispatchPage(itemIndex), country)
+        "and consignment country of dispatch is undefined" in
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, TIR)
+              .setValue(CountryOfDispatchPage(itemIndex), country)
 
-              val expectedResult = Some(country)
+            val expectedResult = Some(country)
 
-              val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDispatchReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                CountryOfDispatchPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              CountryOfDispatchPage(itemIndex)
+            )
           }
-        }
       }
 
       "can not be read from user answers" - {
@@ -302,39 +286,35 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "countryOfDestinationReader" - {
       "can be read from user answers" - {
-        "when consignment country of destination is defined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, TIR)
-                .setValue(ConsignmentCountryOfDestinationPage, country)
+        "when consignment country of destination is defined" in
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, TIR)
+              .setValue(ConsignmentCountryOfDestinationPage, country)
 
-              val expectedResult = None
+            val expectedResult = None
 
-              val result = ItemDomain.countryOfDestinationReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDestinationReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Nil
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Nil
           }
-        }
 
-        "when consignment country of destination is undefined" in {
-          forAll(arbitrary[Country]) {
-            country =>
-              val userAnswers = emptyUserAnswers
-                .setValue(TransitOperationDeclarationTypePage, TIR)
-                .setValue(CountryOfDestinationPage(itemIndex), country)
+        "when consignment country of destination is undefined" in
+          forAll(arbitrary[Country]) { country =>
+            val userAnswers = emptyUserAnswers
+              .setValue(TransitOperationDeclarationTypePage, TIR)
+              .setValue(CountryOfDestinationPage(itemIndex), country)
 
-              val expectedResult = Some(country)
+            val expectedResult = Some(country)
 
-              val result = ItemDomain.countryOfDestinationReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.countryOfDestinationReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                CountryOfDestinationPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              CountryOfDestinationPage(itemIndex)
+            )
           }
-        }
       }
 
       "can not be read from user answers" - {
@@ -355,103 +335,45 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     "ucrReader" - {
       "can be read from user answers" - {
 
-        "when consignment UCR is defined" in {
-          forAll(nonEmptyString) {
-            ucr =>
-              val userAnswers = emptyUserAnswers
-                .setValue(ConsignmentUCRPage, ucr)
+        "when consignment UCR is defined" in
+          forAll(nonEmptyString) { ucr =>
+            val userAnswers = emptyUserAnswers
+              .setValue(ConsignmentUCRPage, ucr)
 
-              val expectedResult = None
+            val expectedResult = None
 
-              val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Nil
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Nil
           }
-        }
 
         "when consignment UCR is undefined" - {
           "and consignment transport is defined" - {
-            "and add ucr is answered yes" in {
-              forAll(nonEmptyString, arbitrary[UUID]) {
-                (ucr, documentUUID) =>
-                  val documents = Json
-                    .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Transport",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                    .as[JsArray]
+            "and add ucr is answered yes" in
+              forAll(nonEmptyString, arbitrary[UUID]) { (ucr, documentUUID) =>
+                val documents = Json
+                  .parse(s"""
+                            |[
+                            |    {
+                            |      "attachToAllItems" : true,
+                            |      "type" : {
+                            |        "type" : "Transport",
+                            |        "code" : "Code 1",
+                            |        "description" : "Description 1"
+                            |      },
+                            |      "details" : {
+                            |        "documentReferenceNumber" : "Ref no. 1",
+                            |        "uuid" : "$documentUUID"
+                            |      }
+                            |    }
+                            |]
+                            |""".stripMargin)
+                  .as[JsArray]
 
-                  val userAnswers = emptyUserAnswers
-                    .setValue(external.DocumentsSection, documents)
-                    .setValue(AddUCRYesNoPage(itemIndex), true)
-                    .setValue(UniqueConsignmentReferencePage(itemIndex), ucr)
-
-                  val expectedResult = Some(ucr)
-
-                  val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.value.value mustEqual expectedResult
-                  result.value.pages mustEqual Seq(
-                    AddUCRYesNoPage(itemIndex),
-                    UniqueConsignmentReferencePage(itemIndex)
-                  )
-              }
-            }
-
-            "and add ucr is answered no" in {
-              forAll(arbitrary[UUID]) {
-                documentUUID =>
-                  val documents = Json
-                    .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Transport",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                    .as[JsArray]
-                  val userAnswers = emptyUserAnswers
-                    .setValue(external.DocumentsSection, documents)
-                    .setValue(AddUCRYesNoPage(itemIndex), false)
-
-                  val expectedResult = None
-
-                  val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.value.value mustEqual expectedResult
-                  result.value.pages mustEqual Seq(
-                    AddUCRYesNoPage(itemIndex)
-                  )
-              }
-            }
-          }
-
-          "and consignment transport is undefined" in {
-            forAll(nonEmptyString) {
-              ucr =>
                 val userAnswers = emptyUserAnswers
+                  .setValue(external.DocumentsSection, documents)
+                  .setValue(AddUCRYesNoPage(itemIndex), true)
                   .setValue(UniqueConsignmentReferencePage(itemIndex), ucr)
 
                 val expectedResult = Some(ucr)
@@ -460,10 +382,60 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
                 result.value.value mustEqual expectedResult
                 result.value.pages mustEqual Seq(
+                  AddUCRYesNoPage(itemIndex),
                   UniqueConsignmentReferencePage(itemIndex)
                 )
-            }
+              }
+
+            "and add ucr is answered no" in
+              forAll(arbitrary[UUID]) { documentUUID =>
+                val documents = Json
+                  .parse(s"""
+                            |[
+                            |    {
+                            |      "attachToAllItems" : true,
+                            |      "type" : {
+                            |        "type" : "Transport",
+                            |        "code" : "Code 1",
+                            |        "description" : "Description 1"
+                            |      },
+                            |      "details" : {
+                            |        "documentReferenceNumber" : "Ref no. 1",
+                            |        "uuid" : "$documentUUID"
+                            |      }
+                            |    }
+                            |]
+                            |""".stripMargin)
+                  .as[JsArray]
+                val userAnswers = emptyUserAnswers
+                  .setValue(external.DocumentsSection, documents)
+                  .setValue(AddUCRYesNoPage(itemIndex), false)
+
+                val expectedResult = None
+
+                val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
+
+                result.value.value mustEqual expectedResult
+                result.value.pages mustEqual Seq(
+                  AddUCRYesNoPage(itemIndex)
+                )
+              }
           }
+
+          "and consignment transport is undefined" in
+            forAll(nonEmptyString) { ucr =>
+              val userAnswers = emptyUserAnswers
+                .setValue(UniqueConsignmentReferencePage(itemIndex), ucr)
+
+              val expectedResult = Some(ucr)
+
+              val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
+
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                UniqueConsignmentReferencePage(itemIndex)
+              )
+            }
 
         }
       }
@@ -483,74 +455,68 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
           "and consignment transport is defined" - {
 
-            "and AddUCRYesNo page is unanswered" in {
+            "and AddUCRYesNo page is unanswered" in
+              forAll(arbitrary[UUID]) { documentUUID =>
+                val documents = Json
+                  .parse(s"""
+                            |[
+                            |    {
+                            |      "attachToAllItems" : true,
+                            |      "type" : {
+                            |        "type" : "Transport",
+                            |        "code" : "Code 1",
+                            |        "description" : "Description 1"
+                            |      },
+                            |      "details" : {
+                            |        "documentReferenceNumber" : "Ref no. 1",
+                            |        "uuid" : "$documentUUID"
+                            |      }
+                            |    }
+                            |]
+                            |""".stripMargin)
+                  .as[JsArray]
+                val userAnswers = emptyUserAnswers
+                  .setValue(external.DocumentsSection, documents)
 
-              forAll(arbitrary[UUID]) {
-                documentUUID =>
-                  val documents = Json
-                    .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Transport",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                    .as[JsArray]
-                  val userAnswers = emptyUserAnswers
-                    .setValue(external.DocumentsSection, documents)
+                val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
 
-                  val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.left.value.page mustEqual AddUCRYesNoPage(itemIndex)
-                  result.left.value.pages mustEqual Seq(
-                    AddUCRYesNoPage(itemIndex)
-                  )
+                result.left.value.page mustEqual AddUCRYesNoPage(itemIndex)
+                result.left.value.pages mustEqual Seq(
+                  AddUCRYesNoPage(itemIndex)
+                )
               }
-            }
-            "and UCR page is unanswered" in {
+            "and UCR page is unanswered" in
+              forAll(arbitrary[UUID]) { documentUUID =>
+                val documents = Json
+                  .parse(s"""
+                            |[
+                            |    {
+                            |      "attachToAllItems" : true,
+                            |      "type" : {
+                            |        "type" : "Transport",
+                            |        "code" : "Code 1",
+                            |        "description" : "Description 1"
+                            |      },
+                            |      "details" : {
+                            |        "documentReferenceNumber" : "Ref no. 1",
+                            |        "uuid" : "$documentUUID"
+                            |      }
+                            |    }
+                            |]
+                            |""".stripMargin)
+                  .as[JsArray]
+                val userAnswers = emptyUserAnswers
+                  .setValue(external.DocumentsSection, documents)
+                  .setValue(AddUCRYesNoPage(itemIndex), true)
 
-              forAll(arbitrary[UUID]) {
-                documentUUID =>
-                  val documents = Json
-                    .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Transport",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                    .as[JsArray]
-                  val userAnswers = emptyUserAnswers
-                    .setValue(external.DocumentsSection, documents)
-                    .setValue(AddUCRYesNoPage(itemIndex), true)
+                val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
 
-                  val result = ItemDomain.ucrReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.left.value.page mustEqual UniqueConsignmentReferencePage(itemIndex)
-                  result.left.value.pages mustEqual Seq(
-                    AddUCRYesNoPage(itemIndex),
-                    UniqueConsignmentReferencePage(itemIndex)
-                  )
+                result.left.value.page mustEqual UniqueConsignmentReferencePage(itemIndex)
+                result.left.value.pages mustEqual Seq(
+                  AddUCRYesNoPage(itemIndex),
+                  UniqueConsignmentReferencePage(itemIndex)
+                )
               }
-            }
           }
         }
       }
@@ -573,24 +539,22 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
           )
         }
 
-        "when CUS code is answered" in {
-          forAll(nonEmptyString) {
-            cusCode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCUSCodeYesNoPage(itemIndex), true)
-                .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), cusCode)
+        "when CUS code is answered" in
+          forAll(nonEmptyString) { cusCode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCUSCodeYesNoPage(itemIndex), true)
+              .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), cusCode)
 
-              val expectedResult = Some(cusCode)
+            val expectedResult = Some(cusCode)
 
-              val result = ItemDomain.cusCodeReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.cusCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AddCUSCodeYesNoPage(itemIndex),
-                CustomsUnionAndStatisticsCodePage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AddCUSCodeYesNoPage(itemIndex),
+              CustomsUnionAndStatisticsCodePage(itemIndex)
+            )
           }
-        }
       }
 
       "can not be read from user answers" - {
@@ -635,73 +599,33 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
         }
 
         "when status is not set to amend " - {
-          "and commodity code should be set" in {
-            forAll(nonEmptyString) {
-              commodityCode =>
-                val userAnswers = emptyUserAnswers
-                  .copy(status = SubmissionState.NotSubmitted)
-                  .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
-                  .setValue(CommodityCodePage(itemIndex), commodityCode)
-                  .setValue(TransitOperationTIRCarnetNumberPage, "")
+          "and commodity code should be set" in
+            forAll(nonEmptyString) { commodityCode =>
+              val userAnswers = emptyUserAnswers
+                .copy(status = SubmissionState.NotSubmitted)
+                .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
+                .setValue(CommodityCodePage(itemIndex), commodityCode)
+                .setValue(TransitOperationTIRCarnetNumberPage, "")
 
-                val expectedResult = Some(commodityCode)
+              val expectedResult = Some(commodityCode)
 
-                val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddCommodityCodeYesNoPage(itemIndex),
-                  CommodityCodePage(itemIndex)
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddCommodityCodeYesNoPage(itemIndex),
+                CommodityCodePage(itemIndex)
+              )
             }
 
-          }
         }
 
         "and TIR Carnet reference number is defined" - {
-          "and commodity code has been provided" in {
-            forAll(nonEmptyString, nonEmptyString) {
-              (tirReference, commodityCode) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
-                  .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
-                  .setValue(CommodityCodePage(itemIndex), commodityCode)
-
-                val expectedResult = Some(commodityCode)
-
-                val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
-
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddCommodityCodeYesNoPage(itemIndex),
-                  CommodityCodePage(itemIndex)
-                )
-            }
-          }
-
-          "and commodity code has not been provided" in {
-            forAll(nonEmptyString) {
-              tirReference =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
-                  .setValue(AddCommodityCodeYesNoPage(itemIndex), false)
-
-                val expectedResult = None
-
-                val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
-
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddCommodityCodeYesNoPage(itemIndex)
-                )
-            }
-          }
-        }
-
-        "when TIR Carnet reference number is undefined" in {
-          forAll(nonEmptyString) {
-            commodityCode =>
+          "and commodity code has been provided" in
+            forAll(nonEmptyString, nonEmptyString) { (tirReference, commodityCode) =>
               val userAnswers = emptyUserAnswers
+                .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
+                .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
                 .setValue(CommodityCodePage(itemIndex), commodityCode)
 
               val expectedResult = Some(commodityCode)
@@ -710,46 +634,74 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
               result.value.value mustEqual expectedResult
               result.value.pages mustEqual Seq(
+                AddCommodityCodeYesNoPage(itemIndex),
                 CommodityCodePage(itemIndex)
               )
-          }
+            }
+
+          "and commodity code has not been provided" in
+            forAll(nonEmptyString) { tirReference =>
+              val userAnswers = emptyUserAnswers
+                .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
+                .setValue(AddCommodityCodeYesNoPage(itemIndex), false)
+
+              val expectedResult = None
+
+              val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
+
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddCommodityCodeYesNoPage(itemIndex)
+              )
+            }
         }
+
+        "when TIR Carnet reference number is undefined" in
+          forAll(nonEmptyString) { commodityCode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
+
+            val expectedResult = Some(commodityCode)
+
+            val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
+
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              CommodityCodePage(itemIndex)
+            )
+          }
       }
 
       "can not be read from user answers" - {
 
         "and TIR Carnet reference number is defined" - {
-          "and add commodity code yes/no is unanswered" in {
-            forAll(nonEmptyString) {
-              tirReference =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
+          "and add commodity code yes/no is unanswered" in
+            forAll(nonEmptyString) { tirReference =>
+              val userAnswers = emptyUserAnswers
+                .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
 
-                val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual AddCommodityCodeYesNoPage(itemIndex)
-                result.left.value.pages mustEqual Seq(
-                  AddCommodityCodeYesNoPage(itemIndex)
-                )
+              result.left.value.page mustEqual AddCommodityCodeYesNoPage(itemIndex)
+              result.left.value.pages mustEqual Seq(
+                AddCommodityCodeYesNoPage(itemIndex)
+              )
             }
-          }
 
-          "and commodity code is unanswered" in {
-            forAll(nonEmptyString) {
-              tirReference =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
-                  .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
+          "and commodity code is unanswered" in
+            forAll(nonEmptyString) { tirReference =>
+              val userAnswers = emptyUserAnswers
+                .setValue(TransitOperationTIRCarnetNumberPage, tirReference)
+                .setValue(AddCommodityCodeYesNoPage(itemIndex), true)
 
-                val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.commodityCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.left.value.page mustEqual CommodityCodePage(itemIndex)
-                result.left.value.pages mustEqual Seq(
-                  AddCommodityCodeYesNoPage(itemIndex),
-                  CommodityCodePage(itemIndex)
-                )
+              result.left.value.page mustEqual CommodityCodePage(itemIndex)
+              result.left.value.pages mustEqual Seq(
+                AddCommodityCodeYesNoPage(itemIndex),
+                CommodityCodePage(itemIndex)
+              )
             }
-          }
         }
 
         "when TIR Carnet reference number is undefined" - {
@@ -781,26 +733,24 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
             result.value.pages mustEqual Nil
           }
 
-          "and office of departure is not in CL112" in {
-            forAll(nonEmptyString, nonEmptyString) {
-              (commodityCode, combinedNomenclatureCode) =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(CommodityCodePage(itemIndex), commodityCode)
-                  .setValue(CustomsOfficeOfDepartureInCL112Page, false)
-                  .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
-                  .setValue(CombinedNomenclatureCodePage(itemIndex), combinedNomenclatureCode)
+          "and office of departure is not in CL112" in
+            forAll(nonEmptyString, nonEmptyString) { (commodityCode, combinedNomenclatureCode) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(CommodityCodePage(itemIndex), commodityCode)
+                .setValue(CustomsOfficeOfDepartureInCL112Page, false)
+                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+                .setValue(CombinedNomenclatureCodePage(itemIndex), combinedNomenclatureCode)
 
-                val expectedResult = Some(combinedNomenclatureCode)
+              val expectedResult = Some(combinedNomenclatureCode)
 
-                val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddCombinedNomenclatureCodeYesNoPage(itemIndex),
-                  CombinedNomenclatureCodePage(itemIndex)
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddCombinedNomenclatureCodeYesNoPage(itemIndex),
+                CombinedNomenclatureCodePage(itemIndex)
+              )
             }
-          }
         }
 
         "when commodity code is undefined" in {
@@ -815,69 +765,63 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
       "can not be read from user answers" - {
 
-        "when add combined nomenclature code yes/no is unanswered" in {
-          forAll(nonEmptyString) {
-            commodityCode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, false)
+        "when add combined nomenclature code yes/no is unanswered" in
+          forAll(nonEmptyString) { commodityCode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, false)
 
-              val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual AddCombinedNomenclatureCodeYesNoPage(itemIndex)
-              result.left.value.pages mustEqual Seq(
-                AddCombinedNomenclatureCodeYesNoPage(itemIndex)
-              )
+            result.left.value.page mustEqual AddCombinedNomenclatureCodeYesNoPage(itemIndex)
+            result.left.value.pages mustEqual Seq(
+              AddCombinedNomenclatureCodeYesNoPage(itemIndex)
+            )
           }
-        }
 
-        "when combined nomenclature code is unanswered" in {
-          forAll(nonEmptyString) {
-            commodityCode =>
-              val userAnswers = emptyUserAnswers
-                .setValue(CommodityCodePage(itemIndex), commodityCode)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, false)
-                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+        "when combined nomenclature code is unanswered" in
+          forAll(nonEmptyString) { commodityCode =>
+            val userAnswers = emptyUserAnswers
+              .setValue(CommodityCodePage(itemIndex), commodityCode)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, false)
+              .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
 
-              val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.combinedNomenclatureCodeReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.left.value.page mustEqual CombinedNomenclatureCodePage(itemIndex)
-              result.left.value.pages mustEqual Seq(
-                AddCombinedNomenclatureCodeYesNoPage(itemIndex),
-                CombinedNomenclatureCodePage(itemIndex)
-              )
+            result.left.value.page mustEqual CombinedNomenclatureCodePage(itemIndex)
+            result.left.value.pages mustEqual Seq(
+              AddCombinedNomenclatureCodeYesNoPage(itemIndex),
+              CombinedNomenclatureCodePage(itemIndex)
+            )
           }
-        }
       }
     }
 
     "dangerousGoodsReader" - {
       "can be read from user answers" - {
-        "when dangerous goods added" in {
-          forAll(nonEmptyString) {
-            unNumber =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddDangerousGoodsYesNoPage(itemIndex), true)
-                .setValue(UNNumberPage(itemIndex, dangerousGoodsIndex), unNumber)
+        "when dangerous goods added" in
+          forAll(nonEmptyString) { unNumber =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddDangerousGoodsYesNoPage(itemIndex), true)
+              .setValue(UNNumberPage(itemIndex, dangerousGoodsIndex), unNumber)
 
-              val expectedResult = Some(
-                DangerousGoodsListDomain(
-                  Seq(
-                    DangerousGoodsDomain(unNumber)(itemIndex, dangerousGoodsIndex)
-                  )
-                )(itemIndex)
-              )
+            val expectedResult = Some(
+              DangerousGoodsListDomain(
+                Seq(
+                  DangerousGoodsDomain(unNumber)(itemIndex, dangerousGoodsIndex)
+                )
+              )(itemIndex)
+            )
 
-              val result = ItemDomain.dangerousGoodsReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.dangerousGoodsReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AddDangerousGoodsYesNoPage(itemIndex),
-                UNNumberPage(itemIndex, dangerousGoodsIndex),
-                AddAnotherDangerousGoodsPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AddDangerousGoodsYesNoPage(itemIndex),
+              UNNumberPage(itemIndex, dangerousGoodsIndex),
+              AddAnotherDangerousGoodsPage(itemIndex)
+            )
           }
-        }
 
         "when dangerous goods not added" in {
           val userAnswers = emptyUserAnswers
@@ -909,62 +853,58 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     "netWeightReader" - {
       "can be read from user answers" - {
         "when net weight is defined" - {
-          "and previousExport Document exists" in {
-            forAll(positiveBigDecimals, arbitrary[UUID]) {
-              (netWeight, documentUUID) =>
-                val documents = Json
-                  .parse(s"""
-                       |[
-                       |    {
-                       |      "attachToAllItems" : true,
-                       |      "type" : {
-                       |        "type" : "PreviousExport",
-                       |        "code" : "Code 1",
-                       |        "description" : "Description 1"
-                       |      },
-                       |      "details" : {
-                       |        "documentReferenceNumber" : "Ref no. 1",
-                       |        "uuid" : "$documentUUID"
-                       |      }
-                       |    }
-                       |]
-                       |""".stripMargin)
-                  .as[JsArray]
+          "and previousExport Document exists" in
+            forAll(positiveBigDecimals, arbitrary[UUID]) { (netWeight, documentUUID) =>
+              val documents = Json
+                .parse(s"""
+                          |[
+                          |    {
+                          |      "attachToAllItems" : true,
+                          |      "type" : {
+                          |        "type" : "PreviousExport",
+                          |        "code" : "Code 1",
+                          |        "description" : "Description 1"
+                          |      },
+                          |      "details" : {
+                          |        "documentReferenceNumber" : "Ref no. 1",
+                          |        "uuid" : "$documentUUID"
+                          |      }
+                          |    }
+                          |]
+                          |""".stripMargin)
+                .as[JsArray]
 
-                val userAnswers = emptyUserAnswers
-                  .setValue(external.DocumentsSection, documents)
-                  .setValue(NetWeightPage(itemIndex), netWeight)
+              val userAnswers = emptyUserAnswers
+                .setValue(external.DocumentsSection, documents)
+                .setValue(NetWeightPage(itemIndex), netWeight)
 
-                val expectedResult = Some(netWeight)
+              val expectedResult = Some(netWeight)
 
-                val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  NetWeightPage(itemIndex)
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                NetWeightPage(itemIndex)
+              )
             }
-          }
 
-          "and reduced data indicator is 0" in {
-            forAll(positiveBigDecimals) {
-              netWeight =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(ApprovedOperatorPage, false)
-                  .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
-                  .setValue(NetWeightPage(itemIndex), netWeight)
+          "and reduced data indicator is 0" in
+            forAll(positiveBigDecimals) { netWeight =>
+              val userAnswers = emptyUserAnswers
+                .setValue(ApprovedOperatorPage, false)
+                .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
+                .setValue(NetWeightPage(itemIndex), netWeight)
 
-                val expectedResult = Some(netWeight)
+              val expectedResult = Some(netWeight)
 
-                val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddItemNetWeightYesNoPage(itemIndex),
-                  NetWeightPage(itemIndex)
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddItemNetWeightYesNoPage(itemIndex),
+                NetWeightPage(itemIndex)
+              )
             }
-          }
 
           "and reduced indicator is 1" in {
             val userAnswers = emptyUserAnswers
@@ -978,24 +918,22 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
             result.value.pages mustEqual Nil
           }
 
-          "and reduced indicator is undefined (infer as false)" in {
-            forAll(positiveBigDecimals) {
-              netWeight =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
-                  .setValue(NetWeightPage(itemIndex), netWeight)
+          "and reduced indicator is undefined (infer as false)" in
+            forAll(positiveBigDecimals) { netWeight =>
+              val userAnswers = emptyUserAnswers
+                .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
+                .setValue(NetWeightPage(itemIndex), netWeight)
 
-                val expectedResult = Some(netWeight)
+              val expectedResult = Some(netWeight)
 
-                val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
+              val result = ItemDomain.netWeightReader(itemIndex).apply(Nil).run(userAnswers)
 
-                result.value.value mustEqual expectedResult
-                result.value.pages mustEqual Seq(
-                  AddItemNetWeightYesNoPage(itemIndex),
-                  NetWeightPage(itemIndex)
-                )
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                AddItemNetWeightYesNoPage(itemIndex),
+                NetWeightPage(itemIndex)
+              )
             }
-          }
         }
 
         "when net weight is not defined" in {
@@ -1047,24 +985,22 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "supplementaryUnitsReader" - {
       "can be read from user answers" - {
-        "when supplementary units added" in {
-          forAll(positiveBigDecimals) {
-            supplementaryUnit =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
-                .setValue(SupplementaryUnitsPage(itemIndex), supplementaryUnit)
+        "when supplementary units added" in
+          forAll(positiveBigDecimals) { supplementaryUnit =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddSupplementaryUnitsYesNoPage(itemIndex), true)
+              .setValue(SupplementaryUnitsPage(itemIndex), supplementaryUnit)
 
-              val expectedResult = Some(supplementaryUnit)
+            val expectedResult = Some(supplementaryUnit)
 
-              val result = ItemDomain.supplementaryUnitsReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.supplementaryUnitsReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AddSupplementaryUnitsYesNoPage(itemIndex),
-                SupplementaryUnitsPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AddSupplementaryUnitsYesNoPage(itemIndex),
+              SupplementaryUnitsPage(itemIndex)
+            )
           }
-        }
 
         "when supplementary units not added" in {
           val userAnswers = emptyUserAnswers
@@ -1095,71 +1031,71 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "packagesReader" - {
       "can be read from user answers" - {
-        "when unpacked packageType added" in {
-          forAll(arbitrary[PackageType](arbitraryUnpackedPackageType), Gen.posNum[Int].sample.value, arbitrary[String]) {
-            (packageType, quantity, shippingMark) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "when unpacked packageType added" in
+          forAll(
+            arbitrary[PackageType](arbitraryUnpackedPackageType),
+            Gen.posNum[Int].sample.value,
+            arbitrary[String]
+          ) { (packageType, quantity, shippingMark) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+              .setValue(NumberOfPackagesPage(itemIndex, packageIndex), quantity)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val expectedResult =
-                PackagesDomain(
-                  Seq(
-                    PackageDomain(
-                      packageType,
-                      Some(quantity),
-                      Some(shippingMark)
-                    )(itemIndex, packageIndex)
-                  )
-                )(itemIndex)
+            val expectedResult =
+              PackagesDomain(
+                Seq(
+                  PackageDomain(
+                    packageType,
+                    Some(quantity),
+                    Some(shippingMark)
+                  )(itemIndex, packageIndex)
+                )
+              )(itemIndex)
 
-              val result = ItemDomain.packagesReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.packagesReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                PackageTypePage(itemIndex, packageIndex),
-                NumberOfPackagesPage(itemIndex, packageIndex),
-                AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                ShippingMarkPage(itemIndex, packageIndex),
-                AddAnotherPackagePage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              PackageTypePage(itemIndex, packageIndex),
+              NumberOfPackagesPage(itemIndex, packageIndex),
+              AddShippingMarkYesNoPage(itemIndex, packageIndex),
+              ShippingMarkPage(itemIndex, packageIndex),
+              AddAnotherPackagePage(itemIndex)
+            )
           }
-        }
 
-        "when bulk packageType added" in {
-          forAll(arbitrary[PackageType](arbitraryBulkPackageType), arbitrary[String]) {
-            (packageType, shippingMark) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
-                .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
+        "when bulk packageType added" in
+          forAll(arbitrary[PackageType](arbitraryBulkPackageType), arbitrary[String]) { (packageType, shippingMark) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(PackageTypePage(itemIndex, packageIndex), packageType)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, packageIndex), true)
+              .setValue(ShippingMarkPage(itemIndex, packageIndex), shippingMark)
 
-              val expectedResult =
-                PackagesDomain(
-                  Seq(
-                    PackageDomain(
-                      packageType,
-                      None,
-                      Some(shippingMark)
-                    )(itemIndex, packageIndex)
-                  )
-                )(itemIndex)
+            val expectedResult =
+              PackagesDomain(
+                Seq(
+                  PackageDomain(
+                    packageType,
+                    None,
+                    Some(shippingMark)
+                  )(itemIndex, packageIndex)
+                )
+              )(itemIndex)
 
-              val result = ItemDomain.packagesReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.packagesReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                PackageTypePage(itemIndex, packageIndex),
-                AddShippingMarkYesNoPage(itemIndex, packageIndex),
-                ShippingMarkPage(itemIndex, packageIndex),
-                AddAnotherPackagePage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              PackageTypePage(itemIndex, packageIndex),
+              AddShippingMarkYesNoPage(itemIndex, packageIndex),
+              ShippingMarkPage(itemIndex, packageIndex),
+              AddAnotherPackagePage(itemIndex)
+            )
           }
-        }
 
-        "when other packageType added" in {
+        "when other packageType added" in
           forAll(arbitrary[PackageType](arbitraryOtherPackageType), arbitrary[String], positiveInts) {
             (packageType, shippingMark, numberOfPackages) =>
               val userAnswers = emptyUserAnswers
@@ -1188,7 +1124,6 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                 AddAnotherPackagePage(itemIndex)
               )
           }
-        }
       }
 
       "can not be read from user answers" - {
@@ -1204,15 +1139,13 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     }
 
     "consigneeReader" - {
-      "then result must not be defined" in {
-        forAll(arbitraryConsigneeAnswers(emptyUserAnswers, itemIndex)) {
-          userAnswers =>
-            val result = ItemDomain.consigneeReader().apply(Nil).run(userAnswers)
+      "then result must not be defined" in
+        forAll(arbitraryConsigneeAnswers(emptyUserAnswers, itemIndex)) { userAnswers =>
+          val result = ItemDomain.consigneeReader().apply(Nil).run(userAnswers)
 
-            result.value.value must not be defined
-            result.value.pages mustEqual Nil
+          result.value.value must not be defined
+          result.value.pages mustEqual Nil
         }
-      }
     }
 
     "documentsReader" - {
@@ -1235,10 +1168,129 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
           "and Consignment level previous document is defined for all items" - {
 
-            "and InferredAddDocumentsYesNoPage is true" in {
+            "and InferredAddDocumentsYesNoPage is true" in
+              forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
+                val documents = Json
+                  .parse(s"""
+                            |[
+                            |    {
+                            |      "attachToAllItems" : true,
+                            |      "type" : {
+                            |        "type" : "Previous",
+                            |        "code" : "Code 1",
+                            |        "description" : "Description 1"
+                            |      },
+                            |      "details" : {
+                            |        "documentReferenceNumber" : "Ref no. 1",
+                            |        "uuid" : "$documentUUID"
+                            |      }
+                            |    }
+                            |]
+                            |""".stripMargin)
+                  .as[JsArray]
 
-              forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) {
-                (declarationType, documentUUID) =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(InferredAddDocumentsYesNoPage(itemIndex), true)
+                  .setValue(external.DocumentsSection, documents)
+                  .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
+
+                val expectedResult = Some(
+                  DocumentsDomain(
+                    Seq(
+                      DocumentDomain(documentUUID)(itemIndex, Index(0))
+                    )
+                  )(itemIndex)
+                )
+
+                val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
+
+                result.value.value mustEqual expectedResult
+                result.value.pages mustEqual Seq(
+                  DocumentPage(itemIndex, Index(0)),
+                  AddAnotherDocumentPage(itemIndex)
+                )
+              }
+          }
+
+          "and Consignment level previous document is not defined" in
+            forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
+              val userAnswers = emptyUserAnswers
+                .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+                .setValue(TransitOperationDeclarationTypePage, declarationType)
+                .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
+
+              val expectedResult = Some(
+                DocumentsDomain(
+                  Seq(
+                    DocumentDomain(documentUUID)(itemIndex, Index(0))
+                  )
+                )(itemIndex)
+              )
+
+              val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
+
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                DocumentPage(itemIndex, Index(0)),
+                AddAnotherDocumentPage(itemIndex)
+              )
+            }
+
+          "and Consignment level previous document is defined but not for all items" in
+            forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
+              val documents = Json
+                .parse(s"""
+                          |[
+                          |    {
+                          |      "attachToAllItems" : false,
+                          |      "type" : {
+                          |        "type" : "Previous",
+                          |        "code" : "Code 1",
+                          |        "description" : "Description 1"
+                          |      },
+                          |      "details" : {
+                          |        "documentReferenceNumber" : "Ref no. 1",
+                          |        "uuid" : "$documentUUID"
+                          |      }
+                          |    }
+                          |]
+                          |""".stripMargin)
+                .as[JsArray]
+
+              val userAnswers = emptyUserAnswers
+                .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+                .setValue(TransitOperationDeclarationTypePage, declarationType)
+                .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
+                .setValue(external.DocumentsSection, documents)
+
+              val expectedResult = Some(
+                DocumentsDomain(
+                  Seq(
+                    DocumentDomain(documentUUID)(itemIndex, Index(0))
+                  )
+                )(itemIndex)
+              )
+
+              val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
+
+              result.value.value mustEqual expectedResult
+              result.value.pages mustEqual Seq(
+                DocumentPage(itemIndex, Index(0)),
+                AddAnotherDocumentPage(itemIndex)
+              )
+            }
+        }
+
+        "when mixed declaration type (T) and GB office of departure" - {
+
+          "and item level declaration type is T2 or T2F" - {
+
+            "and Consignment level previous document is defined for all items" - {
+
+              "and InferredAddDocumentsYesNoPage is true" in
+                forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
                   val documents = Json
                     .parse(s"""
                               |[
@@ -1260,7 +1312,8 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
                   val userAnswers = emptyUserAnswers
                     .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                    .setValue(TransitOperationDeclarationTypePage, declarationType)
+                    .setValue(TransitOperationDeclarationTypePage, T)
+                    .setValue(DeclarationTypePage(index), declarationType)
                     .setValue(InferredAddDocumentsYesNoPage(itemIndex), true)
                     .setValue(external.DocumentsSection, documents)
                     .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
@@ -1280,17 +1333,15 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     DocumentPage(itemIndex, Index(0)),
                     AddAnotherDocumentPage(itemIndex)
                   )
-              }
+                }
             }
-          }
 
-          "and Consignment level previous document is not defined" in {
-
-            forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) {
-              (declarationType, documentUUID) =>
+            "and Consignment level previous document is not defined" in
+              forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
                 val userAnswers = emptyUserAnswers
                   .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(TransitOperationDeclarationTypePage, T)
+                  .setValue(DeclarationTypePage(index), declarationType)
                   .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
 
                 val expectedResult = Some(
@@ -1308,13 +1359,10 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                   DocumentPage(itemIndex, Index(0)),
                   AddAnotherDocumentPage(itemIndex)
                 )
-            }
-          }
+              }
 
-          "and Consignment level previous document is defined but not for all items" in {
-
-            forAll(genForT2OrT2FConsignmentLevel, arbitrary[UUID]) {
-              (declarationType, documentUUID) =>
+            "and Consignment level previous document is defined but not for all items" in
+              forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) { (declarationType, documentUUID) =>
                 val documents = Json
                   .parse(s"""
                             |[
@@ -1336,7 +1384,8 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
                 val userAnswers = emptyUserAnswers
                   .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                  .setValue(TransitOperationDeclarationTypePage, declarationType)
+                  .setValue(TransitOperationDeclarationTypePage, T)
+                  .setValue(DeclarationTypePage(index), declarationType)
                   .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
                   .setValue(external.DocumentsSection, documents)
 
@@ -1355,103 +1404,20 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                   DocumentPage(itemIndex, Index(0)),
                   AddAnotherDocumentPage(itemIndex)
                 )
-            }
+              }
           }
-        }
 
-        "when mixed declaration type (T) and GB office of departure" - {
+          "and item level declaration type is not T2 or T2F" - {
 
-          "and item level declaration type is T2 or T2F" - {
+            "and ConsignmentAddDocumentsPage is true" - {
 
-            "and Consignment level previous document is defined for all items" - {
-
-              "and InferredAddDocumentsYesNoPage is true" in {
-
-                forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) {
-                  (declarationType, documentUUID) =>
-                    val documents = Json
-                      .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Previous",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                      .as[JsArray]
-
-                    val userAnswers = emptyUserAnswers
-                      .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                      .setValue(TransitOperationDeclarationTypePage, T)
-                      .setValue(DeclarationTypePage(index), declarationType)
-                      .setValue(InferredAddDocumentsYesNoPage(itemIndex), true)
-                      .setValue(external.DocumentsSection, documents)
-                      .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
-
-                    val expectedResult = Some(
-                      DocumentsDomain(
-                        Seq(
-                          DocumentDomain(documentUUID)(itemIndex, Index(0))
-                        )
-                      )(itemIndex)
-                    )
-
-                    val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
-
-                    result.value.value mustEqual expectedResult
-                    result.value.pages mustEqual Seq(
-                      DocumentPage(itemIndex, Index(0)),
-                      AddAnotherDocumentPage(itemIndex)
-                    )
-                }
-              }
-            }
-
-            "and Consignment level previous document is not defined" in {
-
-              forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) {
-                (declarationType, documentUUID) =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                    .setValue(TransitOperationDeclarationTypePage, T)
-                    .setValue(DeclarationTypePage(index), declarationType)
-                    .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
-
-                  val expectedResult = Some(
-                    DocumentsDomain(
-                      Seq(
-                        DocumentDomain(documentUUID)(itemIndex, Index(0))
-                      )
-                    )(itemIndex)
-                  )
-
-                  val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.value.value mustEqual expectedResult
-                  result.value.pages mustEqual Seq(
-                    DocumentPage(itemIndex, Index(0)),
-                    AddAnotherDocumentPage(itemIndex)
-                  )
-              }
-            }
-
-            "and Consignment level previous document is defined but not for all items" in {
-
-              forAll(genForT2OrT2FItemLevel, arbitrary[UUID]) {
-                (declarationType, documentUUID) =>
+              "and InferredAddDocumentsYesNoPage is true" in
+                forAll(genForNonT2OrT2F, arbitrary[UUID]) { (declarationType, documentUUID) =>
                   val documents = Json
                     .parse(s"""
                               |[
                               |    {
-                              |      "attachToAllItems" : false,
+                              |      "attachToAllItems" : true,
                               |      "type" : {
                               |        "type" : "Previous",
                               |        "code" : "Code 1",
@@ -1470,8 +1436,10 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     .setValue(CustomsOfficeOfDepartureInCL112Page, true)
                     .setValue(TransitOperationDeclarationTypePage, T)
                     .setValue(DeclarationTypePage(index), declarationType)
-                    .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
+                    .setValue(ConsignmentAddDocumentsPage, true)
+                    .setValue(InferredAddDocumentsYesNoPage(itemIndex), true)
                     .setValue(external.DocumentsSection, documents)
+                    .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
 
                   val expectedResult = Some(
                     DocumentsDomain(
@@ -1488,81 +1456,22 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     DocumentPage(itemIndex, Index(0)),
                     AddAnotherDocumentPage(itemIndex)
                   )
-              }
-            }
-          }
-
-          "and item level declaration type is not T2 or T2F" - {
-
-            "and ConsignmentAddDocumentsPage is true" - {
-
-              "and InferredAddDocumentsYesNoPage is true" in {
-
-                forAll(genForNonT2OrT2F, arbitrary[UUID]) {
-                  (declarationType, documentUUID) =>
-                    val documents = Json
-                      .parse(s"""
-                                |[
-                                |    {
-                                |      "attachToAllItems" : true,
-                                |      "type" : {
-                                |        "type" : "Previous",
-                                |        "code" : "Code 1",
-                                |        "description" : "Description 1"
-                                |      },
-                                |      "details" : {
-                                |        "documentReferenceNumber" : "Ref no. 1",
-                                |        "uuid" : "$documentUUID"
-                                |      }
-                                |    }
-                                |]
-                                |""".stripMargin)
-                      .as[JsArray]
-
-                    val userAnswers = emptyUserAnswers
-                      .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                      .setValue(TransitOperationDeclarationTypePage, T)
-                      .setValue(DeclarationTypePage(index), declarationType)
-                      .setValue(ConsignmentAddDocumentsPage, true)
-                      .setValue(InferredAddDocumentsYesNoPage(itemIndex), true)
-                      .setValue(external.DocumentsSection, documents)
-                      .setValue(DocumentPage(itemIndex, Index(0)), documentUUID)
-
-                    val expectedResult = Some(
-                      DocumentsDomain(
-                        Seq(
-                          DocumentDomain(documentUUID)(itemIndex, Index(0))
-                        )
-                      )(itemIndex)
-                    )
-
-                    val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
-
-                    result.value.value mustEqual expectedResult
-                    result.value.pages mustEqual Seq(
-                      DocumentPage(itemIndex, Index(0)),
-                      AddAnotherDocumentPage(itemIndex)
-                    )
                 }
-              }
             }
 
-            "and ConsignmentAddDocumentsPage is false" in {
+            "and ConsignmentAddDocumentsPage is false" in
+              forAll(genForNonT2OrT2F) { declarationType =>
+                val userAnswers = emptyUserAnswers
+                  .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+                  .setValue(TransitOperationDeclarationTypePage, T)
+                  .setValue(DeclarationTypePage(index), declarationType)
+                  .setValue(ConsignmentAddDocumentsPage, false)
 
-              forAll(genForNonT2OrT2F) {
-                declarationType =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                    .setValue(TransitOperationDeclarationTypePage, T)
-                    .setValue(DeclarationTypePage(index), declarationType)
-                    .setValue(ConsignmentAddDocumentsPage, false)
+                val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
 
-                  val result = ItemDomain.documentsReader(itemIndex).apply(Nil).run(userAnswers)
-
-                  result.value.value must not be defined
-                  result.value.pages mustEqual Nil
+                result.value.value must not be defined
+                result.value.pages mustEqual Nil
               }
-            }
           }
         }
 
@@ -1570,8 +1479,7 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
           "and ConsignmentAddDocumentsPage is true" - {
 
-            "and AddDocumentsYesNoPage is true" in {
-
+            "and AddDocumentsYesNoPage is true" in
               forAll(genForOtherConsignmentLevel, genForNonT2OrT2F, arbitrary[UUID]) {
                 (declarationTypeConsignmentLevel, declarationTypeItemLevel, documentUUID) =>
                   val userAnswers = emptyUserAnswers
@@ -1599,10 +1507,8 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     AddAnotherDocumentPage(itemIndex)
                   )
               }
-            }
 
-            "and AddDocumentsYesNoPage is false" in {
-
+            "and AddDocumentsYesNoPage is false" in
               forAll(genForOtherConsignmentLevel, genForNonT2OrT2F) {
                 (declarationTypeConsignmentLevel, declarationTypeItemLevel) =>
                   val userAnswers = emptyUserAnswers
@@ -1619,11 +1525,9 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     AddDocumentsYesNoPage(itemIndex)
                   )
               }
-            }
           }
 
-          "and ConsignmentAddDocumentsPage is false" in {
-
+          "and ConsignmentAddDocumentsPage is false" in
             forAll(genForOtherConsignmentLevel, genForNonT2OrT2F) {
               (declarationTypeConsignmentLevel, declarationTypeItemLevel) =>
                 val userAnswers = emptyUserAnswers
@@ -1637,15 +1541,13 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                 result.value.value must not be defined
                 result.value.pages mustEqual Nil
             }
-          }
         }
 
         "when non GB customs office" - {
 
           "and ConsignmentAddDocumentsPage is true" - {
 
-            "and AddDocumentsYesNoPage is true" in {
-
+            "and AddDocumentsYesNoPage is true" in
               forAll(genForT2OrT2FConsignmentLevel, genForT2OrT2FItemLevel, arbitrary[UUID]) {
                 (declarationTypeConsignmentLevel, declarationTypeItemLevel, documentUUID) =>
                   val userAnswers = emptyUserAnswers
@@ -1673,10 +1575,8 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     AddAnotherDocumentPage(itemIndex)
                   )
               }
-            }
 
-            "and AddDocumentsYesNoPage is false" in {
-
+            "and AddDocumentsYesNoPage is false" in
               forAll(genForT2OrT2FConsignmentLevel, genForT2OrT2FItemLevel) {
                 (declarationTypeConsignmentLevel, declarationTypeItemLevel) =>
                   val userAnswers = emptyUserAnswers
@@ -1693,10 +1593,8 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                     AddDocumentsYesNoPage(itemIndex)
                   )
               }
-            }
 
-            "and ConsignmentAddDocumentsPage is false" in {
-
+            "and ConsignmentAddDocumentsPage is false" in
               forAll(genForT2OrT2FConsignmentLevel, genForT2OrT2FItemLevel) {
                 (declarationTypeConsignmentLevel, declarationTypeItemLevel) =>
                   val userAnswers = emptyUserAnswers
@@ -1710,7 +1608,6 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
                   result.value.value must not be defined
                   result.value.pages mustEqual Nil
               }
-            }
           }
         }
       }
@@ -1718,33 +1615,31 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "additionalReferencesReader" - {
       "can be read from user answers" - {
-        "when additional references added" in {
-          forAll(arbitrary[AdditionalReference]) {
-            `type` =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddAdditionalReferenceYesNoPage(itemIndex), true)
-                .setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), `type`)
-                .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), false)
+        "when additional references added" in
+          forAll(arbitrary[AdditionalReference]) { `type` =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddAdditionalReferenceYesNoPage(itemIndex), true)
+              .setValue(AdditionalReferencePage(itemIndex, additionalReferenceIndex), `type`)
+              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex), false)
 
-              val expectedResult = Some(
-                AdditionalReferencesDomain(
-                  Seq(
-                    AdditionalReferenceDomain(`type`, None)(itemIndex, additionalReferenceIndex)
-                  )
-                )(itemIndex)
-              )
+            val expectedResult = Some(
+              AdditionalReferencesDomain(
+                Seq(
+                  AdditionalReferenceDomain(`type`, None)(itemIndex, additionalReferenceIndex)
+                )
+              )(itemIndex)
+            )
 
-              val result = ItemDomain.additionalReferencesReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.additionalReferencesReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AddAdditionalReferenceYesNoPage(itemIndex),
-                AdditionalReferencePage(itemIndex, additionalReferenceIndex),
-                AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex),
-                AddAnotherAdditionalReferencePage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AddAdditionalReferenceYesNoPage(itemIndex),
+              AdditionalReferencePage(itemIndex, additionalReferenceIndex),
+              AddAdditionalReferenceNumberYesNoPage(itemIndex, additionalReferenceIndex),
+              AddAnotherAdditionalReferencePage(itemIndex)
+            )
           }
-        }
 
         "when additional references not added" in {
           val userAnswers = emptyUserAnswers
@@ -1775,33 +1670,31 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
 
     "additionalInformationListReader" - {
       "can be read from user answers" - {
-        "when additional information added" in {
-          forAll(arbitrary[AdditionalInformation], nonEmptyString) {
-            (`type`, value) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddAdditionalInformationYesNoPage(itemIndex), true)
-                .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
-                .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), value)
+        "when additional information added" in
+          forAll(arbitrary[AdditionalInformation], nonEmptyString) { (`type`, value) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddAdditionalInformationYesNoPage(itemIndex), true)
+              .setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), `type`)
+              .setValue(AdditionalInformationPage(itemIndex, additionalInformationIndex), value)
 
-              val expectedResult = Some(
-                AdditionalInformationListDomain(
-                  Seq(
-                    AdditionalInformationDomain(`type`, value)(itemIndex, additionalInformationIndex)
-                  )
-                )(itemIndex)
-              )
+            val expectedResult = Some(
+              AdditionalInformationListDomain(
+                Seq(
+                  AdditionalInformationDomain(`type`, value)(itemIndex, additionalInformationIndex)
+                )
+              )(itemIndex)
+            )
 
-              val result = ItemDomain.additionalInformationListReader(itemIndex).apply(Nil).run(userAnswers)
+            val result = ItemDomain.additionalInformationListReader(itemIndex).apply(Nil).run(userAnswers)
 
-              result.value.value mustEqual expectedResult
-              result.value.pages mustEqual Seq(
-                AddAdditionalInformationYesNoPage(itemIndex),
-                AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
-                AdditionalInformationPage(itemIndex, additionalInformationIndex),
-                AddAnotherAdditionalInformationPage(itemIndex)
-              )
+            result.value.value mustEqual expectedResult
+            result.value.pages mustEqual Seq(
+              AddAdditionalInformationYesNoPage(itemIndex),
+              AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+              AdditionalInformationPage(itemIndex, additionalInformationIndex),
+              AddAnotherAdditionalInformationPage(itemIndex)
+            )
           }
-        }
 
         "when additional information not added" in {
           val userAnswers = emptyUserAnswers
@@ -1831,36 +1724,33 @@ class ItemDomainSpec extends SpecBase with ScalaCheckPropertyChecks with Generat
     }
 
     "transportChargesReader" - {
-      "can be read from user answers" in {
-        forAll(arbitrary[String](arbitrarySecurityDetailsType)) {
-          securityDetails =>
-            val userAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, securityDetails)
+      "can be read from user answers" in
+        forAll(arbitrary[String](arbitrarySecurityDetailsType)) { securityDetails =>
+          val userAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, securityDetails)
 
-            val expectedResult = None
+          val expectedResult = None
 
-            val result = ItemDomain.transportChargesReader().apply(Nil).run(userAnswers)
+          val result = ItemDomain.transportChargesReader().apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Nil
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Nil
         }
-      }
 
-      "and security type is 0" in {
-        forAll(Gen.oneOf(None, Some(false), Some(true))) {
-          addConsignmentTransportChargesYesNo =>
-            val userAnswers = emptyUserAnswers
-              .setValue(SecurityDetailsTypePage, NoSecurityDetails)
-              .setValue(AddConsignmentTransportChargesYesNoPage, addConsignmentTransportChargesYesNo)
+      "and security type is 0" in
+        forAll(Gen.oneOf(None, Some(false), Some(true))) { addConsignmentTransportChargesYesNo =>
+          val userAnswers = emptyUserAnswers
+            .setValue(SecurityDetailsTypePage, NoSecurityDetails)
+            .setValue(AddConsignmentTransportChargesYesNoPage, addConsignmentTransportChargesYesNo)
 
-            val expectedResult = None
+          val expectedResult = None
 
-            val result = ItemDomain.transportChargesReader().apply(Nil).run(userAnswers)
+          val result = ItemDomain.transportChargesReader().apply(Nil).run(userAnswers)
 
-            result.value.value mustEqual expectedResult
-            result.value.pages mustEqual Nil
+          result.value.value mustEqual expectedResult
+          result.value.pages mustEqual Nil
         }
-      }
     }
   }
+
 }

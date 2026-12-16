@@ -32,10 +32,11 @@ object ConsigneeDomain {
       case true  => ConsigneeDomainWithIdentificationNumber.userAnswersReader(itemIndex)
       case false => ConsigneeDomainWithNameAndAddress.userAnswersReader(itemIndex)
     }
+
 }
 
 case class ConsigneeDomainWithIdentificationNumber(
-  identificationNumber: String
+    identificationNumber: String
 )(override val itemIndex: Index)
     extends ConsigneeDomain
 
@@ -43,12 +44,13 @@ object ConsigneeDomainWithIdentificationNumber {
 
   def userAnswersReader(itemIndex: Index): Read[ConsigneeDomain] =
     IdentificationNumberPage(itemIndex).reader.map(ConsigneeDomainWithIdentificationNumber(_)(itemIndex))
+
 }
 
 case class ConsigneeDomainWithNameAndAddress(
-  name: String,
-  country: Country,
-  address: DynamicAddress
+    name: String,
+    country: Country,
+    address: DynamicAddress
 )(override val itemIndex: Index)
     extends ConsigneeDomain
 
@@ -59,4 +61,5 @@ object ConsigneeDomainWithNameAndAddress {
     CountryPage(itemIndex).reader,
     AddressPage(itemIndex).reader
   ).map(ConsigneeDomainWithNameAndAddress.apply(_, _, _)(itemIndex))
+
 }

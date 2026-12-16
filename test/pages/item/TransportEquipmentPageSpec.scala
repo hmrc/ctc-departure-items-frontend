@@ -30,4 +30,5 @@ class TransportEquipmentPageSpec extends PageBehaviours {
 
     beRemovable[UUID](TransportEquipmentPage(itemIndex))
   }
+
 }

@@ -138,8 +138,9 @@ class CommodityCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
 
       val unknownAnswer = "123456"
 
-      val request    = FakeRequest(POST, commodityCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
-      val filledForm = form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
+      val request = FakeRequest(POST, commodityCodeRoute).withFormUrlEncodedBody(("value", unknownAnswer))
+      val filledForm =
+        form.bind(Map("value" -> unknownAnswer)).withError(FormError("value", s"$prefix.error.not.exists"))
 
       val result = route(app, request).value
 
@@ -178,4 +179,5 @@ class CommodityCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

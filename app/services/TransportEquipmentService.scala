@@ -40,4 +40,5 @@ class TransportEquipmentService @Inject() {
     .get(TransportEquipmentsSection)
     .map(_.validateAsAListOf[TransportEquipment])
     .getOrElse(Nil)
+
 }

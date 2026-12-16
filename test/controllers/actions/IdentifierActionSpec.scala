@@ -29,7 +29,7 @@ import play.api.mvc.{Action, AnyContent, BodyParsers, Results}
 import play.api.test.Helpers._
 import uk.gov.hmrc.auth.core._
 import uk.gov.hmrc.auth.core.authorise.Predicate
-import uk.gov.hmrc.auth.core.retrieve.{~, Retrieval}
+import uk.gov.hmrc.auth.core.retrieve.{Retrieval, ~}
 import uk.gov.hmrc.auth.{core => authClient}
 import uk.gov.hmrc.http.HeaderCarrier
 
@@ -40,10 +40,7 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
 
   class Harness(authAction: IdentifierAction) {
 
-    def onPageLoad(): Action[AnyContent] = authAction {
-      _ =>
-        Results.Ok
-    }
+    def onPageLoad(): Action[AnyContent] = authAction(_ => Results.Ok)
   }
 
   val mockAuthConnector: AuthConnector                     = mock[AuthConnector]
@@ -253,7 +250,8 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -267,12 +265,14 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
       "must redirect to unauthorised page with group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(true))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(true))
 
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -286,12 +286,14 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
       "must redirect to unauthorised page with group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(true))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(true))
 
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -305,12 +307,14 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
       "must redirect to unauthorised page without group access" in {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ Some("testName")))
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(false))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(false))
 
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -324,12 +328,14 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
         when(mockAuthConnector.authorise[Enrolments ~ Option[String]](any(), any())(any(), any()))
           .thenReturn(Future.successful(Enrolments(Set.empty) ~ None))
 
-        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any())).thenReturn(Future.successful(false))
+        when(mockEnrolmentStoreConnector.checkGroupEnrolments(any(), eqTo(ENROLMENT_KEY))(any()))
+          .thenReturn(Future.successful(false))
 
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -354,7 +360,8 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
         val bodyParsers       = app.injector.instanceOf[BodyParsers.Default]
         val frontendAppConfig = app.injector.instanceOf[FrontendAppConfig]
 
-        val authAction = new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
+        val authAction =
+          new IdentifierActionImpl(mockAuthConnector, frontendAppConfig, bodyParsers, mockEnrolmentStoreConnector)
         val controller = new Harness(authAction)
         val result     = controller.onPageLoad()(fakeRequest)
 
@@ -368,6 +375,7 @@ class IdentifierActionSpec extends SpecBase with AppWithDefaultMockFixtures {
     reset(mockAuthConnector)
     reset(mockEnrolmentStoreConnector)
   }
+
 }
 
 object IdentifierActionSpec {
@@ -375,11 +383,16 @@ object IdentifierActionSpec {
   implicit class RetrievalsUtil[A](val retrieval: A) extends AnyVal {
     def `~`[B](anotherRetrieval: B): A ~ B = authClient.retrieve.~(retrieval, anotherRetrieval)
   }
+
 }
 
 class FakeFailingAuthConnector @Inject() (exceptionToReturn: Throwable) extends AuthConnector {
   val serviceUrl: String = ""
 
-  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[A] =
+  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(
+      implicit hc: HeaderCarrier,
+      ec: ExecutionContext
+  ): Future[A] =
     Future.failed(exceptionToReturn)
+
 }

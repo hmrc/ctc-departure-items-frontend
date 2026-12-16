@@ -34,14 +34,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CommodityCodeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  formProvider: CommodityCodeFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: CommodityCodeView,
-  hsCodeService: HSCodeService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    formProvider: CommodityCodeFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: CommodityCodeView,
+    hsCodeService: HSCodeService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,17 +50,17 @@ class CommodityCodeController @Inject() (
 
   private val form = formProvider(prefix)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val preparedForm = request.userAnswers.get(CommodityCodePage(itemIndex)) match {
         case None        => form
         case Some(value) => form.fill(value)
       }
       Ok(view(preparedForm, lrn, mode, itemIndex))
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val boundForm = form.bindFromRequest()
       boundForm
         .fold(
@@ -69,11 +69,16 @@ class CommodityCodeController @Inject() (
             hsCodeService.doesHSCodeExist(value).flatMap {
               case true =>
                 val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                CommodityCodePage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+                CommodityCodePage(itemIndex)
+                  .writeToUserAnswers(value)
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateWith(navigator)
               case false =>
                 val formWithErrors = boundForm.withError(FormError("value", s"$prefix.error.not.exists"))
                 Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex)))
             }
         )
-  }
+    }
+
 }

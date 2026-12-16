@@ -39,4 +39,5 @@ object ItemsDomain {
 
     itemsReader.map(ItemsDomain.apply).apply(Nil)
   }
+
 }

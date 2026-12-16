@@ -31,17 +31,19 @@ class AdditionalInformationViewSpec extends CharacterCountViewBehaviours {
   override def form: Form[String] = new AdditionalInformationFormProvider()(prefix)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[AdditionalInformationView].apply(form, lrn, NormalMode, itemIndex, additionalInformationIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AdditionalInformationView]
+      .apply(form, lrn, NormalMode, itemIndex, additionalInformationIndex)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCharacterCount(maxAdditionalInformationLength)
+  behave.like(pageWithCharacterCount(maxAdditionalInformationLength))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

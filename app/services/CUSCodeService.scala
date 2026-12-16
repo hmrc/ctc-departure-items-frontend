@@ -25,8 +25,8 @@ import scala.concurrent.{ExecutionContext, Future}
 import scala.util.matching.Regex
 
 class CUSCodeService @Inject() (
-  appConfig: FrontendAppConfig,
-  referenceDataConnector: ReferenceDataConnector
+    appConfig: FrontendAppConfig,
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   val regex: Regex = "^\\d{7}-\\d$".r
@@ -39,4 +39,5 @@ class CUSCodeService @Inject() (
         .getCUSCode(cusCode)
         .map(_.isDefined)
     }
+
 }

@@ -18,7 +18,7 @@ package models
 
 import cats.Order
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class DeclarationTypeItemLevel(code: String, description: String) extends Radioable[DeclarationTypeItemLevel] {
   override def toString: String = s"$code - $description"
@@ -31,12 +31,11 @@ case class DeclarationTypeItemLevel(code: String, description: String) extends R
 object DeclarationTypeItemLevel extends DynamicEnumerableType[DeclarationTypeItemLevel] {
 
   val reads: Reads[DeclarationTypeItemLevel] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(DeclarationTypeItemLevel.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(DeclarationTypeItemLevel.apply)
 
   implicit val format: Format[DeclarationTypeItemLevel] = Json.format[DeclarationTypeItemLevel]
 
-  implicit val order: Order[DeclarationTypeItemLevel] = (x: DeclarationTypeItemLevel, y: DeclarationTypeItemLevel) => x.toString.compareToIgnoreCase(y.toString)
+  implicit val order: Order[DeclarationTypeItemLevel] = (x: DeclarationTypeItemLevel, y: DeclarationTypeItemLevel) =>
+    x.toString.compareToIgnoreCase(y.toString)
+
 }

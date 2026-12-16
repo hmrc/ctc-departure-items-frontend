@@ -33,23 +33,28 @@ class TransportEquipmentViewSpec extends InputSelectViewBehaviours[TransportEqui
   override def applyView(form: Form[TransportEquipment]): HtmlFormat.Appendable =
     injector.instanceOf[TransportEquipmentView].apply(form, lrn, values, NormalMode, itemIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[TransportEquipment] = arbitraryTransportEquipment
+  override implicit val arbitraryT: Arbitrary[TransportEquipment] = arbitraryTransportEquipment
 
   override val prefix: String = "item.transportEquipment"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "Transport equipment can be anything used to transport goods. For example, a swap body, articulated lorry or trailer.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "Transport equipment can be anything used to transport goods. For example, a swap body, articulated lorry or trailer."
+    )
+  )
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

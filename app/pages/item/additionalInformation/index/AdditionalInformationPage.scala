@@ -30,5 +30,8 @@ case class AdditionalInformationPage(itemIndex: Index, additionalInformationInde
   override def toString: String = "additionalInformation"
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
-    Some(routes.AdditionalInformationController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex))
+    Some(
+      routes.AdditionalInformationController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalInformationIndex)
+    )
+
 }

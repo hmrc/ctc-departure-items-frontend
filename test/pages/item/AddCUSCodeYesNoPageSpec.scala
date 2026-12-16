@@ -31,33 +31,29 @@ class AddCUSCodeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove CUS code" in {
-          forAll(arbitrary[String]) {
-            code =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCUSCodeYesNoPage(itemIndex), true)
-                .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), code)
+        "must remove CUS code" in
+          forAll(arbitrary[String]) { code =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCUSCodeYesNoPage(itemIndex), true)
+              .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), code)
 
-              val result = userAnswers.setValue(AddCUSCodeYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddCUSCodeYesNoPage(itemIndex), false)
 
-              result.get(CustomsUnionAndStatisticsCodePage(itemIndex)) must not be defined
+            result.get(CustomsUnionAndStatisticsCodePage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String]) {
-            code =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCUSCodeYesNoPage(itemIndex), true)
-                .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), code)
+        "must do nothing" in
+          forAll(arbitrary[String]) { code =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCUSCodeYesNoPage(itemIndex), true)
+              .setValue(CustomsUnionAndStatisticsCodePage(itemIndex), code)
 
-              val result = userAnswers.setValue(AddCUSCodeYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddCUSCodeYesNoPage(itemIndex), true)
 
-              result.get(CustomsUnionAndStatisticsCodePage(itemIndex)) mustBe defined
+            result.get(CustomsUnionAndStatisticsCodePage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }

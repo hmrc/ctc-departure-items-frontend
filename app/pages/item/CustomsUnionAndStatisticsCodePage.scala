@@ -31,4 +31,5 @@ case class CustomsUnionAndStatisticsCodePage(itemIndex: Index) extends QuestionP
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CustomsUnionAndStatisticsCodeController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

@@ -36,4 +36,5 @@ class EoriTinFormProvider @Inject() extends Mappings {
           )
         )
     )
+
 }

@@ -31,9 +31,8 @@ class ItemsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with Gene
 
       val numberOfItems = Gen.choose(1, frontendAppConfig.maxItems).sample.value
 
-      val userAnswers = (0 until numberOfItems).foldLeft(emptyUserAnswers) {
-        case (updatedUserAnswers, index) =>
-          arbitraryItemAnswers(updatedUserAnswers, Index(index)).sample.value
+      val userAnswers = (0 until numberOfItems).foldLeft(emptyUserAnswers) { case (updatedUserAnswers, index) =>
+        arbitraryItemAnswers(updatedUserAnswers, Index(index)).sample.value
       }
 
       val result = ItemsDomain.userAnswersReader.run(userAnswers)
@@ -42,4 +41,5 @@ class ItemsDomainSpec extends SpecBase with AppWithDefaultMockFixtures with Gene
       result.value.pages.last mustEqual AddAnotherItemPage
     }
   }
+
 }

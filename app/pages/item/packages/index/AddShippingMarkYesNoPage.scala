@@ -39,4 +39,5 @@ case class AddShippingMarkYesNoPage(itemIndex: Index, packageIndex: Index) exten
       case Some(false) => userAnswers.remove(ShippingMarkPage(itemIndex, packageIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

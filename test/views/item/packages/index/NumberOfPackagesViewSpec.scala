@@ -35,27 +35,29 @@ class NumberOfPackagesViewSpec extends SpecBase with InputTextViewBehaviours[Int
   override def form: Form[Int] = new IntFormProvider()(prefix, 10, 0, Seq(packageType.toString))
 
   override def applyView(form: Form[Int]): HtmlFormat.Appendable =
-    injector.instanceOf[NumberOfPackagesView].apply(form, lrn, NormalMode, itemIndex, packageIndex, packageType.toString)(fakeRequest, messages)
+    injector
+      .instanceOf[NumberOfPackagesView]
+      .apply(form, lrn, NormalMode, itemIndex, packageIndex, packageType.toString)(fakeRequest, messages)
 
   private val maxInt = maxNumberOfPackages
 
-  implicit override val arbitraryT: Arbitrary[Int] = Arbitrary(maxInt)
+  override implicit val arbitraryT: Arbitrary[Int] = Arbitrary(maxInt)
 
   override val prefix: String = "item.packages.index.numberOfPackages"
 
-  behave like pageWithTitle(packageType.toString)
+  behave.like(pageWithTitle(packageType.toString))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Packages")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Packages"))
 
-  behave like pageWithHeading(packageType.toString)
+  behave.like(pageWithHeading(packageType.toString))
 
-  behave like pageWithoutHint()
+  behave.like(pageWithoutHint())
 
-  behave like pageWithInsetText(packageType.toString)
+  behave.like(pageWithInsetText(packageType.toString))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

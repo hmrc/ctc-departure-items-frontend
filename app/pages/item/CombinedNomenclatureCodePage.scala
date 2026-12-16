@@ -31,4 +31,5 @@ case class CombinedNomenclatureCodePage(itemIndex: Index) extends QuestionPage[S
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CombinedNomenclatureCodeController.onPageLoad(userAnswers.lrn, mode, itemIndex))
+
 }

@@ -44,7 +44,8 @@ class DangerousGoodsDomainSpec extends SpecBase {
 
     "can not be read from user answers" - {
       "when UNNumber page is unanswered" in {
-        val result = DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil).run(emptyUserAnswers)
+        val result =
+          DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil).run(emptyUserAnswers)
 
         result.left.value.page mustEqual UNNumberPage(itemIndex, dangerousGoodsIndex)
         result.left.value.pages mustEqual Seq(
@@ -53,4 +54,5 @@ class DangerousGoodsDomainSpec extends SpecBase {
       }
     }
   }
+
 }

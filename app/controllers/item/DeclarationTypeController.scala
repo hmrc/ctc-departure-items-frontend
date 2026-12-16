@@ -34,14 +34,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DeclarationTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: EnumerableFormProvider,
-  declarationTypeService: DeclarationTypeService,
-  val controllerComponents: MessagesControllerComponents,
-  view: DeclarationTypeView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: EnumerableFormProvider,
+    declarationTypeService: DeclarationTypeService,
+    val controllerComponents: MessagesControllerComponents,
+    view: DeclarationTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,32 +49,36 @@ class DeclarationTypeController @Inject() (
   private def form(declarationTypes: Seq[DeclarationTypeItemLevel]): Form[DeclarationTypeItemLevel] =
     formProvider[DeclarationTypeItemLevel]("item.declarationType", declarationTypes)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      declarationTypeService.getDeclarationTypeItemLevel().map {
-        declarationTypes =>
-          val preparedForm = request.userAnswers.get(DeclarationTypePage(itemIndex)) match {
-            case None        => form(declarationTypes)
-            case Some(value) => form(declarationTypes).fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      declarationTypeService.getDeclarationTypeItemLevel().map { declarationTypes =>
+        val preparedForm = request.userAnswers.get(DeclarationTypePage(itemIndex)) match {
+          case None        => form(declarationTypes)
+          case Some(value) => form(declarationTypes).fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, declarationTypes, mode, itemIndex))
+        Ok(view(preparedForm, lrn, declarationTypes, mode, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      declarationTypeService.getDeclarationTypeItemLevel().flatMap {
-        declarationTypes =>
-          form(declarationTypes)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, declarationTypes, mode, itemIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                DeclarationTypePage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      declarationTypeService.getDeclarationTypeItemLevel().flatMap { declarationTypes =>
+        form(declarationTypes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, declarationTypes, mode, itemIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
+              DeclarationTypePage(itemIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

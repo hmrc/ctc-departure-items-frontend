@@ -16,7 +16,7 @@
 
 package pages.external
 
-import pages.{preRequisitesPath, ReadOnlyPage}
+import pages.{ReadOnlyPage, preRequisitesPath}
 import play.api.libs.json.JsPath
 
 case object ConsignmentUCRPage extends ReadOnlyPage[String] {

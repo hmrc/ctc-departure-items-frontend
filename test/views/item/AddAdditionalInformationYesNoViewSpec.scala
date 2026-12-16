@@ -25,23 +25,30 @@ import views.html.item.AddAdditionalInformationYesNoView
 class AddAdditionalInformationYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddAdditionalInformationYesNoView].apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AddAdditionalInformationYesNoView]
+      .apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
 
   override val prefix: String = "item.addAdditionalInformationYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional information"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This can be any other information you want to declare, such as a contact, any safety risks or further descriptions.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This can be any other information you want to declare, such as a contact, any safety risks or further descriptions."
+    )
+  )
 
-  behave like pageWithHint("Adding additional information is optional.")
+  behave.like(pageWithHint("Adding additional information is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

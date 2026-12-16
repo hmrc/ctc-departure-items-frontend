@@ -27,8 +27,8 @@ import viewmodels.{AddAnotherViewModel, ListItem}
 import javax.inject.Inject
 
 case class AddAnotherPackageViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
 
   override val prefix: String = "item.packages.addAnotherPackage"
@@ -40,9 +40,9 @@ object AddAnotherPackageViewModel {
 
   class AddAnotherPackageViewModelProvider @Inject() () {
 
-    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-      messages: Messages,
-      config: FrontendAppConfig
+    def apply(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+        implicit messages: Messages,
+        config: FrontendAppConfig
     ): AddAnotherPackageViewModel = {
       val helper = new PackageAnswersHelper(userAnswers, mode, itemIndex)
 
@@ -56,5 +56,7 @@ object AddAnotherPackageViewModel {
         onSubmitCall = routes.AddAnotherPackageController.onSubmit(userAnswers.lrn, mode, itemIndex)
       )
     }
+
   }
+
 }

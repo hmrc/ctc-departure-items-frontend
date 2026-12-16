@@ -36,23 +36,29 @@ class EoriTinFormProviderSpec extends StringFieldBehaviours with FieldBehaviours
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(maxEoriNumberLength)
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form = form,
-      fieldName = fieldName,
-      error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
-      length = maxEoriNumberLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form = form,
+        fieldName = fieldName,
+        error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
+        length = maxEoriNumberLength
+      )
     )
 
     "must not bind strings over max length" in {
@@ -62,10 +68,9 @@ class EoriTinFormProviderSpec extends StringFieldBehaviours with FieldBehaviours
         eori <- stringsLongerThan(maxEoriNumberLength, Gen.alphaNumChar)
       } yield eori
 
-      forAll(gen) {
-        invalidString =>
-          val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
-          result.errors must contain(expectedError)
+      forAll(gen) { invalidString =>
+        val result: Field = form.bind(Map(fieldName -> invalidString)).apply(fieldName)
+        result.errors must contain(expectedError)
       }
     }
 
@@ -76,4 +81,5 @@ class EoriTinFormProviderSpec extends StringFieldBehaviours with FieldBehaviours
     }
 
   }
+
 }

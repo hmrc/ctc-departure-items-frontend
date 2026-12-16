@@ -34,59 +34,58 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryOfDestinationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  view: CountryOfDestinationView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    view: CountryOfDestinationView
 )(implicit ec: ExecutionContext, appConfig: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
   private val prefix: String = "item.countryOfDestination"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getCountries().map {
-        countryList =>
-          val form = formProvider(prefix, countryList)
-          val preparedForm = request.userAnswers.get(CountryOfDestinationPage(itemIndex)) match {
-            case None        => form
-            case Some(value) => form.fill(value)
-          }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getCountries().map { countryList =>
+        val form = formProvider(prefix, countryList)
+        val preparedForm = request.userAnswers.get(CountryOfDestinationPage(itemIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
+        }
 
-          Ok(view(preparedForm, lrn, countryList.values, mode, itemIndex))
+        Ok(view(preparedForm, lrn, countryList.values, mode, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getCountries().flatMap {
-        countryList =>
-          val form = formProvider(prefix, countryList)
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, itemIndex))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                service.isCountryInCL009(value).flatMap {
-                  isCountryInCL009 =>
-                    CountryOfDestinationPage(itemIndex)
-                      .writeToUserAnswers(value)
-                      .appendValue(CountryOfDestinationInCL009Page(itemIndex), isCountryInCL009)
-                      .amendUserAnswers(_.removeConsignmentAdditionalInformation(isCountryInCL009))
-                      .updateTask()
-                      .writeToSession(sessionRepository)
-                      .getNextPage(navigator)
-                      .updateTransportDetails(lrn)
-                      .navigate()
-                }
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      service.getCountries().flatMap { countryList =>
+        val form = formProvider(prefix, countryList)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, itemIndex))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
+              service.isCountryInCL009(value).flatMap { isCountryInCL009 =>
+                CountryOfDestinationPage(itemIndex)
+                  .writeToUserAnswers(value)
+                  .appendValue(CountryOfDestinationInCL009Page(itemIndex), isCountryInCL009)
+                  .amendUserAnswers(_.removeConsignmentAdditionalInformation(isCountryInCL009))
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .getNextPage(navigator)
+                  .updateTransportDetails(lrn)
+                  .navigate()
               }
-            )
+            }
+          )
       }
-  }
+    }
+
 }

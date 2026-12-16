@@ -34,13 +34,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveAdditionalInformationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveAdditionalInformationView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveAdditionalInformationView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -50,34 +50,54 @@ class RemoveAdditionalInformationController @Inject() (
   private def addAnother(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Call =
     routes.AddAnotherAdditionalInformationController.onPageLoad(lrn, mode, itemIndex)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalInformationIndex: Index): Action[AnyContent] =
+  def onPageLoad(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalInformationIndex: Index
+  ): Action[AnyContent] =
     actions
-      .requireIndex(lrn, AdditionalInformationSection(itemIndex, additionalInformationIndex), addAnother(lrn, mode, itemIndex))
+      .requireIndex(
+        lrn,
+        AdditionalInformationSection(itemIndex, additionalInformationIndex),
+        addAnother(lrn, mode, itemIndex)
+      )
       .andThen(getMandatoryPage(AdditionalInformationTypePage(itemIndex, additionalInformationIndex))) {
-        implicit request =>
-          Ok(view(form, lrn, mode, itemIndex, additionalInformationIndex, request.arg.toString))
+        implicit request => Ok(view(form, lrn, mode, itemIndex, additionalInformationIndex, request.arg.toString))
       }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalInformationIndex: Index): Action[AnyContent] =
+  def onSubmit(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalInformationIndex: Index
+  ): Action[AnyContent] =
     actions
-      .requireIndex(lrn, AdditionalInformationSection(itemIndex, additionalInformationIndex), addAnother(lrn, mode, itemIndex))
+      .requireIndex(
+        lrn,
+        AdditionalInformationSection(itemIndex, additionalInformationIndex),
+        addAnother(lrn, mode, itemIndex)
+      )
       .andThen(getMandatoryPage(AdditionalInformationTypePage(itemIndex, additionalInformationIndex)))
-      .async {
-        implicit request =>
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, additionalInformationIndex, request.arg.toString))),
-              {
-                case true =>
-                  AdditionalInformationSection(itemIndex, additionalInformationIndex)
-                    .removeFromUserAnswers()
-                    .updateTask()
-                    .writeToSession(sessionRepository)
-                    .navigateTo(addAnother(lrn, mode, itemIndex))
-                case false =>
-                  Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
-              }
-            )
+      .async { implicit request =>
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(view(formWithErrors, lrn, mode, itemIndex, additionalInformationIndex, request.arg.toString))
+              ),
+            {
+              case true =>
+                AdditionalInformationSection(itemIndex, additionalInformationIndex)
+                  .removeFromUserAnswers()
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateTo(addAnother(lrn, mode, itemIndex))
+              case false =>
+                Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
+            }
+          )
       }
+
 }

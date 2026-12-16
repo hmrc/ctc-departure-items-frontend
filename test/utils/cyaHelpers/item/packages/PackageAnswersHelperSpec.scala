@@ -27,57 +27,59 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.item.packages.index.{AddShippingMarkYesNoPage, NumberOfPackagesPage, PackageTypePage, ShippingMarkPage}
 import viewmodels.ListItem
 
-class PackageAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class PackageAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "PackageAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
+            val userAnswers = emptyUserAnswers
 
-              val helper = new PackageAnswersHelper(userAnswers, mode, itemIndex)(messages, frontendAppConfig)
-              helper.listItems mustEqual Nil
+            val helper = new PackageAnswersHelper(userAnswers, mode, itemIndex)(messages, frontendAppConfig)
+            helper.listItems mustEqual Nil
           }
-        }
       }
 
       "when user answers populated with complete packages" - {
-        "when packageType is not unpacked" in {
-          forAll(arbitrary[Mode], arbitrary[PackageType](arbitraryBulkPackageType)) {
-            (mode, packageType) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(PackageTypePage(itemIndex, Index(0)), packageType)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, Index(0)), true)
-                .setValue(ShippingMarkPage(itemIndex, Index(0)), nonEmptyString.sample.value)
-                .setValue(PackageTypePage(itemIndex, Index(1)), packageType)
-                .setValue(AddShippingMarkYesNoPage(itemIndex, Index(1)), true)
-                .setValue(ShippingMarkPage(itemIndex, Index(1)), nonEmptyString.sample.value)
+        "when packageType is not unpacked" in
+          forAll(arbitrary[Mode], arbitrary[PackageType](arbitraryBulkPackageType)) { (mode, packageType) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(PackageTypePage(itemIndex, Index(0)), packageType)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, Index(0)), true)
+              .setValue(ShippingMarkPage(itemIndex, Index(0)), nonEmptyString.sample.value)
+              .setValue(PackageTypePage(itemIndex, Index(1)), packageType)
+              .setValue(AddShippingMarkYesNoPage(itemIndex, Index(1)), true)
+              .setValue(ShippingMarkPage(itemIndex, Index(1)), nonEmptyString.sample.value)
 
-              val helper = new PackageAnswersHelper(userAnswers, mode, itemIndex)(messages, frontendAppConfig)
-              helper.listItems mustEqual Seq(
-                Right(
-                  ListItem(
-                    name = s"1 * ${packageType.toString}",
-                    changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
-                    removeUrl = Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
-                  )
-                ),
-                Right(
-                  ListItem(
-                    name = s"1 * ${packageType.toString}",
-                    changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
-                    removeUrl = Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
-                  )
+            val helper = new PackageAnswersHelper(userAnswers, mode, itemIndex)(messages, frontendAppConfig)
+            helper.listItems mustEqual Seq(
+              Right(
+                ListItem(
+                  name = s"1 * ${packageType.toString}",
+                  changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
+                  removeUrl =
+                    Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
+                )
+              ),
+              Right(
+                ListItem(
+                  name = s"1 * ${packageType.toString}",
+                  changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
+                  removeUrl =
+                    Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
                 )
               )
+            )
           }
-        }
 
-        "when packageType is unpacked" in {
+        "when packageType is unpacked" in
           forAll(arbitrary[Mode], Gen.posNum[Int].sample.value, arbitrary[PackageType](arbitraryUnpackedPackageType)) {
             (mode, quantity, packageType) =>
               val userAnswers = emptyUserAnswers
@@ -98,19 +100,20 @@ class PackageAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures 
                   ListItem(
                     name = s"$quantityString * ${packageType.toString}",
                     changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
-                    removeUrl = Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
+                    removeUrl =
+                      Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
                   )
                 ),
                 Right(
                   ListItem(
                     name = s"$quantityString * ${packageType.toString}",
                     changeUrl = routes.PackageTypeController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
-                    removeUrl = Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
+                    removeUrl =
+                      Some(routes.RemovePackageController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
                   )
                 )
               )
           }
-        }
       }
     }
   }

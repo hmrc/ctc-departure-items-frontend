@@ -35,7 +35,11 @@ import views.html.item.supplyChainActors.index.RemoveSupplyChainActorView
 
 import scala.concurrent.Future
 
-class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveSupplyChainActorControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val supplyChainActorTypes = arbitrary[Seq[SupplyChainActorType]].sample.value
 
@@ -45,7 +49,8 @@ class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultM
 
   private val identificationNumber = "12345"
 
-  private lazy val removeSupplyChainActorRoute = routes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
+  private lazy val removeSupplyChainActorRoute =
+    routes.RemoveSupplyChainActorController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
 
   "RemoveSupplyChainActor" - {
 
@@ -134,7 +139,10 @@ class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultM
       val view = injector.instanceOf[RemoveSupplyChainActorView]
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, mode, itemIndex, actorIndex, supplyChainActorTypes.head.toString)(request, messages).toString
+        view(boundForm, lrn, mode, itemIndex, actorIndex, supplyChainActorTypes.head.toString)(
+          request,
+          messages
+        ).toString
     }
   }
 
@@ -193,4 +201,5 @@ class RemoveSupplyChainActorControllerSpec extends SpecBase with AppWithDefaultM
         supplyChainActorRoutes.AddAnotherSupplyChainActorController.onPageLoad(lrn, mode, itemIndex).url
     }
   }
+
 }

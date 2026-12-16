@@ -172,4 +172,5 @@ class NetWeightControllerSpec extends SpecBase with AppWithDefaultMockFixtures w
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

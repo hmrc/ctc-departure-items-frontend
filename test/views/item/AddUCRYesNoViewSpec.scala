@@ -29,20 +29,22 @@ class AddUCRYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "item.addUCRYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is a unique reference number you create that Customs use to identify the consignment.")
+  behave.like(
+    pageWithContent("p", "This is a unique reference number you create that Customs use to identify the consignment.")
+  )
 
-  behave like pageWithHint("Adding a Unique Consignment Reference (UCR) is optional.")
+  behave.like(pageWithHint("Adding a Unique Consignment Reference (UCR) is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
 }

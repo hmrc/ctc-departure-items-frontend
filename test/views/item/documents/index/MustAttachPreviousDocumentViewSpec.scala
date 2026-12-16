@@ -27,19 +27,22 @@ class MustAttachPreviousDocumentViewSpec extends ViewBehaviours {
 
   override val prefix: String = "item.documents.index.document.mustAttachPrevious"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Documents")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Documents"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You have to attach a previous document to this item.")
+  behave.like(pageWithContent("p", "You have to attach a previous document to this item."))
 
-  behave like pageWithLink(
-    id = "documents",
-    expectedText = "Go to your Documents section to add another document",
-    expectedHref = frontendAppConfig.mandatoryPreviousDocumentUrl(lrn)
+  behave.like(
+    pageWithLink(
+      id = "documents",
+      expectedText = "Go to your Documents section to add another document",
+      expectedHref = frontendAppConfig.mandatoryPreviousDocumentUrl(lrn)
+    )
   )
+
 }

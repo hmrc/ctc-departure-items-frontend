@@ -25,59 +25,52 @@ class DeclarationTypeItemLevelSpec extends SpecBase with ScalaCheckPropertyCheck
 
   "DeclarationTypeItemLevel" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
-          Json.toJson(declarationTypeItemLevel) mustEqual Json.parse(s"""
-              |{
-              |  "code": "$code",
-              |  "description": "$description"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
+        Json.toJson(declarationTypeItemLevel) mustEqual Json.parse(s"""
+                                                                      |{
+                                                                      |  "code": "$code",
+                                                                      |  "description": "$description"
+                                                                      |}
+                                                                      |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
       "when reading from reference data" - {
         implicit val reads: Reads[DeclarationTypeItemLevel] = DeclarationTypeItemLevel.reads
 
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[DeclarationTypeItemLevel] mustEqual declarationTypeItemLevel
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[DeclarationTypeItemLevel] mustEqual declarationTypeItemLevel
         }
       }
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[DeclarationTypeItemLevel] mustEqual declarationTypeItemLevel
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val declarationTypeItemLevel = DeclarationTypeItemLevel(code, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[DeclarationTypeItemLevel] mustEqual declarationTypeItemLevel
         }
-      }
     }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr) {
-        description =>
-          val declarationTypeItemLevel = DeclarationTypeItemLevel("code", description)
-          declarationTypeItemLevel.toString mustEqual s"code - $description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr) { description =>
+        val declarationTypeItemLevel = DeclarationTypeItemLevel("code", description)
+        declarationTypeItemLevel.toString mustEqual s"code - $description"
       }
-    }
   }
 
 }

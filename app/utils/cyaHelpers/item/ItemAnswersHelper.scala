@@ -44,11 +44,11 @@ import java.util.UUID
 
 // scalastyle:off number.of.methods
 class ItemAnswersHelper(
-  documentsService: DocumentsService,
-  transportEquipmentService: TransportEquipmentService
+    documentsService: DocumentsService,
+    transportEquipmentService: TransportEquipmentService
 )(
-  userAnswers: UserAnswers,
-  itemIndex: Index
+    userAnswers: UserAnswers,
+    itemIndex: Index
 )(implicit messages: Messages, config: FrontendAppConfig)
     extends AnswersHelper(userAnswers, CheckMode) {
 
@@ -61,15 +61,14 @@ class ItemAnswersHelper(
   )
 
   def transportEquipment: Option[SummaryListRow] =
-    transportEquipmentService.getTransportEquipment(userAnswers, itemIndex).flatMap {
-      transportEquipment =>
-        getAnswerAndBuildRow[UUID](
-          page = TransportEquipmentPage(itemIndex),
-          formatAnswer = _ => formatAsText(transportEquipment),
-          prefix = "item.transportEquipment",
-          id = Some("change-transport-equipment"),
-          args = itemIndex.display
-        )
+    transportEquipmentService.getTransportEquipment(userAnswers, itemIndex).flatMap { transportEquipment =>
+      getAnswerAndBuildRow[UUID](
+        page = TransportEquipmentPage(itemIndex),
+        formatAnswer = _ => formatAsText(transportEquipment),
+        prefix = "item.transportEquipment",
+        id = Some("change-transport-equipment"),
+        args = itemIndex.display
+      )
     }
 
   def declarationType: Option[SummaryListRow] = getAnswerAndBuildRow[DeclarationTypeItemLevel](
@@ -136,9 +135,7 @@ class ItemAnswersHelper(
     prefix = "item.addCommodityCodeYesNo",
     id = Some("change-add-commodity-code"),
     args = itemIndex.display
-  )(
-    _ => amendPredicate
-  )
+  )(_ => amendPredicate)
 
   def commodityCode: Option[SummaryListRow] = getAnswerAndBuildRowWithDynamicLink[String](
     page = CommodityCodePage(itemIndex),
@@ -146,9 +143,7 @@ class ItemAnswersHelper(
     prefix = "item.commodityCode",
     id = Some("change-commodity-code"),
     args = itemIndex.display
-  )(
-    _ => amendPredicate
-  )
+  )(_ => amendPredicate)
 
   def combinedNomenclatureCodeYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
     page = AddCombinedNomenclatureCodeYesNoPage(itemIndex),
@@ -185,13 +180,14 @@ class ItemAnswersHelper(
       args = dangerousGoodsIndex.display
     )(DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil))
 
-  def addOrRemoveDangerousGoods: Option[Link] = buildLink(DangerousGoodsListSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-dangerous-goods",
-        text = messages("item.checkYourAnswers.dangerousGoods.addOrRemove"),
-        href = controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemoveDangerousGoods: Option[Link] = buildLink(DangerousGoodsListSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-dangerous-goods",
+      text = messages("item.checkYourAnswers.dangerousGoods.addOrRemove"),
+      href = controllers.item.dangerousGoods.routes.AddAnotherDangerousGoodsController
+        .onPageLoad(userAnswers.lrn, mode, itemIndex)
+        .url
+    )
   }
 
   def grossWeight: Option[SummaryListRow] = getAnswerAndBuildRow[BigDecimal](
@@ -245,13 +241,13 @@ class ItemAnswersHelper(
       args = packageIndex.display
     )(PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil))
 
-  def addOrRemovePackages: Option[Link] = buildLink(PackagesSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-packages",
-        text = messages("item.checkYourAnswers.packages.addOrRemove"),
-        href = controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemovePackages: Option[Link] = buildLink(PackagesSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-packages",
+      text = messages("item.checkYourAnswers.packages.addOrRemove"),
+      href =
+        controllers.item.packages.routes.AddAnotherPackageController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
+    )
   }
 
   def supplyChainActorYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
@@ -273,13 +269,14 @@ class ItemAnswersHelper(
       args = actorIndex.display
     )(SupplyChainActorDomain.userAnswersReader(itemIndex, actorIndex).apply(Nil))
 
-  def addOrRemoveSupplyChainActors: Option[Link] = buildLink(SupplyChainActorsSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-supply-chain-actors",
-        text = messages("item.checkYourAnswers.supplyChainActors.addOrRemove"),
-        href = controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemoveSupplyChainActors: Option[Link] = buildLink(SupplyChainActorsSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-supply-chain-actors",
+      text = messages("item.checkYourAnswers.supplyChainActors.addOrRemove"),
+      href = controllers.item.supplyChainActors.routes.AddAnotherSupplyChainActorController
+        .onPageLoad(userAnswers.lrn, mode, itemIndex)
+        .url
+    )
   }
 
   def documentsYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
@@ -294,31 +291,32 @@ class ItemAnswersHelper(
     getAnswersAndBuildSectionRows(DocumentsSection(itemIndex))(document)
 
   def document(documentIndex: Index): Option[SummaryListRow] =
-    documentsService.getDocument(userAnswers, itemIndex, documentIndex).flatMap {
-      document =>
-        getAnswerAndBuildSectionRow[DocumentDomain](
-          formatAnswer = _ => formatAsText(document),
-          prefix = "item.checkYourAnswers.document",
-          id = Some(s"change-document-${documentIndex.display}"),
-          args = documentIndex.display
-        )(DocumentDomain.userAnswersReader(itemIndex, documentIndex).apply(Nil))
+    documentsService.getDocument(userAnswers, itemIndex, documentIndex).flatMap { document =>
+      getAnswerAndBuildSectionRow[DocumentDomain](
+        formatAnswer = _ => formatAsText(document),
+        prefix = "item.checkYourAnswers.document",
+        id = Some(s"change-document-${documentIndex.display}"),
+        args = documentIndex.display
+      )(DocumentDomain.userAnswersReader(itemIndex, documentIndex).apply(Nil))
     }
 
   def consignmentDocuments: Seq[SummaryListRow] =
-    documentsService.getConsignmentLevelDocuments(userAnswers).zipWithIndex.map {
-      case (document, i) =>
-        val consignmentIndex = Index(position = i)
-        val prefix           = "item.checkYourAnswers.consignmentDocument"
-        SummaryListRow(key = messages(s"$prefix.label", consignmentIndex.display).toKey, value = Value(formatAsText(document)))
+    documentsService.getConsignmentLevelDocuments(userAnswers).zipWithIndex.map { case (document, i) =>
+      val consignmentIndex = Index(position = i)
+      val prefix           = "item.checkYourAnswers.consignmentDocument"
+      SummaryListRow(
+        key = messages(s"$prefix.label", consignmentIndex.display).toKey,
+        value = Value(formatAsText(document))
+      )
     }
 
-  def addOrRemoveDocuments: Option[Link] = buildLink(DocumentsSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-documents",
-        text = messages("item.checkYourAnswers.documents.addOrRemove"),
-        href = controllers.item.documents.routes.AddAnotherDocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemoveDocuments: Option[Link] = buildLink(DocumentsSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-documents",
+      text = messages("item.checkYourAnswers.documents.addOrRemove"),
+      href =
+        controllers.item.documents.routes.AddAnotherDocumentController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
+    )
   }
 
   def additionalReferenceYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
@@ -340,13 +338,14 @@ class ItemAnswersHelper(
       args = additionalReferenceIndex.display
     )(AdditionalReferenceDomain.userAnswersReader(itemIndex, additionalReferenceIndex).apply(Nil))
 
-  def addOrRemoveAdditionalReferences: Option[Link] = buildLink(AdditionalReferencesSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-additional-references",
-        text = messages("item.checkYourAnswers.additionalReferences.addOrRemove"),
-        href = controllers.item.additionalReference.routes.AddAnotherAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemoveAdditionalReferences: Option[Link] = buildLink(AdditionalReferencesSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-additional-references",
+      text = messages("item.checkYourAnswers.additionalReferences.addOrRemove"),
+      href = controllers.item.additionalReference.routes.AddAnotherAdditionalReferenceController
+        .onPageLoad(userAnswers.lrn, mode, itemIndex)
+        .url
+    )
   }
 
   def additionalInformationYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
@@ -360,20 +359,22 @@ class ItemAnswersHelper(
   def additionalInformationList: Seq[SummaryListRow] =
     getAnswersAndBuildSectionRows(AdditionalInformationListSection(itemIndex))(additionalInformation)
 
-  def additionalInformation(additionalInformationIndex: Index): Option[SummaryListRow] = getAnswerAndBuildSectionRow[AdditionalInformationDomain](
-    formatAnswer = formatAsText,
-    prefix = "item.checkYourAnswers.additionalInformation",
-    id = Some(s"change-additional-information-${additionalInformationIndex.display}"),
-    args = additionalInformationIndex.display
-  )(AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil))
+  def additionalInformation(additionalInformationIndex: Index): Option[SummaryListRow] =
+    getAnswerAndBuildSectionRow[AdditionalInformationDomain](
+      formatAnswer = formatAsText,
+      prefix = "item.checkYourAnswers.additionalInformation",
+      id = Some(s"change-additional-information-${additionalInformationIndex.display}"),
+      args = additionalInformationIndex.display
+    )(AdditionalInformationDomain.userAnswersReader(itemIndex, additionalInformationIndex).apply(Nil))
 
-  def addOrRemoveAdditionalInformation: Option[Link] = buildLink(AdditionalInformationListSection(itemIndex)) {
-    mode =>
-      Link(
-        id = "add-or-remove-additional-information",
-        text = messages("item.checkYourAnswers.additionalInformation.addOrRemove"),
-        href = controllers.item.additionalInformation.routes.AddAnotherAdditionalInformationController.onPageLoad(userAnswers.lrn, mode, itemIndex).url
-      )
+  def addOrRemoveAdditionalInformation: Option[Link] = buildLink(AdditionalInformationListSection(itemIndex)) { mode =>
+    Link(
+      id = "add-or-remove-additional-information",
+      text = messages("item.checkYourAnswers.additionalInformation.addOrRemove"),
+      href = controllers.item.additionalInformation.routes.AddAnotherAdditionalInformationController
+        .onPageLoad(userAnswers.lrn, mode, itemIndex)
+        .url
+    )
   }
 
   def consigneeAddEoriNumberYesNo: Option[SummaryListRow] = getAnswerAndBuildRow[Boolean](
@@ -433,4 +434,5 @@ class ItemAnswersHelper(
   )
 
 }
+
 // scalastyle:on number.of.methods

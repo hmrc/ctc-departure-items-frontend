@@ -39,4 +39,5 @@ case class AddCombinedNomenclatureCodeYesNoPage(itemIndex: Index) extends Questi
       case Some(false) => userAnswers.remove(CombinedNomenclatureCodePage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

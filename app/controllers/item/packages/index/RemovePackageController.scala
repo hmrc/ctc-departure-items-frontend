@@ -34,25 +34,25 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemovePackageController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemovePackageView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemovePackageView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, PackageSection(itemIndex, packageIndex), addAnother(lrn, mode, itemIndex))
-    .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex))) {
-      implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, PackageSection(itemIndex, packageIndex), addAnother(lrn, mode, itemIndex))
+      .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex))) { implicit request =>
         Ok(
           view(form, lrn, mode, itemIndex, packageIndex, insetText(request.userAnswers, itemIndex, packageIndex))
         )
-    }
+      }
 
   private def form: Form[Boolean] = formProvider("item.packages.index.removePackage")
 
@@ -62,17 +62,26 @@ class RemovePackageController @Inject() (
   private def insetText(userAnswers: UserAnswers, itemIndex: Index, packageIndex: Index): Option[String] =
     Packaging(userAnswers, itemIndex, packageIndex).map(_.forRemoveDisplay)
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, PackageSection(itemIndex, packageIndex), addAnother(lrn, mode, itemIndex))
-    .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex)))
-    .async {
-      implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions
+      .requireIndex(lrn, PackageSection(itemIndex, packageIndex), addAnother(lrn, mode, itemIndex))
+      .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex)))
+      .async { implicit request =>
         form
           .bindFromRequest()
           .fold(
             formWithErrors =>
               Future.successful(
-                BadRequest(view(formWithErrors, lrn, mode, itemIndex, packageIndex, insetText(request.userAnswers, itemIndex, packageIndex)))
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    lrn,
+                    mode,
+                    itemIndex,
+                    packageIndex,
+                    insetText(request.userAnswers, itemIndex, packageIndex)
+                  )
+                )
               ),
             {
               case true =>
@@ -85,5 +94,6 @@ class RemovePackageController @Inject() (
                 Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
             }
           )
-    }
+      }
+
 }

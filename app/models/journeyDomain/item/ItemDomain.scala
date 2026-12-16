@@ -35,26 +35,26 @@ import play.api.i18n.Messages
 import java.util.UUID
 
 case class ItemDomain(
-  itemDescription: String,
-  transportEquipment: Option[UUID],
-  declarationType: Option[DeclarationTypeItemLevel],
-  countryOfDispatch: Option[Country],
-  countryOfDestination: Option[Country],
-  ucr: Option[String],
-  cusCode: Option[String],
-  commodityCode: Option[String],
-  combinedNomenclatureCode: Option[String],
-  dangerousGoods: Option[DangerousGoodsListDomain],
-  grossWeight: BigDecimal,
-  netWeight: Option[BigDecimal],
-  supplementaryUnits: Option[BigDecimal],
-  packages: PackagesDomain,
-  consignee: Option[ConsigneeDomain],
-  supplyChainActors: Option[SupplyChainActorsDomain],
-  documents: Option[DocumentsDomain],
-  additionalReferences: Option[AdditionalReferencesDomain],
-  additionalInformation: Option[AdditionalInformationListDomain],
-  transportCharges: Option[TransportChargesMethodOfPayment]
+    itemDescription: String,
+    transportEquipment: Option[UUID],
+    declarationType: Option[DeclarationTypeItemLevel],
+    countryOfDispatch: Option[Country],
+    countryOfDestination: Option[Country],
+    ucr: Option[String],
+    cusCode: Option[String],
+    commodityCode: Option[String],
+    combinedNomenclatureCode: Option[String],
+    dangerousGoods: Option[DangerousGoodsListDomain],
+    grossWeight: BigDecimal,
+    netWeight: Option[BigDecimal],
+    supplementaryUnits: Option[BigDecimal],
+    packages: PackagesDomain,
+    consignee: Option[ConsigneeDomain],
+    supplyChainActors: Option[SupplyChainActorsDomain],
+    documents: Option[DocumentsDomain],
+    additionalReferences: Option[AdditionalReferencesDomain],
+    additionalInformation: Option[AdditionalInformationListDomain],
+    transportCharges: Option[TransportChargesMethodOfPayment]
 )(index: Index)
     extends JourneyDomainModel {
 
@@ -67,26 +67,27 @@ object ItemDomain {
 
   implicit def userAnswersReader(itemIndex: Index): Read[ItemDomain] =
     RichTuple20(
-      (DescriptionPage(itemIndex).reader,
-       transportEquipmentReader(itemIndex),
-       declarationTypeReader(itemIndex),
-       countryOfDispatchReader(itemIndex),
-       countryOfDestinationReader(itemIndex),
-       ucrReader(itemIndex),
-       cusCodeReader(itemIndex),
-       commodityCodeReader(itemIndex),
-       combinedNomenclatureCodeReader(itemIndex),
-       dangerousGoodsReader(itemIndex),
-       grossWeightWithZeroCheck(itemIndex),
-       netWeightReader(itemIndex),
-       supplementaryUnitsReader(itemIndex),
-       packagesReader(itemIndex),
-       consigneeReader(),
-       supplyChainActorsReader(itemIndex),
-       documentsReader(itemIndex),
-       additionalReferencesReader(itemIndex),
-       additionalInformationListReader(itemIndex),
-       transportChargesReader()
+      (
+        DescriptionPage(itemIndex).reader,
+        transportEquipmentReader(itemIndex),
+        declarationTypeReader(itemIndex),
+        countryOfDispatchReader(itemIndex),
+        countryOfDestinationReader(itemIndex),
+        ucrReader(itemIndex),
+        cusCodeReader(itemIndex),
+        commodityCodeReader(itemIndex),
+        combinedNomenclatureCodeReader(itemIndex),
+        dangerousGoodsReader(itemIndex),
+        grossWeightWithZeroCheck(itemIndex),
+        netWeightReader(itemIndex),
+        supplementaryUnitsReader(itemIndex),
+        packagesReader(itemIndex),
+        consigneeReader(),
+        supplyChainActorsReader(itemIndex),
+        documentsReader(itemIndex),
+        additionalReferencesReader(itemIndex),
+        additionalInformationListReader(itemIndex),
+        transportChargesReader()
       )
     ).mapAs(
       ItemDomain
@@ -96,9 +97,7 @@ object ItemDomain {
   def grossWeightWithZeroCheck(itemIndex: Index): Read[BigDecimal] =
     GrossWeightPage(itemIndex).reader.to {
       case grossWeight if grossWeight.signum == 0 =>
-        GrossWeightBeforeYouContinuePage(itemIndex).reader.to(
-          _ => UserAnswersReader.pure(grossWeight)
-        )
+        GrossWeightBeforeYouContinuePage(itemIndex).reader.to(_ => UserAnswersReader.pure(grossWeight))
       case grossWeight => UserAnswersReader.pure(grossWeight)
     }
 
@@ -133,17 +132,14 @@ object ItemDomain {
       case Some(consignmentUcr) =>
         UserAnswersReader.none
       case None =>
-        DocumentsSection.arrayReader.to {
-          array =>
-            val documents = array.validateAsListOf[Document]
-            val isConsignmentTransportDocumentDefined = documents.exists(
-              x => x.attachToAllItems && x.`type`.isTransport
-            )
-            if (isConsignmentTransportDocumentDefined) {
-              optionalUcrReader
-            } else {
-              UniqueConsignmentReferencePage(itemIndex).reader.toOption
-            }
+        DocumentsSection.arrayReader.to { array =>
+          val documents                             = array.validateAsListOf[Document]
+          val isConsignmentTransportDocumentDefined = documents.exists(x => x.attachToAllItems && x.`type`.isTransport)
+          if (isConsignmentTransportDocumentDefined) {
+            optionalUcrReader
+          } else {
+            UniqueConsignmentReferencePage(itemIndex).reader.toOption
+          }
         }
     }
   }
@@ -196,19 +192,17 @@ object ItemDomain {
           }
       }
 
-    DocumentsSection.arrayReader.to {
-      array =>
-        val documents = array.validateAsListOf[Document]
+    DocumentsSection.arrayReader.to { array =>
+      val documents = array.validateAsListOf[Document]
 
-        val hasConsignmentLevelPreviousExportDocument = documents.exists(
-          x => x.attachToAllItems && x.`type`.isPreviousExport
-        )
+      val hasConsignmentLevelPreviousExportDocument =
+        documents.exists(x => x.attachToAllItems && x.`type`.isPreviousExport)
 
-        if (hasConsignmentLevelPreviousExportDocument) {
-          NetWeightPage(itemIndex).reader.toOption
-        } else {
-          netWeightReaderForItem(itemIndex)
-        }
+      if (hasConsignmentLevelPreviousExportDocument) {
+        NetWeightPage(itemIndex).reader.toOption
+      } else {
+        netWeightReaderForItem(itemIndex)
+      }
     }
   }
 
@@ -232,10 +226,9 @@ object ItemDomain {
     def isConsignmentPreviousDocDefined(itemIndex: Index): Read[Boolean] = {
       import models.Document.RichDocuments
       DocumentsSection.arrayReader
-        .to {
-          arr =>
-            val documents = arr.validateAsListOf[Document]
-            Read(documents.isConsignmentPreviousDocumentPresent)
+        .to { arr =>
+          val documents = arr.validateAsListOf[Document]
+          Read(documents.isConsignmentPreviousDocumentPresent)
         }
     }
 

@@ -39,6 +39,7 @@ class DependentTasksActionImpl @Inject() (implicit val executionContext: Executi
         Future.successful(Some(Redirect(config.taskListUrl(request.userAnswers.lrn))))
     }
   }
+
 }
 
 trait DependentTasksAction extends ActionFilter[DataRequest]

@@ -35,30 +35,39 @@ class CommodityCodeFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(exactCommodityCodeLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(exactCommodityCodeLength)
+      )
     )
 
-    behave like fieldWithExactLength(
-      form,
-      fieldName,
-      exactLength = exactCommodityCodeLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(exactCommodityCodeLength))
+    behave.like(
+      fieldWithExactLength(
+        form,
+        fieldName,
+        exactLength = exactCommodityCodeLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(exactCommodityCodeLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidKey, Seq(numericRegex.regex)),
-      exactCommodityCodeLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidKey, Seq(numericRegex.regex)),
+        exactCommodityCodeLength
+      )
     )
   }
+
 }

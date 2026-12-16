@@ -36,7 +36,11 @@ import viewmodels.AddAnotherItemViewModel.AddAnotherItemViewModelProvider
 import viewmodels.{AddAnotherItemViewModel, ListItem}
 import views.html.AddAnotherItemView
 
-class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherItemControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -171,4 +175,5 @@ class AddAnotherItemControllerSpec extends SpecBase with AppWithDefaultMockFixtu
 
     }
   }
+
 }

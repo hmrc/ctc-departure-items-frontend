@@ -31,18 +31,20 @@ class PackageNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig
       case NormalMode => new PackageNavigator(mode, itemIndex, packageIndex)
       case CheckMode  => new ItemNavigator(mode, itemIndex)
     }
+
 }
 
 trait PackageNavigatorProvider {
   def apply(mode: Mode, itemIndex: Index, packageIndex: Index): UserAnswersNavigator
 }
 
-class PackageNavigator(override val mode: Mode, itemIndex: Index, packageIndex: Index)(implicit
-  override val config: FrontendAppConfig
+class PackageNavigator(override val mode: Mode, itemIndex: Index, packageIndex: Index)(
+    implicit override val config: FrontendAppConfig
 ) extends UserAnswersNavigator {
 
   override type T = PackageDomain
 
-  implicit override val reader: UserAnswersReader[PackageDomain] =
+  override implicit val reader: UserAnswersReader[PackageDomain] =
     PackageDomain.userAnswersReader(itemIndex, packageIndex).apply(Nil)
+
 }

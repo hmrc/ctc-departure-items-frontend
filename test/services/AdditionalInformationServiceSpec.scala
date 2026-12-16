@@ -46,10 +46,12 @@ class AdditionalInformationServiceSpec extends SpecBase with BeforeAndAfterEach 
 
   private val additionalInformation3: AdditionalInformation = AdditionalInformation(
     code = "30600",
-    description = "In EXS, where negotiable bills of lading 'to order blank endorsed' are concerned and the consignee particulars are unknown."
+    description =
+      "In EXS, where negotiable bills of lading 'to order blank endorsed' are concerned and the consignee particulars are unknown."
   )
 
-  private val additionalInformationTypes = NonEmptySet.of(additionalInformation1, additionalInformation2, additionalInformation3)
+  private val additionalInformationTypes =
+    NonEmptySet.of(additionalInformation1, additionalInformation2, additionalInformation3)
 
   override def beforeEach(): Unit = {
     reset(mockRefDataConnector)
@@ -70,4 +72,5 @@ class AdditionalInformationServiceSpec extends SpecBase with BeforeAndAfterEach 
       }
     }
   }
+
 }

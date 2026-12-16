@@ -28,4 +28,5 @@ class ShippingMarkPageSpec extends PageBehaviours {
 
     beRemovable[String](ShippingMarkPage(itemIndex, packageIndex))
   }
+
 }

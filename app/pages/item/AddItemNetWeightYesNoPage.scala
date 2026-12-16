@@ -39,4 +39,5 @@ case class AddItemNetWeightYesNoPage(itemIndex: Index) extends QuestionPage[Bool
       case Some(false) => userAnswers.remove(NetWeightPage(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

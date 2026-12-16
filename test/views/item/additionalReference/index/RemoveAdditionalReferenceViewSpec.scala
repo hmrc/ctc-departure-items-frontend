@@ -32,21 +32,24 @@ class RemoveAdditionalReferenceViewSpec extends YesNoViewBehaviours with Generat
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
     injector
       .instanceOf[RemoveAdditionalReferenceView]
-      .apply(form, lrn, NormalMode, itemIndex, additionalReferenceIndex, additionalReference.toString)(fakeRequest, messages)
+      .apply(form, lrn, NormalMode, itemIndex, additionalReferenceIndex, additionalReference.toString)(
+        fakeRequest,
+        messages
+      )
 
   override val prefix: String = "item.additionalReference.index.removeAdditionalReference"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Additional reference"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithInsetText(additionalReference.toString)
+  behave.like(pageWithInsetText(additionalReference.toString))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

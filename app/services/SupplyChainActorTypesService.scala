@@ -23,11 +23,14 @@ import uk.gov.hmrc.http.HeaderCarrier
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class SupplyChainActorTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(implicit ec: ExecutionContext) {
+class SupplyChainActorTypesService @Inject() (referenceDataConnector: ReferenceDataConnector)(
+    implicit ec: ExecutionContext
+) {
 
   def getSupplyChainActorTypes()(implicit hc: HeaderCarrier): Future[Seq[SupplyChainActorType]] =
     referenceDataConnector
       .getSupplyChainActorTypes()
       .map(_.resolve())
       .map(_.toSeq)
+
 }

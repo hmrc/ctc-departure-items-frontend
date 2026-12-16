@@ -35,7 +35,8 @@ class GrossWeightBeforeYouContinueControllerSpec extends SpecBase with AppWithDe
 
   private val mode = arbitrary[Mode].sample.value
 
-  private lazy val beforeYouContinueRoute = routes.GrossWeightBeforeYouContinueController.onPageLoad(lrn, mode, itemIndex).url
+  private lazy val beforeYouContinueRoute =
+    routes.GrossWeightBeforeYouContinueController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -105,4 +106,5 @@ class GrossWeightBeforeYouContinueControllerSpec extends SpecBase with AppWithDe
 
     }
   }
+
 }

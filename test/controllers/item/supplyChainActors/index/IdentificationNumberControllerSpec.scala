@@ -36,11 +36,13 @@ import scala.concurrent.Future
 
 class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                   = new EoriTcuinFormProvider()
-  private val validAnswer                    = "testString"
-  private val form                           = formProvider("item.supplyChainActors.index.identificationNumber")
-  private val mode                           = NormalMode
-  private lazy val identificationNumberRoute = routes.IdentificationNumberController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
+  private val formProvider = new EoriTcuinFormProvider()
+  private val validAnswer  = "testString"
+  private val form         = formProvider("item.supplyChainActors.index.identificationNumber")
+  private val mode         = NormalMode
+
+  private lazy val identificationNumberRoute =
+    routes.IdentificationNumberController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -93,7 +95,10 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, mode, itemIndex, actorIndex, supplyChainActor.toString.toLowerCase)(request, messages).toString
+        view(filledForm, lrn, mode, itemIndex, actorIndex, supplyChainActor.toString.toLowerCase)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page when valid data is submitted" in {
@@ -136,7 +141,10 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       val view = injector.instanceOf[IdentificationNumberView]
 
       contentAsString(result) mustEqual
-        view(filledForm, lrn, mode, itemIndex, actorIndex, supplyChainActor.toString.toLowerCase)(request, messages).toString
+        view(filledForm, lrn, mode, itemIndex, actorIndex, supplyChainActor.toString.toLowerCase)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to Session Expired for a GET if no existing data is found" in {
@@ -166,4 +174,5 @@ class IdentificationNumberControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

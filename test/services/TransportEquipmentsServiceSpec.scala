@@ -36,30 +36,30 @@ class TransportEquipmentsServiceSpec extends SpecBase {
       "must return the transport equipments" in {
         val json = Json
           .parse(s"""
-              |{
-              |  "transportDetails" : {
-              |    "equipmentsAndCharges" : {
-              |      "equipments" : [
-              |        {
-              |          "containerIdentificationNumber" : "98777",
-              |          "addSealsYesNo" : true,
-              |          "seals" : [
-              |            {
-              |              "identificationNumber" : "TransportSeal1"
-              |            }
-              |          ],
-              |          "uuid": "$uuid1"
-              |         },
-              |         {
-              |           "addContainerIdentificationNumberYesNo" : false,
-              |           "addSealsYesNo" : false,
-              |           "uuid": "$uuid2"
-              |          }
-              |        ]
-              |      }
-              |    }
-              |}
-              |""".stripMargin)
+                    |{
+                    |  "transportDetails" : {
+                    |    "equipmentsAndCharges" : {
+                    |      "equipments" : [
+                    |        {
+                    |          "containerIdentificationNumber" : "98777",
+                    |          "addSealsYesNo" : true,
+                    |          "seals" : [
+                    |            {
+                    |              "identificationNumber" : "TransportSeal1"
+                    |            }
+                    |          ],
+                    |          "uuid": "$uuid1"
+                    |         },
+                    |         {
+                    |           "addContainerIdentificationNumberYesNo" : false,
+                    |           "addSealsYesNo" : false,
+                    |           "uuid": "$uuid2"
+                    |          }
+                    |        ]
+                    |      }
+                    |    }
+                    |}
+                    |""".stripMargin)
           .as[JsObject]
 
         val userAnswers = emptyUserAnswers.copy(data = json)
@@ -80,40 +80,40 @@ class TransportEquipmentsServiceSpec extends SpecBase {
       "when transport equipments present" - {
         val json = Json
           .parse(s"""
-              |{
-              |  "transportDetails" : {
-              |    "equipmentsAndCharges" : {
-              |      "equipments" : [
-              |        {
-              |          "containerIdentificationNumber" : "98777",
-              |          "addSealsYesNo" : true,
-              |          "seals" : [
-              |            {
-              |              "identificationNumber" : "TransportSeal1"
-              |            }
-              |          ],
-              |          "uuid": "$uuid1"
-              |        },
-              |        {
-              |          "addContainerIdentificationNumberYesNo" : false,
-              |          "addSealsYesNo" : false,
-              |          "uuid": "$uuid2"
-              |        }
-              |      ]
-              |    }
-              |  },
-              |  "items": {
-              |    "items": [
-              |      {
-              |        "transportEquipment" : "$uuid1"
-              |      },
-              |      {
-              |        "transportEquipment" : "$uuid2"
-              |      }
-              |    ]
-              |  }
-              |}
-              |""".stripMargin)
+                    |{
+                    |  "transportDetails" : {
+                    |    "equipmentsAndCharges" : {
+                    |      "equipments" : [
+                    |        {
+                    |          "containerIdentificationNumber" : "98777",
+                    |          "addSealsYesNo" : true,
+                    |          "seals" : [
+                    |            {
+                    |              "identificationNumber" : "TransportSeal1"
+                    |            }
+                    |          ],
+                    |          "uuid": "$uuid1"
+                    |        },
+                    |        {
+                    |          "addContainerIdentificationNumberYesNo" : false,
+                    |          "addSealsYesNo" : false,
+                    |          "uuid": "$uuid2"
+                    |        }
+                    |      ]
+                    |    }
+                    |  },
+                    |  "items": {
+                    |    "items": [
+                    |      {
+                    |        "transportEquipment" : "$uuid1"
+                    |      },
+                    |      {
+                    |        "transportEquipment" : "$uuid2"
+                    |      }
+                    |    ]
+                    |  }
+                    |}
+                    |""".stripMargin)
           .as[JsObject]
 
         val userAnswers = emptyUserAnswers.copy(data = json)
@@ -148,14 +148,14 @@ class TransportEquipmentsServiceSpec extends SpecBase {
       "when no transport equipment present" in {
         val json = Json
           .parse("""
-              |{
-              |  "transportDetails" : {
-              |    "equipmentsAndCharges" : {
-              |      "equipments" : []
-              |      }
-              |    }
-              |}
-              |""".stripMargin)
+                   |{
+                   |  "transportDetails" : {
+                   |    "equipmentsAndCharges" : {
+                   |      "equipments" : []
+                   |      }
+                   |    }
+                   |}
+                   |""".stripMargin)
           .as[JsObject]
 
         val userAnswers = emptyUserAnswers.copy(data = json)
@@ -166,4 +166,5 @@ class TransportEquipmentsServiceSpec extends SpecBase {
       }
     }
   }
+
 }

@@ -37,4 +37,5 @@ class BigDecimalFormProvider @Inject() extends Mappings {
         Seq(decimalPlaceCount, characterCount, characterCount + decimalPlaceCount + 1)
       )
     )
+
 }

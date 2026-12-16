@@ -42,23 +42,23 @@ class NetWeightViewSpec extends InputTextViewBehaviours[BigDecimal] with AppWith
   private def applyView(app: Application, form: Form[BigDecimal]): HtmlFormat.Appendable =
     app.injector.instanceOf[NetWeightView].apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
   private val grossWeight = arbitraryT.arbitrary.sample.value
 
   override val prefix: String = "item.netWeight"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint(doc, "Enter the weight in kilograms (kg), up to 6 decimal places.")
+  behave.like(pageWithHint(doc, "Enter the weight in kilograms (kg), up to 6 decimal places."))
 }

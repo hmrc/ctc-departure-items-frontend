@@ -33,15 +33,15 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CountryController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: CountryFormProvider,
-  service: CountriesService,
-  val controllerComponents: MessagesControllerComponents,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  view: CountryView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: CountryFormProvider,
+    service: CountriesService,
+    val controllerComponents: MessagesControllerComponents,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    view: CountryView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -51,39 +51,41 @@ class CountryController @Inject() (
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(NamePage(itemIndex)))
-    .async {
-      implicit request =>
-        val name = request.arg
-        service.getCountryCodesForAddress().map {
-          countryList =>
-            val form = formProvider(prefix, countryList, name)
-            val preparedForm = request.userAnswers.get(CountryPage(itemIndex)) match {
-              case None        => form
-              case Some(value) => form.fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, countryList.values, mode, itemIndex, name))
+    .async { implicit request =>
+      val name = request.arg
+      service.getCountryCodesForAddress().map { countryList =>
+        val form = formProvider(prefix, countryList, name)
+        val preparedForm = request.userAnswers.get(CountryPage(itemIndex)) match {
+          case None        => form
+          case Some(value) => form.fill(value)
         }
+
+        Ok(view(preparedForm, lrn, countryList.values, mode, itemIndex, name))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(NamePage(itemIndex)))
-    .async {
-      implicit request =>
-        val name = request.arg
-        service.getCountryCodesForAddress().flatMap {
-          countryList =>
-            val form = formProvider(prefix, countryList, name)
-            form
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, itemIndex, name))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
-                  CountryPage(itemIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      val name = request.arg
+      service.getCountryCodesForAddress().flatMap { countryList =>
+        val form = formProvider(prefix, countryList, name)
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, countryList.values, mode, itemIndex, name))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
+              CountryPage(itemIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
+      }
     }
+
 }

@@ -30,4 +30,5 @@ class DocumentPageSpec extends PageBehaviours {
 
     beRemovable[UUID](DocumentPage(itemIndex, documentIndex))
   }
+
 }

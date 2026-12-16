@@ -77,4 +77,5 @@ class SupplyChainActorDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

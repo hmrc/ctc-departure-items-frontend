@@ -40,4 +40,5 @@ case class AddDangerousGoodsYesNoPage(itemIndex: Index) extends QuestionPage[Boo
       case Some(false) => userAnswers.remove(DangerousGoodsListSection(itemIndex))
       case _           => super.cleanup(value, userAnswers)
     }
+
 }

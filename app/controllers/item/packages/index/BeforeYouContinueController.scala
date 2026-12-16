@@ -31,28 +31,27 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class BeforeYouContinueController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackageNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: BeforeYouContinueView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackageNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: BeforeYouContinueView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Ok(view(lrn, mode, itemIndex, packageIndex))
-  }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn)(implicit request => Ok(view(lrn, mode, itemIndex, packageIndex)))
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, packageIndex)
       BeforeYouContinuePage(itemIndex, packageIndex)
         .writeToUserAnswers(true)
         .updateTask()
         .writeToSession(sessionRepository)
         .navigateWith(navigator)
-  }
+    }
+
 }

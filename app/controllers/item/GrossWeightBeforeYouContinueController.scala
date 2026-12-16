@@ -30,28 +30,28 @@ import views.html.item.GrossWeightBeforeYouContinueView
 import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
-class GrossWeightBeforeYouContinueController @Inject (override val messagesApi: MessagesApi,
-                                                      sessionRepository: SessionRepository,
-                                                      navigatorProvider: ItemNavigatorProvider,
-                                                      actions: Actions,
-                                                      val controllerComponents: MessagesControllerComponents,
-                                                      view: GrossWeightBeforeYouContinueView
+class GrossWeightBeforeYouContinueController @Inject (
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: GrossWeightBeforeYouContinueView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Ok(view(lrn, mode, itemIndex))
-  }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn)(implicit request => Ok(view(lrn, mode, itemIndex)))
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex)
       GrossWeightBeforeYouContinuePage(itemIndex)
         .writeToUserAnswers(true)
         .updateTask()
         .writeToSession(sessionRepository)
         .navigateWith(navigator)
-  }
+    }
+
 }

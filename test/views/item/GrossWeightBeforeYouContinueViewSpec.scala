@@ -35,26 +35,31 @@ class GrossWeightBeforeYouContinueViewSpec extends ViewBehaviours with Generator
 
   override val prefix: String = "item.gross.index.beforeYouContinue"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item $itemIndex - Measurement")
+  behave.like(pageWithSectionCaption(s"Item $itemIndex - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "You entered 0 for the gross mass. This means if you need to enter 0 " +
-      "for the number of packages then you must add at least another item with:"
+  behave.like(
+    pageWithContent(
+      "p",
+      "You entered 0 for the gross mass. This means if you need to enter 0 " +
+        "for the number of packages then you must add at least another item with:"
+    )
   )
 
-  behave like pageWithList("govuk-list--bullet",
-                           "Gross mass having a value different from ‘0’ or " +
-                             "the gross mass for the current item must be different from ‘0’."
+  behave.like(
+    pageWithList(
+      "govuk-list--bullet",
+      "Gross mass having a value different from ‘0’ or " +
+        "the gross mass for the current item must be different from ‘0’."
+    )
   )
 
-  behave like pageWithContent("p", "If not, you will not be able to submit this declaration.")
+  behave.like(pageWithContent("p", "If not, you will not be able to submit this declaration."))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(pageWithSubmitButton("Continue"))
 }

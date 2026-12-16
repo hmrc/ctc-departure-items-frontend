@@ -42,13 +42,20 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
   private val packageType = PackageType("code", "description", packingType)
 
   private def formProvider(minimum: Int) =
-    new IntFormProvider().apply("item.packages.index.numberOfPackages", maxNumberOfPackages, minimum, Seq(packageType.toString))
+    new IntFormProvider().apply(
+      "item.packages.index.numberOfPackages",
+      maxNumberOfPackages,
+      minimum,
+      Seq(packageType.toString)
+    )
 
-  private val form                       = formProvider(0)
-  private val unpackedForm               = formProvider(1)
-  private val mode                       = NormalMode
-  private val validAnswer                = 1
-  private lazy val numberOfPackagesRoute = routes.NumberOfPackagesController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
+  private val form         = formProvider(0)
+  private val unpackedForm = formProvider(1)
+  private val mode         = NormalMode
+  private val validAnswer  = 1
+
+  private lazy val numberOfPackagesRoute =
+    routes.NumberOfPackagesController.onPageLoad(lrn, mode, itemIndex, packageIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -202,4 +209,5 @@ class NumberOfPackagesControllerSpec extends SpecBase with AppWithDefaultMockFix
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

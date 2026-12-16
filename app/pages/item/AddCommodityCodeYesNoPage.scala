@@ -44,4 +44,5 @@ case class AddCommodityCodeYesNoPage(itemIndex: Index) extends QuestionPage[Bool
       case _ =>
         super.cleanup(value, userAnswers)
     }
+
 }

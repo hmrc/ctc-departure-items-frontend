@@ -31,19 +31,21 @@ class AddressViewSpec extends DynamicAddressViewBehaviours with Generators {
   override def form: Form[DynamicAddress] = new DynamicAddressFormProvider()(prefix, isPostalCodeRequired, name)
 
   override def applyView(form: Form[DynamicAddress]): HtmlFormat.Appendable =
-    injector.instanceOf[AddressView].apply(form, lrn, NormalMode, name, isPostalCodeRequired, itemIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AddressView]
+      .apply(form, lrn, NormalMode, name, isPostalCodeRequired, itemIndex)(fakeRequest, messages)
 
   override val prefix: String = "item.consignee.address"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading(name)
+  behave.like(pageWithHeading(name))
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Consignee")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Consignee"))
 
-  behave like pageWithAddressInput()
+  behave.like(pageWithAddressInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

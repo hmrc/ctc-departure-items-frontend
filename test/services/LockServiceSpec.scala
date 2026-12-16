@@ -48,18 +48,17 @@ class LockServiceSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
   "Lock service" - {
 
     "when checkLock" - {
-      "must call checkLock in connector" in {
-        forAll(arbitrary[LockCheck]) {
-          response =>
-            beforeEach()
+      "must call checkLock in connector" in
+        forAll(arbitrary[LockCheck]) { response =>
+          beforeEach()
 
-            val userAnswers = emptyUserAnswers
-            when(mockConnector.checkLock(any())(any())).thenReturn(Future.successful(response))
-            val result = service.checkLock(userAnswers)
-            result.futureValue mustEqual response
-            verify(mockConnector).checkLock(eqTo(userAnswers))(any())
+          val userAnswers = emptyUserAnswers
+          when(mockConnector.checkLock(any())(any())).thenReturn(Future.successful(response))
+          val result = service.checkLock(userAnswers)
+          result.futureValue mustEqual response
+          verify(mockConnector).checkLock(eqTo(userAnswers))(any())
         }
-      }
     }
   }
+
 }

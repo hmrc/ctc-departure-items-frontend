@@ -24,7 +24,11 @@ import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import play.api.data.FormError
 
-class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures with StringFieldBehaviours with Generators {
+class DocumentFormProviderSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with StringFieldBehaviours
+    with Generators {
   private val prefix             = Gen.alphaNumStr.sample.value
   private val requiredKey        = s"$prefix.error.required"
   private val maxLimitReachedKey = s"$prefix.error.maxLimitReached"
@@ -43,16 +47,20 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
 
     val fieldName = "document"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      nonEmptyString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        nonEmptyString
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey, Seq(arg))
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey, Seq(arg))
+      )
     )
 
     "not bind if value does not exist in the list" in {
@@ -125,4 +133,5 @@ class DocumentFormProviderSpec extends SpecBase with AppWithDefaultMockFixtures 
       field.errors mustBe empty
     }
   }
+
 }

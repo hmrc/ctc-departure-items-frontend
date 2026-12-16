@@ -40,10 +40,12 @@ class SupplyChainActorTypeControllerSpec extends SpecBase with AppWithDefaultMoc
   private val scas = arbitrary[Seq[SupplyChainActorType]].sample.value
   private val sca1 = scas.head
 
-  private val formProvider                   = new EnumerableFormProvider()
-  private val form                           = formProvider[SupplyChainActorType]("item.supplyChainActors.index.supplyChainActorType", scas)
-  private val mode                           = NormalMode
-  private lazy val supplyChainActorTypeRoute = routes.SupplyChainActorTypeController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
+  private val formProvider = new EnumerableFormProvider()
+  private val form = formProvider[SupplyChainActorType]("item.supplyChainActors.index.supplyChainActorType", scas)
+  private val mode = NormalMode
+
+  private lazy val supplyChainActorTypeRoute =
+    routes.SupplyChainActorTypeController.onPageLoad(lrn, mode, itemIndex, actorIndex).url
 
   private val mockSupplyChainActorTypesService: SupplyChainActorTypesService = mock[SupplyChainActorTypesService]
 
@@ -155,4 +157,5 @@ class SupplyChainActorTypeControllerSpec extends SpecBase with AppWithDefaultMoc
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

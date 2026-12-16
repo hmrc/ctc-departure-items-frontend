@@ -35,37 +35,33 @@ class SupplyChainActorTypePageSpec extends PageBehaviours {
       val identificationNumber = Gen.alphaNumStr.sample.value
 
       "when value changes" - {
-        "must clean up identification number page" in {
-          forAll(arbitrary[SupplyChainActorType]) {
-            value =>
-              forAll(arbitrary[SupplyChainActorType].retryUntil(_ != value)) {
-                differentValue =>
-                  val userAnswers = emptyUserAnswers
-                    .setValue(SupplyChainActorTypePage(itemIndex, actorIndex), value)
-                    .setValue(IdentificationNumberPage(itemIndex, actorIndex), identificationNumber)
-
-                  val result = userAnswers.setValue(SupplyChainActorTypePage(itemIndex, actorIndex), differentValue)
-
-                  result.get(IdentificationNumberPage(itemIndex, actorIndex)) mustNot be(defined)
-              }
-          }
-        }
-      }
-
-      "when value has not changed" - {
-        "must not clean up identification number page" in {
-          forAll(arbitrary[SupplyChainActorType]) {
-            value =>
+        "must clean up identification number page" in
+          forAll(arbitrary[SupplyChainActorType]) { value =>
+            forAll(arbitrary[SupplyChainActorType].retryUntil(_ != value)) { differentValue =>
               val userAnswers = emptyUserAnswers
                 .setValue(SupplyChainActorTypePage(itemIndex, actorIndex), value)
                 .setValue(IdentificationNumberPage(itemIndex, actorIndex), identificationNumber)
 
-              val result = userAnswers.setValue(SupplyChainActorTypePage(itemIndex, actorIndex), value)
+              val result = userAnswers.setValue(SupplyChainActorTypePage(itemIndex, actorIndex), differentValue)
 
-              result.get(IdentificationNumberPage(itemIndex, actorIndex)) mustBe defined
+              result.get(IdentificationNumberPage(itemIndex, actorIndex)) mustNot be(defined)
+            }
           }
-        }
+      }
+
+      "when value has not changed" - {
+        "must not clean up identification number page" in
+          forAll(arbitrary[SupplyChainActorType]) { value =>
+            val userAnswers = emptyUserAnswers
+              .setValue(SupplyChainActorTypePage(itemIndex, actorIndex), value)
+              .setValue(IdentificationNumberPage(itemIndex, actorIndex), identificationNumber)
+
+            val result = userAnswers.setValue(SupplyChainActorTypePage(itemIndex, actorIndex), value)
+
+            result.get(IdentificationNumberPage(itemIndex, actorIndex)) mustBe defined
+          }
       }
     }
   }
+
 }

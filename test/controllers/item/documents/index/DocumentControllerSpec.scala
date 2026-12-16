@@ -35,7 +35,11 @@ import views.html.item.documents.index.{DocumentView, MustAttachPreviousDocument
 
 import scala.concurrent.Future
 
-class DocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DocumentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val document1    = arbitrary[Document](arbitrarySupportingDocument).sample.value
   private val document2    = arbitrary[Document](arbitraryTransportDocument).sample.value
@@ -48,7 +52,7 @@ class DocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
   private val mode      = NormalMode
 
   private val mockDocumentsService: DocumentsService = mock[DocumentsService]
-  private lazy val documentRoute                     = routes.DocumentController.onPageLoad(lrn, mode, itemIndex, documentIndex).url
+  private lazy val documentRoute = routes.DocumentController.onPageLoad(lrn, mode, itemIndex, documentIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -246,4 +250,5 @@ class DocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

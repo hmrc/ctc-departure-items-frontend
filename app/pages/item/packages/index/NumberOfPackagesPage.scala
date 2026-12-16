@@ -39,4 +39,5 @@ case class NumberOfPackagesPage(itemIndex: Index, packageIndex: Index) extends Q
       case Some(value) if value > 0 => userAnswers.remove(BeforeYouContinuePage(itemIndex, packageIndex))
       case _                        => super.cleanup(value, userAnswers)
     }
+
 }

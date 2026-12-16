@@ -31,34 +31,31 @@ class AddItemNetWeightYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove ItemNetWeight" in {
-          forAll(arbitrary[BigDecimal]) {
-            NetWeight =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
-                .setValue(NetWeightPage(itemIndex), NetWeight)
+        "must remove ItemNetWeight" in
+          forAll(arbitrary[BigDecimal]) { NetWeight =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
+              .setValue(NetWeightPage(itemIndex), NetWeight)
 
-              val result = userAnswers.setValue(AddItemNetWeightYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddItemNetWeightYesNoPage(itemIndex), false)
 
-              result.get(NetWeightPage(itemIndex)) must not be defined
+            result.get(NetWeightPage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[BigDecimal]) {
-            NetWeight =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
-                .setValue(NetWeightPage(itemIndex), NetWeight)
+        "must do nothing" in
+          forAll(arbitrary[BigDecimal]) { NetWeight =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddItemNetWeightYesNoPage(itemIndex), true)
+              .setValue(NetWeightPage(itemIndex), NetWeight)
 
-              val result = userAnswers.setValue(AddItemNetWeightYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddItemNetWeightYesNoPage(itemIndex), true)
 
-              result.get(NetWeightPage(itemIndex)) mustBe defined
+            result.get(NetWeightPage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }
+
 }

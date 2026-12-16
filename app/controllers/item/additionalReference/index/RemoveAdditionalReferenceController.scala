@@ -38,13 +38,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveAdditionalReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveAdditionalReferenceView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveAdditionalReferenceView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -52,7 +52,9 @@ class RemoveAdditionalReferenceController @Inject() (
 
   private type Request = SpecificDataRequestProvider1[AdditionalReference]#SpecificDataRequest[?]
 
-  private def additionalReference(itemIndex: Index, additionalReferenceIndex: Index)(implicit request: Request): String =
+  private def additionalReference(itemIndex: Index, additionalReferenceIndex: Index)(
+      implicit request: Request
+  ): String =
     AdditionalReferenceDomain.asString(
       `type` = request.arg,
       number = request.userAnswers.get(AdditionalReferenceNumberPage(itemIndex, additionalReferenceIndex))
@@ -63,37 +65,72 @@ class RemoveAdditionalReferenceController @Inject() (
   private def addAnother(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Call =
     routes.AddAnotherAdditionalReferenceController.onPageLoad(lrn, mode, itemIndex)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalReferenceIndex: Index): Action[AnyContent] =
+  def onPageLoad(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Action[AnyContent] =
     actions
-      .requireIndex(lrn, AdditionalReferenceSection(itemIndex, additionalReferenceIndex), addAnother(lrn, mode, itemIndex))
-      .andThen(getMandatoryPage(AdditionalReferencePage(itemIndex, additionalReferenceIndex))) {
-        implicit request =>
-          Ok(view(form, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference(itemIndex, additionalReferenceIndex)))
+      .requireIndex(
+        lrn,
+        AdditionalReferenceSection(itemIndex, additionalReferenceIndex),
+        addAnother(lrn, mode, itemIndex)
+      )
+      .andThen(getMandatoryPage(AdditionalReferencePage(itemIndex, additionalReferenceIndex))) { implicit request =>
+        Ok(
+          view(
+            form,
+            lrn,
+            mode,
+            itemIndex,
+            additionalReferenceIndex,
+            additionalReference(itemIndex, additionalReferenceIndex)
+          )
+        )
       }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, additionalReferenceIndex: Index): Action[AnyContent] =
+  def onSubmit(
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      itemIndex: Index,
+      additionalReferenceIndex: Index
+  ): Action[AnyContent] =
     actions
-      .requireIndex(lrn, AdditionalReferenceSection(itemIndex, additionalReferenceIndex), addAnother(lrn, mode, itemIndex))
+      .requireIndex(
+        lrn,
+        AdditionalReferenceSection(itemIndex, additionalReferenceIndex),
+        addAnother(lrn, mode, itemIndex)
+      )
       .andThen(getMandatoryPage(AdditionalReferencePage(itemIndex, additionalReferenceIndex)))
-      .async {
-        implicit request =>
-          form
-            .bindFromRequest()
-            .fold(
-              formWithErrors =>
-                Future.successful(
-                  BadRequest(view(formWithErrors, lrn, mode, itemIndex, additionalReferenceIndex, additionalReference(itemIndex, additionalReferenceIndex)))
-                ),
-              {
-                case true =>
-                  AdditionalReferenceSection(itemIndex, additionalReferenceIndex)
-                    .removeFromUserAnswers()
-                    .updateTask()
-                    .writeToSession(sessionRepository)
-                    .navigateTo(addAnother(lrn, mode, itemIndex))
-                case false =>
-                  Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
-              }
-            )
+      .async { implicit request =>
+        form
+          .bindFromRequest()
+          .fold(
+            formWithErrors =>
+              Future.successful(
+                BadRequest(
+                  view(
+                    formWithErrors,
+                    lrn,
+                    mode,
+                    itemIndex,
+                    additionalReferenceIndex,
+                    additionalReference(itemIndex, additionalReferenceIndex)
+                  )
+                )
+              ),
+            {
+              case true =>
+                AdditionalReferenceSection(itemIndex, additionalReferenceIndex)
+                  .removeFromUserAnswers()
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateTo(addAnother(lrn, mode, itemIndex))
+              case false =>
+                Future.successful(Redirect(addAnother(lrn, mode, itemIndex)))
+            }
+          )
       }
+
 }

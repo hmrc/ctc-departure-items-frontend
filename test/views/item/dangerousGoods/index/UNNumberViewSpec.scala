@@ -32,21 +32,23 @@ class UNNumberViewSpec extends InputTextViewBehaviours[String] {
   override def form: Form[String] = new UNNumberFormProvider()(prefix)
 
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
-    injector.instanceOf[UNNumberView].apply(form, lrn, NormalMode, itemIndex, dangerousGoodsIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[UNNumberView]
+      .apply(form, lrn, NormalMode, itemIndex, dangerousGoodsIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint("This will be 4 characters long and include both letters and numbers, for example 2156.")
+  behave.like(pageWithHint("This will be 4 characters long and include both letters and numbers, for example 2156."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

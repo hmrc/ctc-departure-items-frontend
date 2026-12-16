@@ -28,14 +28,18 @@ import org.scalatestplus.play.guice.{GuiceFakeApplicationFactory, GuiceOneAppPer
 import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.inject.guice.GuiceApplicationBuilder
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.mvc.{AnyContent, Call}
 import play.api.test.FakeRequest
 import repositories.SessionRepository
 
 import scala.concurrent.Future
 
-trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerSuite with GuiceFakeApplicationFactory with MockitoSugar {
+trait AppWithDefaultMockFixtures
+    extends BeforeAndAfterEach
+    with GuiceOneAppPerSuite
+    with GuiceFakeApplicationFactory
+    with MockitoSugar {
   self: TestSuite & SpecBase =>
 
   def injector: Injector = app.injector
@@ -56,10 +60,10 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   }
 
   final val mockSessionRepository: SessionRepository                             = mock[SessionRepository]
-  final private val mockDataRetrievalActionProvider: DataRetrievalActionProvider = mock[DataRetrievalActionProvider]
-  final private val mockLockActionProvider: LockActionProvider                   = mock[LockActionProvider]
+  private final val mockDataRetrievalActionProvider: DataRetrievalActionProvider = mock[DataRetrievalActionProvider]
+  private final val mockLockActionProvider: LockActionProvider                   = mock[LockActionProvider]
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
 
@@ -81,16 +85,20 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
     (mode: Mode, index: Index) => new FakeItemNavigator(onwardRoute, mode, index)
 
   protected val fakeDangerousGoodsNavigatorProvider: DangerousGoodsNavigatorProvider =
-    (mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index) => new FakeDangerousGoodsNavigator(onwardRoute, mode, itemIndex, dangerousGoodsIndex)
+    (mode: Mode, itemIndex: Index, dangerousGoodsIndex: Index) =>
+      new FakeDangerousGoodsNavigator(onwardRoute, mode, itemIndex, dangerousGoodsIndex)
 
   protected val fakePackageNavigatorProvider: PackageNavigatorProvider =
-    (mode: Mode, itemIndex: Index, packageIndex: Index) => new FakePackageNavigator(onwardRoute, mode, itemIndex, packageIndex)
+    (mode: Mode, itemIndex: Index, packageIndex: Index) =>
+      new FakePackageNavigator(onwardRoute, mode, itemIndex, packageIndex)
 
   protected val fakeSupplyChainActorNavigatorProvider: SupplyChainActorNavigatorProvider =
-    (mode: Mode, itemIndex: Index, actorIndex: Index) => new FakeSupplyChainActorNavigator(onwardRoute, mode, itemIndex, actorIndex)
+    (mode: Mode, itemIndex: Index, actorIndex: Index) =>
+      new FakeSupplyChainActorNavigator(onwardRoute, mode, itemIndex, actorIndex)
 
   protected val fakeDocumentNavigatorProvider: DocumentNavigatorProvider =
-    (mode: Mode, itemIndex: Index, documentIndex: Index) => new FakeDocumentNavigator(onwardRoute, mode, itemIndex, documentIndex)
+    (mode: Mode, itemIndex: Index, documentIndex: Index) =>
+      new FakeDocumentNavigator(onwardRoute, mode, itemIndex, documentIndex)
 
   protected val fakeAdditionalReferenceNavigatorProvider: AdditionalReferenceNavigatorProvider =
     (mode: Mode, itemIndex: Index, additionalReferenceIndex: Index) =>
@@ -112,4 +120,5 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
   protected def guiceApplicationBuilder(): GuiceApplicationBuilder =
     defaultApplicationBuilder()
+
 }

@@ -54,4 +54,5 @@ class AddAdditionalInformationYesNoPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

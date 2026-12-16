@@ -31,34 +31,31 @@ class AddCombinedNomenclatureCodeYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove combined nomenclature code" in {
-          forAll(arbitrary[String]) {
-            code =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
-                .setValue(CombinedNomenclatureCodePage(itemIndex), code)
+        "must remove combined nomenclature code" in
+          forAll(arbitrary[String]) { code =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+              .setValue(CombinedNomenclatureCodePage(itemIndex), code)
 
-              val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), false)
 
-              result.get(CombinedNomenclatureCodePage(itemIndex)) must not be defined
+            result.get(CombinedNomenclatureCodePage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String]) {
-            code =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
-                .setValue(CombinedNomenclatureCodePage(itemIndex), code)
+        "must do nothing" in
+          forAll(arbitrary[String]) { code =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+              .setValue(CombinedNomenclatureCodePage(itemIndex), code)
 
-              val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddCombinedNomenclatureCodeYesNoPage(itemIndex), true)
 
-              result.get(CombinedNomenclatureCodePage(itemIndex)) mustBe defined
+            result.get(CombinedNomenclatureCodePage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }
+
 }

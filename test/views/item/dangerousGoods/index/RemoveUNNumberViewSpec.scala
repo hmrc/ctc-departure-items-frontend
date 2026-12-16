@@ -28,21 +28,23 @@ class RemoveUNNumberViewSpec extends YesNoViewBehaviours with Generators {
   private val UNNumber = nonEmptyString.sample.value
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[RemoveUNNumberView].apply(form, lrn, NormalMode, itemIndex, dangerousGoodsIndex, UNNumber)(fakeRequest, messages)
+    injector
+      .instanceOf[RemoveUNNumberView]
+      .apply(form, lrn, NormalMode, itemIndex, dangerousGoodsIndex, UNNumber)(fakeRequest, messages)
 
   override val prefix: String = "item.dangerousGoods.index.removeUNNumber"
 
-  behave like pageWithTitle(UNNumber)
+  behave.like(pageWithTitle(UNNumber))
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Dangerous goods"))
 
-  behave like pageWithHeading(UNNumber)
+  behave.like(pageWithHeading(UNNumber))
 
-  behave like pageWithRadioItems(args = Seq(UNNumber))
+  behave.like(pageWithRadioItems(args = Seq(UNNumber)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithInsetText(UNNumber)
+  behave.like(pageWithInsetText(UNNumber))
 }

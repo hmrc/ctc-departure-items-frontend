@@ -25,26 +25,30 @@ import views.html.item.AddCombinedNomenclatureCodeYesNoView
 class AddCombinedNomenclatureCodeYesNoViewSpec extends YesNoViewBehaviours {
 
   override def applyView(form: Form[Boolean]): HtmlFormat.Appendable =
-    injector.instanceOf[AddCombinedNomenclatureCodeYesNoView].apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
+    injector
+      .instanceOf[AddCombinedNomenclatureCodeYesNoView]
+      .apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
 
   override val prefix: String = "item.addCombinedNomenclatureCodeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display}")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display}"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "This is used to classify goods when they’re declared to Customs in the EU."
+  behave.like(
+    pageWithContent(
+      "p",
+      "This is used to classify goods when they’re declared to Customs in the EU."
+    )
   )
 
-  behave like pageWithHint("Adding a combined nomenclature code is optional.")
+  behave.like(pageWithHint("Adding a combined nomenclature code is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

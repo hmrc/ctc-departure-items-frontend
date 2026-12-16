@@ -37,24 +37,30 @@ class NetWeightFormProviderSpec extends BigDecimalFieldBehaviours with SpecBase 
 
   ".value" - {
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      generatedBigDecimal.toString
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        generatedBigDecimal.toString
+      )
     )
 
-    behave like bigDecimalField(
-      form,
-      fieldName,
-      invalidCharactersError = FormError(fieldName, s"$prefix.error.invalidCharacters", args),
-      invalidFormatError = FormError(fieldName, s"$prefix.error.invalidFormat", args),
-      invalidValueError = FormError(fieldName, s"$prefix.error.invalidValue", args)
+    behave.like(
+      bigDecimalField(
+        form,
+        fieldName,
+        invalidCharactersError = FormError(fieldName, s"$prefix.error.invalidCharacters", args),
+        invalidFormatError = FormError(fieldName, s"$prefix.error.invalidFormat", args),
+        invalidValueError = FormError(fieldName, s"$prefix.error.invalidValue", args)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
   }
 
@@ -83,4 +89,5 @@ class NetWeightFormProviderSpec extends BigDecimalFieldBehaviours with SpecBase 
     val result      = form.bind(Map(fieldName -> value.toString)).apply(fieldName)
     result.value.value mustEqual value.toString
   }
+
 }

@@ -28,4 +28,5 @@ class IdentificationNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](IdentificationNumberPage(itemIndex))
   }
+
 }

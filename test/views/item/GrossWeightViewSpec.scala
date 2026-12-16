@@ -44,21 +44,21 @@ class GrossWeightViewSpec extends SpecBase with InputTextViewBehaviours[BigDecim
   private def applyView(app: Application, form: Form[BigDecimal]): HtmlFormat.Appendable =
     app.injector.instanceOf[GrossWeightView].apply(form, lrn, NormalMode, itemIndex)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(positiveBigDecimals)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement")
+  behave.like(pageWithSectionCaption(s"Item ${itemIndex.display} - Measurement"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is the combined weight of the item’s goods and packaging.")
+  behave.like(pageWithContent("p", "This is the combined weight of the item’s goods and packaging."))
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint(doc, "Enter the weight in kilograms (kg), up to 6 decimal places.")
+  behave.like(pageWithHint(doc, "Enter the weight in kilograms (kg), up to 6 decimal places."))
 }

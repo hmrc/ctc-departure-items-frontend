@@ -39,4 +39,5 @@ case class AddSupplyChainActorYesNoPage(itemIndex: Index) extends QuestionPage[B
     case Some(false) => userAnswers.remove(SupplyChainActorsSection(itemIndex))
     case _           => super.cleanup(value, userAnswers)
   }
+
 }

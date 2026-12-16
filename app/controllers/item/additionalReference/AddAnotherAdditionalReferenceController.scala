@@ -36,22 +36,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherAdditionalReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: ItemNavigatorProvider,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: AddAnotherAdditionalReferenceView,
-  viewModelProvider: AddAnotherAdditionalReferenceViewModelProvider
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: ItemNavigatorProvider,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: AddAnotherAdditionalReferenceView,
+    viewModelProvider: AddAnotherAdditionalReferenceViewModelProvider
 )(implicit ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
 
-  private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] = formProvider(viewModel.prefix, viewModel.allowMore)
+  private def form(viewModel: AddAnotherAdditionalReferenceViewModel): Form[Boolean] =
+    formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       viewModel.count match {
         case 0 =>
@@ -63,10 +64,10 @@ class AddAnotherAdditionalReferenceController @Inject() (
           }
           Ok(view(preparedForm, lrn, viewModel, itemIndex))
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val viewModel = viewModelProvider(request.userAnswers, mode, itemIndex)
       form(viewModel)
         .bindFromRequest()
@@ -80,7 +81,8 @@ class AddAnotherAdditionalReferenceController @Inject() (
               .and {
                 if (value) {
                   _.navigateTo(
-                    controllers.item.additionalReference.index.routes.AdditionalReferenceController.onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex)
+                    controllers.item.additionalReference.index.routes.AdditionalReferenceController
+                      .onPageLoad(lrn, mode, itemIndex, viewModel.nextIndex)
                   )
                 } else {
                   val navigator = navigatorProvider(mode, itemIndex)
@@ -88,5 +90,6 @@ class AddAnotherAdditionalReferenceController @Inject() (
                 }
               }
         )
-  }
+    }
+
 }

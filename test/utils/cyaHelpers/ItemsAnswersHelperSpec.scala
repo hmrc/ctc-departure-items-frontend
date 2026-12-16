@@ -24,7 +24,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.item.*
 import viewmodels.ListItem
 
-class ItemsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class ItemsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "ItemsAnswersHelper" - {
 
@@ -48,25 +52,24 @@ class ItemsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures wi
           .setValue(DescriptionPage(Index(0)), description1)
           .setValue(DescriptionPage(Index(1)), description2)
 
-        forAll(arbitraryItemsAnswers(initialAnswers)) {
-          userAnswers =>
-            val helper = new ItemsAnswersHelper(userAnswers)
-            helper.listItems mustEqual Seq(
-              Right(
-                ListItem(
-                  name = s"Item 1 - $description1",
-                  changeUrl = controllers.item.routes.CheckYourAnswersController.onPageLoad(lrn, Index(0)).url,
-                  removeUrl = Some(routes.RemoveItemController.onPageLoad(lrn, Index(0)).url)
-                )
-              ),
-              Right(
-                ListItem(
-                  name = s"Item 2 - $description2",
-                  changeUrl = controllers.item.routes.CheckYourAnswersController.onPageLoad(lrn, Index(1)).url,
-                  removeUrl = Some(routes.RemoveItemController.onPageLoad(lrn, Index(1)).url)
-                )
+        forAll(arbitraryItemsAnswers(initialAnswers)) { userAnswers =>
+          val helper = new ItemsAnswersHelper(userAnswers)
+          helper.listItems mustEqual Seq(
+            Right(
+              ListItem(
+                name = s"Item 1 - $description1",
+                changeUrl = controllers.item.routes.CheckYourAnswersController.onPageLoad(lrn, Index(0)).url,
+                removeUrl = Some(routes.RemoveItemController.onPageLoad(lrn, Index(0)).url)
+              )
+            ),
+            Right(
+              ListItem(
+                name = s"Item 2 - $description2",
+                changeUrl = controllers.item.routes.CheckYourAnswersController.onPageLoad(lrn, Index(1)).url,
+                removeUrl = Some(routes.RemoveItemController.onPageLoad(lrn, Index(1)).url)
               )
             )
+          )
 
         }
       }

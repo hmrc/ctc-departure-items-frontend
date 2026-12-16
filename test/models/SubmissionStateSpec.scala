@@ -29,19 +29,12 @@ class SubmissionStateSpec extends AnyFreeSpec with Generators with Matchers with
 
   "submissionState" - {
 
-    "must deserialise" in {
-      forAll(arbitrary[SubmissionState]) {
-        state =>
-          JsString(state.asString).as[SubmissionState] mustEqual state
-      }
-    }
+    "must deserialise" in
+      forAll(arbitrary[SubmissionState])(state => JsString(state.asString).as[SubmissionState] mustEqual state)
 
-    "must serialise" in {
-      forAll(arbitrary[SubmissionState]) {
-        state =>
-          Json.toJson(state) mustEqual JsString(state.asString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[SubmissionState])(state => Json.toJson(state) mustEqual JsString(state.asString))
 
   }
+
 }

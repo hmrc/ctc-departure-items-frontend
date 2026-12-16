@@ -27,16 +27,19 @@ class ItemsNavigatorProviderImpl @Inject() (implicit config: FrontendAppConfig) 
 
   override def apply(mode: Mode): UserAnswersNavigator =
     new ItemsNavigator(mode)
+
 }
 
 trait ItemsNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class ItemsNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig) extends UserAnswersNavigator {
+class ItemsNavigator(override val mode: Mode)(implicit override val config: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = ItemsDomain
 
-  implicit override val reader: UserAnswersReader[ItemsDomain] =
+  override implicit val reader: UserAnswersReader[ItemsDomain] =
     ItemsDomain.userAnswersReader
+
 }

@@ -26,50 +26,52 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.item.dangerousGoods.index.UNNumberPage
 import viewmodels.ListItem
 
-class DangerousGoodsAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DangerousGoodsAnswersHelperSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "DangerousGoodsAnswersHelper" - {
 
     "listItems" - {
 
       "when empty user answers" - {
-        "must return empty list of list items" in {
-          forAll(arbitrary[Mode]) {
-            mode =>
-              val userAnswers = emptyUserAnswers
-
-              val helper = new DangerousGoodsAnswersHelper(userAnswers, mode, itemIndex)
-              helper.listItems mustEqual Nil
-          }
-        }
-      }
-
-      "when user answers populated with complete dangerous goods" in {
-        forAll(arbitrary[Mode], Gen.alphaNumStr) {
-          (mode, uNNumber) =>
+        "must return empty list of list items" in
+          forAll(arbitrary[Mode]) { mode =>
             val userAnswers = emptyUserAnswers
-              .setValue(UNNumberPage(itemIndex, Index(0)), uNNumber)
-              .setValue(UNNumberPage(itemIndex, Index(1)), uNNumber)
 
             val helper = new DangerousGoodsAnswersHelper(userAnswers, mode, itemIndex)
-            helper.listItems mustEqual Seq(
-              Right(
-                ListItem(
-                  name = uNNumber,
-                  changeUrl = routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
-                  removeUrl = Some(routes.RemoveUNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
-                )
-              ),
-              Right(
-                ListItem(
-                  name = uNNumber,
-                  changeUrl = routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
-                  removeUrl = Some(routes.RemoveUNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
-                )
+            helper.listItems mustEqual Nil
+          }
+      }
+
+      "when user answers populated with complete dangerous goods" in
+        forAll(arbitrary[Mode], Gen.alphaNumStr) { (mode, uNNumber) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(UNNumberPage(itemIndex, Index(0)), uNNumber)
+            .setValue(UNNumberPage(itemIndex, Index(1)), uNNumber)
+
+          val helper = new DangerousGoodsAnswersHelper(userAnswers, mode, itemIndex)
+          helper.listItems mustEqual Seq(
+            Right(
+              ListItem(
+                name = uNNumber,
+                changeUrl = routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url,
+                removeUrl =
+                  Some(routes.RemoveUNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(0)).url)
+              )
+            ),
+            Right(
+              ListItem(
+                name = uNNumber,
+                changeUrl = routes.UNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url,
+                removeUrl =
+                  Some(routes.RemoveUNNumberController.onPageLoad(userAnswers.lrn, mode, itemIndex, Index(1)).url)
               )
             )
+          )
         }
-      }
     }
   }
 

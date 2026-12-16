@@ -31,33 +31,29 @@ class AddUCRYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove UCR" in {
-          forAll(arbitrary[String]) {
-            UCR =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddUCRYesNoPage(itemIndex), true)
-                .setValue(UniqueConsignmentReferencePage(itemIndex), UCR)
+        "must remove UCR" in
+          forAll(arbitrary[String]) { UCR =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddUCRYesNoPage(itemIndex), true)
+              .setValue(UniqueConsignmentReferencePage(itemIndex), UCR)
 
-              val result = userAnswers.setValue(AddUCRYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddUCRYesNoPage(itemIndex), false)
 
-              result.get(UniqueConsignmentReferencePage(itemIndex)) must not be defined
+            result.get(UniqueConsignmentReferencePage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[String]) {
-            UCR =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddUCRYesNoPage(itemIndex), true)
-                .setValue(UniqueConsignmentReferencePage(itemIndex), UCR)
+        "must do nothing" in
+          forAll(arbitrary[String]) { UCR =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddUCRYesNoPage(itemIndex), true)
+              .setValue(UniqueConsignmentReferencePage(itemIndex), UCR)
 
-              val result = userAnswers.setValue(AddUCRYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddUCRYesNoPage(itemIndex), true)
 
-              result.get(UniqueConsignmentReferencePage(itemIndex)) mustBe defined
+            result.get(UniqueConsignmentReferencePage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }

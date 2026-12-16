@@ -22,7 +22,7 @@ import pages.sections.Section
 import pages.sections.supplyChainActors.SupplyChainActorsSection
 
 case class SupplyChainActorsDomain(
-  SupplyChainActorsDomain: Seq[SupplyChainActorDomain]
+    SupplyChainActorsDomain: Seq[SupplyChainActorDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -42,4 +42,5 @@ object SupplyChainActorsDomain {
 
     supplyChainActorReader.map(SupplyChainActorsDomain.apply(_)(itemIndex))
   }
+
 }

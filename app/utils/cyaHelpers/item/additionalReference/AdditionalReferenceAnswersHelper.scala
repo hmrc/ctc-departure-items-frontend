@@ -26,19 +26,22 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewmodels.ListItem
 
-class AdditionalReferenceAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class AdditionalReferenceAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(AdditionalReferencesSection(itemIndex)) {
-      additionalReferenceIndex =>
-        buildListItem[AdditionalReferenceDomain](
-          nameWhenComplete = _.toString,
-          nameWhenInProgress = userAnswers.get(AdditionalReferencePage(itemIndex, additionalReferenceIndex)).map(_.toString),
-          removeRoute = Some(routes.RemoveAdditionalReferenceController.onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex))
-        )(AdditionalReferenceDomain.userAnswersReader(itemIndex, additionalReferenceIndex).apply(Nil))
+    buildListItems(AdditionalReferencesSection(itemIndex)) { additionalReferenceIndex =>
+      buildListItem[AdditionalReferenceDomain](
+        nameWhenComplete = _.toString,
+        nameWhenInProgress =
+          userAnswers.get(AdditionalReferencePage(itemIndex, additionalReferenceIndex)).map(_.toString),
+        removeRoute = Some(
+          routes.RemoveAdditionalReferenceController
+            .onPageLoad(userAnswers.lrn, mode, itemIndex, additionalReferenceIndex)
+        )
+      )(AdditionalReferenceDomain.userAnswersReader(itemIndex, additionalReferenceIndex).apply(Nil))
     }
 
 }

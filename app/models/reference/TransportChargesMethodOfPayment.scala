@@ -19,9 +19,10 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
-case class TransportChargesMethodOfPayment(method: String, description: String) extends Radioable[TransportChargesMethodOfPayment] {
+case class TransportChargesMethodOfPayment(method: String, description: String)
+    extends Radioable[TransportChargesMethodOfPayment] {
 
   override val code: String = method
 
@@ -33,13 +34,11 @@ case class TransportChargesMethodOfPayment(method: String, description: String) 
 object TransportChargesMethodOfPayment extends DynamicEnumerableType[TransportChargesMethodOfPayment] {
 
   val reads: Reads[TransportChargesMethodOfPayment] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(TransportChargesMethodOfPayment.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(TransportChargesMethodOfPayment.apply)
 
   implicit val format: Format[TransportChargesMethodOfPayment] = Json.format[TransportChargesMethodOfPayment]
 
-  implicit val order: Order[TransportChargesMethodOfPayment] = (x: TransportChargesMethodOfPayment, y: TransportChargesMethodOfPayment) =>
-    (x, y).compareBy(_.method)
+  implicit val order: Order[TransportChargesMethodOfPayment] =
+    (x: TransportChargesMethodOfPayment, y: TransportChargesMethodOfPayment) => (x, y).compareBy(_.method)
+
 }

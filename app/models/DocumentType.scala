@@ -60,4 +60,5 @@ object DocumentType {
     case Previous       => JsString("Previous")
     case PreviousExport => JsString("PreviousExport")
   }
+
 }

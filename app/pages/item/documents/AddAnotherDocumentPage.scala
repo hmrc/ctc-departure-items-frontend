@@ -38,4 +38,5 @@ case class AddAnotherDocumentPage(itemIndex: Index) extends AddAnotherPage {
       case Some(true) => UserAnswersReader.error(this)
       case _          => UserAnswersReader.pure(false)
     }
+
 }

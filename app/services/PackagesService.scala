@@ -34,4 +34,5 @@ class PackagesService @Inject() (referenceDataConnector: ReferenceDataConnector)
       other    <- referenceDataConnector.getPackageTypes().map(_.resolve())
       packages = bulk ++ unpacked ++ other
     } yield SelectableList(packages)
+
 }

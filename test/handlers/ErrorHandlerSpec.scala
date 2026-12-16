@@ -39,31 +39,25 @@ class ErrorHandlerSpec extends SpecBase with AppWithDefaultMockFixtures {
     redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/not-found"
   }
 
-  "must redirect to BadRequest page when given a client error (400-499)" in {
+  "must redirect to BadRequest page when given a client error (400-499)" in
+    forAll(Gen.choose(400, 499).suchThat(_ != 404)) { clientErrorCode =>
+      beforeEach()
 
-    forAll(Gen.choose(400, 499).suchThat(_ != 404)) {
-      clientErrorCode =>
-        beforeEach()
+      val result: Future[Result] = handler.onClientError(new FakeRequestHeader, clientErrorCode)
 
-        val result: Future[Result] = handler.onClientError(new FakeRequestHeader, clientErrorCode)
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/bad-request"
+      status(result) mustEqual SEE_OTHER
+      redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/bad-request"
     }
-  }
 
-  "must redirect to TechnicalDifficulties page when given any other error" in {
+  "must redirect to TechnicalDifficulties page when given any other error" in
+    forAll(Gen.choose(500, 599)) { serverErrorCode =>
+      beforeEach()
 
-    forAll(Gen.choose(500, 599)) {
-      serverErrorCode =>
-        beforeEach()
+      val result: Future[Result] = handler.onClientError(new FakeRequestHeader, serverErrorCode)
 
-        val result: Future[Result] = handler.onClientError(new FakeRequestHeader, serverErrorCode)
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/technical-difficulties"
+      status(result) mustEqual SEE_OTHER
+      redirectLocation(result).value mustEqual s"${frontendAppConfig.departureHubUrl}/technical-difficulties"
     }
-  }
 
   class FakeRequestHeader extends RequestHeader {
     override val target: RequestTarget = RequestTarget("/context/some-path", "/context/some-path", Map.empty)
@@ -80,4 +74,5 @@ class ErrorHandlerSpec extends SpecBase with AppWithDefaultMockFixtures {
   }
 
 }
+
 // scalastyle:on magic.number

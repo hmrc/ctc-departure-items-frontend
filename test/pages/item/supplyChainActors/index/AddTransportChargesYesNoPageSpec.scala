@@ -33,33 +33,29 @@ class AddTransportChargesYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when no selected" - {
-        "must remove payment method" in {
-          forAll(arbitrary[TransportChargesMethodOfPayment]) {
-            paymentMethod =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddTransportChargesYesNoPage(itemIndex), true)
-                .setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
+        "must remove payment method" in
+          forAll(arbitrary[TransportChargesMethodOfPayment]) { paymentMethod =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddTransportChargesYesNoPage(itemIndex), true)
+              .setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
 
-              val result = userAnswers.setValue(AddTransportChargesYesNoPage(itemIndex), false)
+            val result = userAnswers.setValue(AddTransportChargesYesNoPage(itemIndex), false)
 
-              result.get(TransportChargesMethodOfPaymentPage(itemIndex)) must not be defined
+            result.get(TransportChargesMethodOfPaymentPage(itemIndex)) must not be defined
           }
-        }
       }
 
       "when yes selected" - {
-        "must do nothing" in {
-          forAll(arbitrary[TransportChargesMethodOfPayment]) {
-            paymentMethod =>
-              val userAnswers = emptyUserAnswers
-                .setValue(AddTransportChargesYesNoPage(itemIndex), true)
-                .setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
+        "must do nothing" in
+          forAll(arbitrary[TransportChargesMethodOfPayment]) { paymentMethod =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AddTransportChargesYesNoPage(itemIndex), true)
+              .setValue(TransportChargesMethodOfPaymentPage(itemIndex), paymentMethod)
 
-              val result = userAnswers.setValue(AddTransportChargesYesNoPage(itemIndex), true)
+            val result = userAnswers.setValue(AddTransportChargesYesNoPage(itemIndex), true)
 
-              result.get(TransportChargesMethodOfPaymentPage(itemIndex)) mustBe defined
+            result.get(TransportChargesMethodOfPaymentPage(itemIndex)) mustBe defined
           }
-        }
       }
     }
   }

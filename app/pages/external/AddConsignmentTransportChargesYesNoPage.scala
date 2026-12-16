@@ -16,7 +16,7 @@
 
 package pages.external
 
-import pages.{equipmentAndChargesPath, ReadOnlyPage}
+import pages.{ReadOnlyPage, equipmentAndChargesPath}
 import play.api.libs.json.JsPath
 
 case object AddConsignmentTransportChargesYesNoPage extends ReadOnlyPage[Boolean] {

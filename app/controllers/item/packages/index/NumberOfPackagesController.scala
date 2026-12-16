@@ -36,14 +36,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class NumberOfPackagesController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: PackageNavigatorProvider,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: IntFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: NumberOfPackagesView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: PackageNavigatorProvider,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: IntFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: NumberOfPackagesView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,34 +52,50 @@ class NumberOfPackagesController @Inject() (
 
   private def minNumberOfPackages(implicit request: Request): Int = if (request.arg.`type` == Unpacked) 1 else 0
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions
-    .requireData(lrn)
-    .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex))) {
-      implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions
+      .requireData(lrn)
+      .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex))) { implicit request =>
         val packageType = request.arg.toString
-        val form        = formProvider("item.packages.index.numberOfPackages", maxNumberOfPackages, minNumberOfPackages, Seq(packageType))
+        val form = formProvider(
+          "item.packages.index.numberOfPackages",
+          maxNumberOfPackages,
+          minNumberOfPackages,
+          Seq(packageType)
+        )
         val preparedForm = request.userAnswers.get(NumberOfPackagesPage(itemIndex, packageIndex)) match {
           case None        => form
           case Some(value) => form.fill(value)
         }
         Ok(view(preparedForm, lrn, mode, itemIndex, packageIndex, packageType))
-    }
+      }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] = actions
-    .requireData(lrn)
-    .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex)))
-    .async {
-      implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, packageIndex: Index): Action[AnyContent] =
+    actions
+      .requireData(lrn)
+      .andThen(getMandatoryPage(PackageTypePage(itemIndex, packageIndex)))
+      .async { implicit request =>
         val packageType = request.arg.toString
-        val form        = formProvider("item.packages.index.numberOfPackages", maxNumberOfPackages, minNumberOfPackages, Seq(packageType))
+        val form = formProvider(
+          "item.packages.index.numberOfPackages",
+          maxNumberOfPackages,
+          minNumberOfPackages,
+          Seq(packageType)
+        )
         form
           .bindFromRequest()
           .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, packageIndex, packageType))),
+            formWithErrors =>
+              Future.successful(BadRequest(view(formWithErrors, lrn, mode, itemIndex, packageIndex, packageType))),
             value => {
               val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, packageIndex)
-              NumberOfPackagesPage(itemIndex, packageIndex).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+              NumberOfPackagesPage(itemIndex, packageIndex)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
             }
           )
-    }
+      }
+
 }

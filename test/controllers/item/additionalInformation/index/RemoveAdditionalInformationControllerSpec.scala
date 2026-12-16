@@ -44,7 +44,10 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
 
     "must return OK and the correct view for a GET" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformationType)
+      val userAnswers = emptyUserAnswers.setValue(
+        AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+        additionalInformationType
+      )
 
       setExistingUserAnswers(userAnswers)
 
@@ -56,13 +59,19 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, lrn, mode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(request, messages).toString
+        view(form, lrn, mode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect to the next page" - {
       "when yes is submitted" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformationType)
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+          additionalInformationType
+        )
 
         setExistingUserAnswers(userAnswers)
 
@@ -78,12 +87,17 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
 
         val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
         verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-        userAnswersCaptor.getValue.get(AdditionalInformationSection(itemIndex, additionalInformationIndex)) mustNot be(defined)
+        userAnswersCaptor.getValue.get(AdditionalInformationSection(itemIndex, additionalInformationIndex)) mustNot be(
+          defined
+        )
       }
 
       "when no is submitted" in {
 
-        val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformationType)
+        val userAnswers = emptyUserAnswers.setValue(
+          AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+          additionalInformationType
+        )
         setExistingUserAnswers(userAnswers)
 
         val request = FakeRequest(POST, removeAdditionalInformationRoute)
@@ -102,7 +116,10 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
 
     "must return a Bad Request and errors when invalid data is submitted" in {
 
-      val userAnswers = emptyUserAnswers.setValue(AdditionalInformationTypePage(itemIndex, additionalInformationIndex), additionalInformationType)
+      val userAnswers = emptyUserAnswers.setValue(
+        AdditionalInformationTypePage(itemIndex, additionalInformationIndex),
+        additionalInformationType
+      )
       setExistingUserAnswers(userAnswers)
 
       val request   = FakeRequest(POST, removeAdditionalInformationRoute).withFormUrlEncodedBody(("value", ""))
@@ -115,7 +132,10 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
       val view = injector.instanceOf[RemoveAdditionalInformationView]
 
       contentAsString(result) mustEqual
-        view(boundForm, lrn, mode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(request, messages).toString
+        view(boundForm, lrn, mode, itemIndex, additionalInformationIndex, additionalInformationType.toString)(
+          request,
+          messages
+        ).toString
     }
 
     "must redirect for a GET" - {
@@ -178,4 +198,5 @@ class RemoveAdditionalInformationControllerSpec extends SpecBase with AppWithDef
       }
     }
   }
+
 }

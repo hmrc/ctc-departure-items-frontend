@@ -31,76 +31,87 @@ class AdditionalReferenceNumberViewModelSpec extends SpecBase with ScalaCheckPro
 
     "must return view model" - {
 
-      "when no other additional reference numbers for the given type" in {
-        forAll(arbitrary[AdditionalReference]) {
-          additionalReference =>
-            forAll(arbitrary[AdditionalReference].retryUntil(_ != additionalReference)) {
-              otherAdditionalReference =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AdditionalReferencePage(itemIndex, Index(0)), otherAdditionalReference)
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), true)
-                  .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), nonEmptyString.sample.value)
-                  .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), true)
-
-                val result = new AdditionalReferenceNumberViewModelProvider().apply(userAnswers, itemIndex, Index(1), additionalReference)
-
-                result.otherAdditionalReferenceNumbers mustBe empty
-            }
-        }
-      }
-
-      "when there are additional reference numbers for the given type" in {
-        forAll(arbitrary[AdditionalReference], nonEmptyString) {
-          (additionalReference, additionalReferenceNumber) =>
-            forAll(arbitrary[AdditionalReference].retryUntil(_ != additionalReference)) {
-              otherAdditionalReference =>
-                val userAnswers = emptyUserAnswers
-                  .setValue(AdditionalReferencePage(itemIndex, Index(0)), otherAdditionalReference)
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), true)
-                  .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), nonEmptyString.sample.value)
-                  .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), true)
-                  .setValue(AdditionalReferenceNumberPage(itemIndex, Index(1)), additionalReferenceNumber)
-                  .setValue(AdditionalReferencePage(itemIndex, Index(2)), additionalReference)
-                  .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(2)), true)
-
-                val result = new AdditionalReferenceNumberViewModelProvider().apply(userAnswers, itemIndex, Index(2), additionalReference)
-
-                result.otherAdditionalReferenceNumbers mustEqual Seq(additionalReferenceNumber)
-            }
-        }
-      }
-
-      "when reference number is required" in {
-        forAll(arbitrary[AdditionalReference]) {
-          additionalReference =>
+      "when no other additional reference numbers for the given type" in
+        forAll(arbitrary[AdditionalReference]) { additionalReference =>
+          forAll(arbitrary[AdditionalReference].retryUntil(_ != additionalReference)) { otherAdditionalReference =>
             val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferencePage(itemIndex, Index(0)), additionalReference)
-              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), false)
-              .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
-
-            val result = new AdditionalReferenceNumberViewModelProvider().apply(userAnswers, itemIndex, Index(1), additionalReference)
-
-            result.isReferenceNumberRequired mustEqual true
-        }
-      }
-
-      "when reference number is not required" in {
-        forAll(arbitrary[AdditionalReference]) {
-          additionalReference =>
-            val userAnswers = emptyUserAnswers
-              .setValue(AdditionalReferencePage(itemIndex, Index(0)), additionalReference)
+              .setValue(AdditionalReferencePage(itemIndex, Index(0)), otherAdditionalReference)
               .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), true)
               .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), nonEmptyString.sample.value)
               .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
               .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), true)
 
-            val result = new AdditionalReferenceNumberViewModelProvider().apply(userAnswers, itemIndex, Index(1), additionalReference)
+            val result = new AdditionalReferenceNumberViewModelProvider().apply(
+              userAnswers,
+              itemIndex,
+              Index(1),
+              additionalReference
+            )
 
-            result.isReferenceNumberRequired mustEqual false
+            result.otherAdditionalReferenceNumbers mustBe empty
+          }
         }
-      }
+
+      "when there are additional reference numbers for the given type" in
+        forAll(arbitrary[AdditionalReference], nonEmptyString) { (additionalReference, additionalReferenceNumber) =>
+          forAll(arbitrary[AdditionalReference].retryUntil(_ != additionalReference)) { otherAdditionalReference =>
+            val userAnswers = emptyUserAnswers
+              .setValue(AdditionalReferencePage(itemIndex, Index(0)), otherAdditionalReference)
+              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), true)
+              .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), nonEmptyString.sample.value)
+              .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
+              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), true)
+              .setValue(AdditionalReferenceNumberPage(itemIndex, Index(1)), additionalReferenceNumber)
+              .setValue(AdditionalReferencePage(itemIndex, Index(2)), additionalReference)
+              .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(2)), true)
+
+            val result = new AdditionalReferenceNumberViewModelProvider().apply(
+              userAnswers,
+              itemIndex,
+              Index(2),
+              additionalReference
+            )
+
+            result.otherAdditionalReferenceNumbers mustEqual Seq(additionalReferenceNumber)
+          }
+        }
+
+      "when reference number is required" in
+        forAll(arbitrary[AdditionalReference]) { additionalReference =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferencePage(itemIndex, Index(0)), additionalReference)
+            .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), false)
+            .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
+
+          val result = new AdditionalReferenceNumberViewModelProvider().apply(
+            userAnswers,
+            itemIndex,
+            Index(1),
+            additionalReference
+          )
+
+          result.isReferenceNumberRequired mustEqual true
+        }
+
+      "when reference number is not required" in
+        forAll(arbitrary[AdditionalReference]) { additionalReference =>
+          val userAnswers = emptyUserAnswers
+            .setValue(AdditionalReferencePage(itemIndex, Index(0)), additionalReference)
+            .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(0)), true)
+            .setValue(AdditionalReferenceNumberPage(itemIndex, Index(0)), nonEmptyString.sample.value)
+            .setValue(AdditionalReferencePage(itemIndex, Index(1)), additionalReference)
+            .setValue(AddAdditionalReferenceNumberYesNoPage(itemIndex, Index(1)), true)
+
+          val result = new AdditionalReferenceNumberViewModelProvider().apply(
+            userAnswers,
+            itemIndex,
+            Index(1),
+            additionalReference
+          )
+
+          result.isReferenceNumberRequired mustEqual false
+        }
     }
   }
+
 }

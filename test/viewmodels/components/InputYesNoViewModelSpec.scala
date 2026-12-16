@@ -42,4 +42,5 @@ class InputYesNoViewModelSpec extends SpecBase with Generators with ScalaCheckPr
       resultWithoutHtml.asInstanceOf[OrdinaryYesNo].caption shouldBe Some("Caption")
     }
   }
+
 }

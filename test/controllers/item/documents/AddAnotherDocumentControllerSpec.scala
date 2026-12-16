@@ -36,7 +36,11 @@ import viewmodels.item.documents.AddAnotherDocumentViewModel
 import viewmodels.item.documents.AddAnotherDocumentViewModel.AddAnotherDocumentViewModelProvider
 import views.html.item.documents.AddAnotherDocumentView
 
-class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with MockitoSugar {
+class AddAnotherDocumentControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with MockitoSugar {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -63,7 +67,7 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
 
   private val emptyViewModel       = viewModel.copy(listItems = Nil, consignmentLevelDocumentsListItems = Nil)
   private val notMaxedOutViewModel = viewModel.copy(allowMoreDocuments = true, consignmentLevelDocumentsListItems = Nil)
-  private val maxedOutViewModel    = viewModel.copy(allowMoreDocuments = false, consignmentLevelDocumentsListItems = Nil)
+  private val maxedOutViewModel = viewModel.copy(allowMoreDocuments = false, consignmentLevelDocumentsListItems = Nil)
 
   "AddAnotherDocument Controller" - {
 
@@ -100,7 +104,11 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(notMaxedOutViewModel), lrn, notMaxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
 
       "when max limit reached" in {
@@ -118,7 +126,11 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(request, messages, frontendAppConfig).toString
+          view(form(maxedOutViewModel), lrn, maxedOutViewModel, itemIndex)(
+            request,
+            messages,
+            frontendAppConfig
+          ).toString
       }
     }
     "must populate the view correctly on a GET when the question has previously been answered " - {
@@ -179,7 +191,9 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.item.documents.index.routes.DocumentController.onPageLoad(lrn, mode, itemIndex, Index(viewModel.listItems.length)).url
+            controllers.item.documents.index.routes.DocumentController
+              .onPageLoad(lrn, mode, itemIndex, Index(viewModel.listItems.length))
+              .url
 
           val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
           verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
@@ -296,4 +310,5 @@ class AddAnotherDocumentControllerSpec extends SpecBase with AppWithDefaultMockF
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

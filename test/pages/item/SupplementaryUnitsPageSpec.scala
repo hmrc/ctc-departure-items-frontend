@@ -28,4 +28,5 @@ class SupplementaryUnitsPageSpec extends PageBehaviours {
 
     beRemovable[BigDecimal](SupplementaryUnitsPage(itemIndex))
   }
+
 }

@@ -22,7 +22,7 @@ import pages.sections.Section
 import pages.sections.additionalInformation.AdditionalInformationListSection
 
 case class AdditionalInformationListDomain(
-  value: Seq[AdditionalInformationDomain]
+    value: Seq[AdditionalInformationDomain]
 )(itemIndex: Index)
     extends JourneyDomainModel {
 
@@ -42,4 +42,5 @@ object AdditionalInformationListDomain {
 
     additionalInformationListReader.map(AdditionalInformationListDomain.apply(_)(itemIndex))
   }
+
 }

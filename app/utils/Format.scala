@@ -43,4 +43,5 @@ object Format {
   implicit class RichString(string: String) {
     def parseWithIE015Format: LocalDateTime = LocalDateTime.parse(string, dateTimeFormatIE015)
   }
+
 }

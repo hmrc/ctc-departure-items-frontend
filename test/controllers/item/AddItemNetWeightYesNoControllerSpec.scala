@@ -34,10 +34,12 @@ import scala.concurrent.Future
 
 class AddItemNetWeightYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with MockitoSugar {
 
-  private val formProvider                    = new YesNoFormProvider()
-  private val form                            = formProvider("item.addItemNetWeightYesNo", itemIndex.display)
-  private val mode                            = NormalMode
-  private lazy val addItemNetWeightYesNoRoute = routes.AddItemNetWeightYesNoController.onPageLoad(lrn, mode, itemIndex).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("item.addItemNetWeightYesNo", itemIndex.display)
+  private val mode         = NormalMode
+
+  private lazy val addItemNetWeightYesNoRoute =
+    routes.AddItemNetWeightYesNoController.onPageLoad(lrn, mode, itemIndex).url
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
     super
@@ -140,4 +142,5 @@ class AddItemNetWeightYesNoControllerSpec extends SpecBase with AppWithDefaultMo
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

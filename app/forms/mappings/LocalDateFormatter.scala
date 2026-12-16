@@ -25,8 +25,8 @@ import scala.collection.immutable.Seq
 import scala.util.{Failure, Success, Try}
 
 private[mappings] class LocalDateFormatter(
-  invalidKey: String,
-  requiredKey: String
+    invalidKey: String,
+    requiredKey: String
 ) extends Formatter[LocalDate]
     with Formatters {
 
@@ -52,14 +52,10 @@ private[mappings] class LocalDateFormatter(
       case _ =>
         Left {
           Seq(dayBinding, monthBinding, yearBinding)
-            .collect {
-              case Left(formErrors) => formErrors
-            }
+            .collect { case Left(formErrors) => formErrors }
             .flatten
             .groupByPreserveOrder(_.message)
-            .map {
-              case (errorKey, formErrors) => errorKey -> formErrors.toSeq.flatMap(_.args)
-            }
+            .map { case (errorKey, formErrors) => errorKey -> formErrors.toSeq.flatMap(_.args) }
             .flatMap {
               case (errorKey, args) if args.size == 3 => Seq(FormError(key, s"$errorKey.all", args))
               case (errorKey, args) if args.size == 2 => Seq(FormError(key, s"$errorKey.multiple", args))
@@ -76,6 +72,7 @@ private[mappings] class LocalDateFormatter(
       s"$key.month" -> value.getMonthValue.toString,
       s"$key.year"  -> value.getYear.toString
     )
+
 }
 
 object LocalDateFormatter {

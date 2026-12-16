@@ -44,4 +44,5 @@ case class PackageTypePage(itemIndex: Index, packageIndex: Index) extends Questi
           .flatMap(_.remove(ShippingMarkPage(itemIndex, packageIndex)))
       case None => super.cleanup(value, userAnswers)
     }
+
 }

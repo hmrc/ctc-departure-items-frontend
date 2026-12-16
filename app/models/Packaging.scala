@@ -28,17 +28,18 @@ case class Packaging(`type`: PackageType, quantity: Option[BigInt]) {
     case Some(value) => s"$value * ${`type`.toString}"
     case None        => `type`.toString
   }
+
 }
 
 object Packaging {
 
   def apply(userAnswers: UserAnswers, itemIndex: Index, packageIndex: Index): Option[Packaging] = {
-    implicit val reads: Reads[Packaging] = (
-      PackageTypePage(itemIndex, packageIndex).path.read[PackageType] and
-        NumberOfPackagesPage(itemIndex, packageIndex).path.readNullable[BigInt]
-    ).apply {
-      (packageType, quantity) => Packaging(packageType, quantity)
-    }
+    implicit val reads: Reads[Packaging] =
+      PackageTypePage(itemIndex, packageIndex).path
+        .read[PackageType]
+        .and(NumberOfPackagesPage(itemIndex, packageIndex).path.readNullable[BigInt])
+        .apply((packageType, quantity) => Packaging(packageType, quantity))
     userAnswers.data.asOpt[Packaging]
   }
+
 }

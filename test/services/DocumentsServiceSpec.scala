@@ -44,60 +44,60 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "when documents present in user answers and documents selected" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "previousDocumentType" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 1",
-                  |          "description" : "Description 1"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 1",
-                  |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : true,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 3",
-                  |          "description" : "Description 3"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 3",
-                  |          "uuid" : "cc09f64b-e519-4b21-9961-243ba7cad1b7"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 2"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 2",
-                  |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                  |        }
-                  |      }
-                  |    ]
-                  |  },
-                  |  "items" : {
-                  |    "items" : [
-                  |      {
-                  |        "documents" : [
-                  |          {
-                  |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |          }
-                  |        ]
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "previousDocumentType" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 1",
+                       |          "description" : "Description 1"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 1",
+                       |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : true,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 3",
+                       |          "description" : "Description 3"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 3",
+                       |          "uuid" : "cc09f64b-e519-4b21-9961-243ba7cad1b7"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 2"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 2",
+                       |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                       |        }
+                       |      }
+                       |    ]
+                       |  },
+                       |  "items" : {
+                       |    "items" : [
+                       |      {
+                       |        "documents" : [
+                       |          {
+                       |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |          }
+                       |        ]
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -106,7 +106,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             result mustEqual SelectableList(
               Seq(
-                Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                Document(
+                  attachToAllItems = false,
+                  Previous,
+                  "Code 2",
+                  None,
+                  "Ref no. 2",
+                  UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                )
               )
             )
           }
@@ -114,37 +121,37 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "when documents present in user answers and no documents selected" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "previousDocumentType" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 1",
-                  |          "description" : "Description 1"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 1",
-                  |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 2"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 2",
-                  |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                  |        }
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "previousDocumentType" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 1",
+                       |          "description" : "Description 1"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 1",
+                       |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 2"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 2",
+                       |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                       |        }
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -161,7 +168,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
                   "Ref no. 1",
                   UUID.fromString("1794d93b-17d5-44fe-a18d-aaa2059d06fe")
                 ),
-                Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                Document(
+                  attachToAllItems = false,
+                  Previous,
+                  "Code 2",
+                  None,
+                  "Ref no. 2",
+                  UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                )
               )
             )
           }
@@ -177,17 +191,17 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "when data is in an invalid shape" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      }
-                  |    ]
-                  |    }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "foo" : "bar"
+                       |      }
+                       |    ]
+                       |    }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -206,48 +220,48 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
             "and at an already answered index" in {
               val json = Json
                 .parse("""
-                    |{
-                    |  "documents" : {
-                    |    "addDocumentsYesNo" : true,
-                    |    "documents" : [
-                    |      {
-                    |        "attachToAllItems" : false,
-                    |        "previousDocumentType" : {
-                    |          "type" : "Previous",
-                    |          "code" : "Code 1",
-                    |          "description" : "Description 1"
-                    |        },
-                    |        "details" : {
-                    |          "documentReferenceNumber" : "Ref no. 1",
-                    |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                    |        }
-                    |      },
-                    |      {
-                    |        "attachToAllItems" : false,
-                    |        "type" : {
-                    |          "type" : "Previous",
-                    |          "code" : "Code 2"
-                    |        },
-                    |        "details" : {
-                    |          "documentReferenceNumber" : "Ref no. 2",
-                    |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                    |        }
-                    |      }
-                    |    ]
-                    |  },
-                    |  "items" : {
-                    |    "items" : [
-                    |      {
-                    |        "documents" : [
-                    |          {
-                    |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                    |          }
-                    |        ]
-                    |      }
-                    |    ]
-                    |  }
-                    |}
-                    |""".stripMargin)
+                         |{
+                         |  "documents" : {
+                         |    "addDocumentsYesNo" : true,
+                         |    "documents" : [
+                         |      {
+                         |        "attachToAllItems" : false,
+                         |        "previousDocumentType" : {
+                         |          "type" : "Previous",
+                         |          "code" : "Code 1",
+                         |          "description" : "Description 1"
+                         |        },
+                         |        "details" : {
+                         |          "documentReferenceNumber" : "Ref no. 1",
+                         |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                         |        }
+                         |      },
+                         |      {
+                         |        "attachToAllItems" : false,
+                         |        "type" : {
+                         |          "type" : "Previous",
+                         |          "code" : "Code 2"
+                         |        },
+                         |        "details" : {
+                         |          "documentReferenceNumber" : "Ref no. 2",
+                         |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                         |        }
+                         |      }
+                         |    ]
+                         |  },
+                         |  "items" : {
+                         |    "items" : [
+                         |      {
+                         |        "documents" : [
+                         |          {
+                         |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                         |          }
+                         |        ]
+                         |      }
+                         |    ]
+                         |  }
+                         |}
+                         |""".stripMargin)
                 .as[JsObject]
 
               val userAnswers = emptyUserAnswers.copy(data = json)
@@ -264,7 +278,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
                     "Ref no. 1",
                     UUID.fromString("1794d93b-17d5-44fe-a18d-aaa2059d06fe")
                   ),
-                  Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                  Document(
+                    attachToAllItems = false,
+                    Previous,
+                    "Code 2",
+                    None,
+                    "Ref no. 2",
+                    UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                  )
                 )
               )
             }
@@ -272,48 +293,48 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
             "and not at an already answered index" in {
               val json = Json
                 .parse("""
-                    |{
-                    |  "documents" : {
-                    |    "addDocumentsYesNo" : true,
-                    |    "documents" : [
-                    |      {
-                    |        "attachToAllItems" : false,
-                    |        "previousDocumentType" : {
-                    |          "type" : "Previous",
-                    |          "code" : "Code 1",
-                    |          "description" : "Description 1"
-                    |        },
-                    |        "details" : {
-                    |          "documentReferenceNumber" : "Ref no. 1",
-                    |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                    |        }
-                    |      },
-                    |      {
-                    |        "attachToAllItems" : false,
-                    |        "type" : {
-                    |          "type" : "Previous",
-                    |          "code" : "Code 2"
-                    |        },
-                    |        "details" : {
-                    |          "documentReferenceNumber" : "Ref no. 2",
-                    |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                    |        }
-                    |      }
-                    |    ]
-                    |  },
-                    |  "items" : {
-                    |    "items" : [
-                    |      {
-                    |        "documents" : [
-                    |          {
-                    |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                    |          }
-                    |        ]
-                    |      }
-                    |    ]
-                    |  }
-                    |}
-                    |""".stripMargin)
+                         |{
+                         |  "documents" : {
+                         |    "addDocumentsYesNo" : true,
+                         |    "documents" : [
+                         |      {
+                         |        "attachToAllItems" : false,
+                         |        "previousDocumentType" : {
+                         |          "type" : "Previous",
+                         |          "code" : "Code 1",
+                         |          "description" : "Description 1"
+                         |        },
+                         |        "details" : {
+                         |          "documentReferenceNumber" : "Ref no. 1",
+                         |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                         |        }
+                         |      },
+                         |      {
+                         |        "attachToAllItems" : false,
+                         |        "type" : {
+                         |          "type" : "Previous",
+                         |          "code" : "Code 2"
+                         |        },
+                         |        "details" : {
+                         |          "documentReferenceNumber" : "Ref no. 2",
+                         |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                         |        }
+                         |      }
+                         |    ]
+                         |  },
+                         |  "items" : {
+                         |    "items" : [
+                         |      {
+                         |        "documents" : [
+                         |          {
+                         |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                         |          }
+                         |        ]
+                         |      }
+                         |    ]
+                         |  }
+                         |}
+                         |""".stripMargin)
                 .as[JsObject]
 
               val userAnswers = emptyUserAnswers.copy(data = json)
@@ -322,7 +343,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
               result mustEqual SelectableList(
                 Seq(
-                  Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                  Document(
+                    attachToAllItems = false,
+                    Previous,
+                    "Code 2",
+                    None,
+                    "Ref no. 2",
+                    UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                  )
                 )
               )
             }
@@ -331,37 +359,37 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "when documents present in user answers and no documents selected" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "previousDocumentType" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 1",
-                  |          "description" : "Description 1"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 1",
-                  |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 2"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 2",
-                  |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                  |        }
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "previousDocumentType" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 1",
+                       |          "description" : "Description 1"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 1",
+                       |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 2"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 2",
+                       |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                       |        }
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -378,7 +406,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
                   "Ref no. 1",
                   UUID.fromString("1794d93b-17d5-44fe-a18d-aaa2059d06fe")
                 ),
-                Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                Document(
+                  attachToAllItems = false,
+                  Previous,
+                  "Code 2",
+                  None,
+                  "Ref no. 2",
+                  UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                )
               )
             )
           }
@@ -394,16 +429,16 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "when data is in an invalid shape" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "documents" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "documents" : [
+                       |      {
+                       |        "foo" : "bar"
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -422,48 +457,48 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
         "when documents present in user answers" in {
           val json = Json
             .parse("""
-                |{
-                |  "documents" : {
-                |    "addDocumentsYesNo" : true,
-                |    "documents" : [
-                |      {
-                |        "attachToAllItems" : false,
-                |        "previousDocumentType" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 1",
-                |          "description" : "Description 1"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 1",
-                |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                |        }
-                |      },
-                |      {
-                |        "attachToAllItems" : true,
-                |        "type" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 3"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 3",
-                |          "uuid" : "cc09f64b-e519-4b21-9961-243ba7cad1b7"
-                |        }
-                |      },
-                |      {
-                |        "attachToAllItems" : false,
-                |        "type" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 2"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 2",
-                |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                |        }
-                |      }
-                |    ]
-                |  }
-                |}
-                |""".stripMargin)
+                     |{
+                     |  "documents" : {
+                     |    "addDocumentsYesNo" : true,
+                     |    "documents" : [
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "previousDocumentType" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 1",
+                     |          "description" : "Description 1"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 1",
+                     |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                     |        }
+                     |      },
+                     |      {
+                     |        "attachToAllItems" : true,
+                     |        "type" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 3"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 3",
+                     |          "uuid" : "cc09f64b-e519-4b21-9961-243ba7cad1b7"
+                     |        }
+                     |      },
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "type" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 2"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 2",
+                     |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                     |        }
+                     |      }
+                     |    ]
+                     |  }
+                     |}
+                     |""".stripMargin)
             .as[JsObject]
 
           val userAnswers = emptyUserAnswers.copy(data = json)
@@ -471,7 +506,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           val result = service.getConsignmentLevelDocuments(userAnswers)
 
           result mustEqual Seq(
-            Document(attachToAllItems = true, Previous, "Code 3", None, "Ref no. 3", UUID.fromString("cc09f64b-e519-4b21-9961-243ba7cad1b7"))
+            Document(
+              attachToAllItems = true,
+              Previous,
+              "Code 3",
+              None,
+              "Ref no. 3",
+              UUID.fromString("cc09f64b-e519-4b21-9961-243ba7cad1b7")
+            )
           )
 
         }
@@ -482,54 +524,54 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
       val json = Json
         .parse("""
-          |{
-          |  "documents" : {
-          |    "addDocumentsYesNo" : true,
-          |    "documents" : [
-          |      {
-          |        "attachToAllItems" : true,
-          |        "previousDocumentType" : {
-          |          "type" : "Previous",
-          |          "code" : "Code 1",
-          |          "description" : "Description 1"
-          |        },
-          |        "details" : {
-          |          "documentReferenceNumber" : "Ref no. 1",
-          |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-          |        }
-          |      },
-          |      {
-          |        "attachToAllItems" : true,
-          |        "type" : {
-          |          "type" : "Previous",
-          |          "code" : "Code 2"
-          |        },
-          |        "details" : {
-          |          "documentReferenceNumber" : "Ref no. 2",
-          |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-          |        }
-          |      }
-          |    ]
-          |  },
-          |  "items" : {
-          |    "items" : [
-          |      {
-          |        "documents" : [
-          |          {
-          |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-          |          },
-          |          {
-          |            "document" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-          |          },
-          |          {
-          |            "document" : "3882459f-b7bc-478d-9d24-359533aa8fe3"
-          |          }
-          |        ]
-          |      }
-          |    ]
-          |  }
-          |}
-          |""".stripMargin)
+                 |{
+                 |  "documents" : {
+                 |    "addDocumentsYesNo" : true,
+                 |    "documents" : [
+                 |      {
+                 |        "attachToAllItems" : true,
+                 |        "previousDocumentType" : {
+                 |          "type" : "Previous",
+                 |          "code" : "Code 1",
+                 |          "description" : "Description 1"
+                 |        },
+                 |        "details" : {
+                 |          "documentReferenceNumber" : "Ref no. 1",
+                 |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                 |        }
+                 |      },
+                 |      {
+                 |        "attachToAllItems" : true,
+                 |        "type" : {
+                 |          "type" : "Previous",
+                 |          "code" : "Code 2"
+                 |        },
+                 |        "details" : {
+                 |          "documentReferenceNumber" : "Ref no. 2",
+                 |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                 |        }
+                 |      }
+                 |    ]
+                 |  },
+                 |  "items" : {
+                 |    "items" : [
+                 |      {
+                 |        "documents" : [
+                 |          {
+                 |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                 |          },
+                 |          {
+                 |            "document" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                 |          },
+                 |          {
+                 |            "document" : "3882459f-b7bc-478d-9d24-359533aa8fe3"
+                 |          }
+                 |        ]
+                 |      }
+                 |    ]
+                 |  }
+                 |}
+                 |""".stripMargin)
         .as[JsObject]
 
       val userAnswers = emptyUserAnswers.copy(data = json)
@@ -579,25 +621,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Previous",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Previous",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -615,25 +657,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Support",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Support",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -651,25 +693,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Transport",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Transport",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -690,25 +732,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Previous",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Previous",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -726,25 +768,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Support",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Support",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -762,25 +804,25 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             val json = Json
               .parse(s"""
-                   |{
-                   |  "documents" : {
-                   |    "addDocumentsYesNo" : true,
-                   |    "documents" : [
-                   |      {
-                   |        "attachToAllItems" : false,
-                   |        "type" : {
-                   |          "type" : "Transport",
-                   |          "code" : "Code"
-                   |        },
-                   |        "details" : {
-                   |          "documentReferenceNumber" : "Ref no.",
-                   |          "uuid" : "$uuid"
-                   |        }
-                   |      }
-                   |    ]
-                   |  }
-                   |}
-                   |""".stripMargin)
+                        |{
+                        |  "documents" : {
+                        |    "addDocumentsYesNo" : true,
+                        |    "documents" : [
+                        |      {
+                        |        "attachToAllItems" : false,
+                        |        "type" : {
+                        |          "type" : "Transport",
+                        |          "code" : "Code"
+                        |        },
+                        |        "details" : {
+                        |          "documentReferenceNumber" : "Ref no.",
+                        |          "uuid" : "$uuid"
+                        |        }
+                        |      }
+                        |    ]
+                        |  }
+                        |}
+                        |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers
@@ -798,106 +840,98 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
     "isPreviousDocumentRequired" - {
 
       "item declaration type is T2 or T2F, office of departure in GB, no consignment level previous documents and no item level previous documents" - {
-        "return true" in {
-          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) {
-            itemDeclarationType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+        "return true" in
+          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) { itemDeclarationType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, true)
 
-              val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
+            val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
 
-              result mustEqual true
+            result mustEqual true
           }
-        }
       }
 
       "item declaration type is not T2 or T2F" - {
-        "must return false" in {
-          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT1DeclarationType)) {
-            itemDeclarationType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+        "must return false" in
+          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT1DeclarationType)) { itemDeclarationType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, true)
 
-              val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
+            val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "item declaration type is T2 or T2F, office of departure not in GB" - {
-        "must return false" in {
-          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) {
-            itemDeclarationType =>
-              val userAnswers = emptyUserAnswers
-                .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, false)
+        "must return false" in
+          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) { itemDeclarationType =>
+            val userAnswers = emptyUserAnswers
+              .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, false)
 
-              val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
+            val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "item declaration type is T2 or T2F, office of departure in GB, and a consignment level previous document" - {
-        "must return false" in {
-          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) {
-            itemDeclarationType =>
-              val documentsJson = Json
-                .parse("""
-                  |[
-                  |  {
-                  |    "attachToAllItems" : true,
-                  |    "type" : {
-                  |      "type" : "Previous",
-                  |      "code" : "Code",
-                  |      "description" : "Description"
-                  |    },
-                  |    "details" : {
-                  |      "documentReferenceNumber" : "Ref no.",
-                  |      "uuid" : "91631d90-e890-440a-9c0c-a7a88815ac4e"
-                  |    }
-                  |  }
-                  |]
-                  |""".stripMargin)
-                .as[JsArray]
+        "must return false" in
+          forAll(arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) { itemDeclarationType =>
+            val documentsJson = Json
+              .parse("""
+                       |[
+                       |  {
+                       |    "attachToAllItems" : true,
+                       |    "type" : {
+                       |      "type" : "Previous",
+                       |      "code" : "Code",
+                       |      "description" : "Description"
+                       |    },
+                       |    "details" : {
+                       |      "documentReferenceNumber" : "Ref no.",
+                       |      "uuid" : "91631d90-e890-440a-9c0c-a7a88815ac4e"
+                       |    }
+                       |  }
+                       |]
+                       |""".stripMargin)
+              .as[JsArray]
 
-              val userAnswers = emptyUserAnswers
-                .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
-                .setValue(CustomsOfficeOfDepartureInCL112Page, true)
-                .setValue(external.DocumentsSection, documentsJson)
+            val userAnswers = emptyUserAnswers
+              .setValue(DeclarationTypePage(Index(0)), itemDeclarationType)
+              .setValue(CustomsOfficeOfDepartureInCL112Page, true)
+              .setValue(external.DocumentsSection, documentsJson)
 
-              val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
+            val result = service.isPreviousDocumentRequired(userAnswers, Index(0), Index(0))
 
-              result mustEqual false
+            result mustEqual false
           }
-        }
       }
 
       "item declaration type is T2 or T2F, office of departure in GB, no consignment level previous documents and an attached item level previous document at current index" - {
-        "must return true" in {
+        "must return true" in
           forAll(arbitrary[UUID], arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) {
             (uuid, itemDeclarationType) =>
               val documentsJson = Json
                 .parse(s"""
-                  |[
-                  |  {
-                  |    "attachToAllItems" : false,
-                  |    "type" : {
-                  |      "type" : "Previous",
-                  |      "code" : "Code",
-                  |      "description" : "Description"
-                  |    },
-                  |    "details" : {
-                  |      "documentReferenceNumber" : "Ref no.",
-                  |      "uuid" : "${uuid.toString}"
-                  |    }
-                  |  }
-                  |]
-                  |""".stripMargin)
+                          |[
+                          |  {
+                          |    "attachToAllItems" : false,
+                          |    "type" : {
+                          |      "type" : "Previous",
+                          |      "code" : "Code",
+                          |      "description" : "Description"
+                          |    },
+                          |    "details" : {
+                          |      "documentReferenceNumber" : "Ref no.",
+                          |      "uuid" : "${uuid.toString}"
+                          |    }
+                          |  }
+                          |]
+                          |""".stripMargin)
                 .as[JsArray]
 
               val userAnswers = emptyUserAnswers
@@ -910,30 +944,29 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
               result mustEqual true
           }
-        }
       }
 
       "item declaration type is T2 or T2F, office of departure in GB, no consignment level previous documents and an attached item level previous document at a different index" - {
-        "must return false" in {
+        "must return false" in
           forAll(arbitrary[UUID], arbitrary[DeclarationTypeItemLevel](arbitraryT2OrT2FDeclarationType)) {
             (uuid, itemDeclarationType) =>
               val documentsJson = Json
                 .parse(s"""
-                     |[
-                     |  {
-                     |    "attachToAllItems" : false,
-                     |    "type" : {
-                     |      "type" : "Previous",
-                     |      "code" : "Code",
-                     |      "description" : "Description"
-                     |    },
-                     |    "details" : {
-                     |      "documentReferenceNumber" : "Ref no.",
-                     |      "uuid" : "${uuid.toString}"
-                     |    }
-                     |  }
-                     |]
-                     |""".stripMargin)
+                          |[
+                          |  {
+                          |    "attachToAllItems" : false,
+                          |    "type" : {
+                          |      "type" : "Previous",
+                          |      "code" : "Code",
+                          |      "description" : "Description"
+                          |    },
+                          |    "details" : {
+                          |      "documentReferenceNumber" : "Ref no.",
+                          |      "uuid" : "${uuid.toString}"
+                          |    }
+                          |  }
+                          |]
+                          |""".stripMargin)
                 .as[JsArray]
 
               val userAnswers = emptyUserAnswers
@@ -946,7 +979,6 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
               result mustEqual false
           }
-        }
       }
     }
 
@@ -957,48 +989,48 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "and at an already answered index" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "previousDocumentType" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 1",
-                  |          "description" : "Description 1"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 1",
-                  |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 2"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 2",
-                  |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                  |        }
-                  |      }
-                  |    ]
-                  |  },
-                  |  "items" : {
-                  |    "items" : [
-                  |      {
-                  |        "documents" : [
-                  |          {
-                  |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |          }
-                  |        ]
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "previousDocumentType" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 1",
+                       |          "description" : "Description 1"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 1",
+                       |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 2"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 2",
+                       |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                       |        }
+                       |      }
+                       |    ]
+                       |  },
+                       |  "items" : {
+                       |    "items" : [
+                       |      {
+                       |        "documents" : [
+                       |          {
+                       |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |          }
+                       |        ]
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -1015,7 +1047,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
                   "Ref no. 1",
                   UUID.fromString("1794d93b-17d5-44fe-a18d-aaa2059d06fe")
                 ),
-                Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                Document(
+                  attachToAllItems = false,
+                  Previous,
+                  "Code 2",
+                  None,
+                  "Ref no. 2",
+                  UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                )
               )
             )
           }
@@ -1023,48 +1062,48 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
           "and not at an already answered index" in {
             val json = Json
               .parse("""
-                  |{
-                  |  "documents" : {
-                  |    "addDocumentsYesNo" : true,
-                  |    "documents" : [
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "previousDocumentType" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 1",
-                  |          "description" : "Description 1"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 1",
-                  |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |        }
-                  |      },
-                  |      {
-                  |        "attachToAllItems" : false,
-                  |        "type" : {
-                  |          "type" : "Previous",
-                  |          "code" : "Code 2"
-                  |        },
-                  |        "details" : {
-                  |          "documentReferenceNumber" : "Ref no. 2",
-                  |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                  |        }
-                  |      }
-                  |    ]
-                  |  },
-                  |  "items" : {
-                  |    "items" : [
-                  |      {
-                  |        "documents" : [
-                  |          {
-                  |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                  |          }
-                  |        ]
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                       |{
+                       |  "documents" : {
+                       |    "addDocumentsYesNo" : true,
+                       |    "documents" : [
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "previousDocumentType" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 1",
+                       |          "description" : "Description 1"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 1",
+                       |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |        }
+                       |      },
+                       |      {
+                       |        "attachToAllItems" : false,
+                       |        "type" : {
+                       |          "type" : "Previous",
+                       |          "code" : "Code 2"
+                       |        },
+                       |        "details" : {
+                       |          "documentReferenceNumber" : "Ref no. 2",
+                       |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                       |        }
+                       |      }
+                       |    ]
+                       |  },
+                       |  "items" : {
+                       |    "items" : [
+                       |      {
+                       |        "documents" : [
+                       |          {
+                       |            "document" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                       |          }
+                       |        ]
+                       |      }
+                       |    ]
+                       |  }
+                       |}
+                       |""".stripMargin)
               .as[JsObject]
 
             val userAnswers = emptyUserAnswers.copy(data = json)
@@ -1073,7 +1112,14 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
 
             result mustEqual SelectableList(
               Seq(
-                Document(attachToAllItems = false, Previous, "Code 2", None, "Ref no. 2", UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a"))
+                Document(
+                  attachToAllItems = false,
+                  Previous,
+                  "Code 2",
+                  None,
+                  "Ref no. 2",
+                  UUID.fromString("a573bfd3-6470-40c4-a290-ea2d8d43c02a")
+                )
               )
             )
           }
@@ -1082,37 +1128,37 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
         "when previous documents present in user answers and no documents selected" in {
           val json = Json
             .parse("""
-                |{
-                |  "documents" : {
-                |    "addDocumentsYesNo" : true,
-                |    "documents" : [
-                |      {
-                |        "attachToAllItems" : false,
-                |        "previousDocumentType" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 1",
-                |          "description" : "Description 1"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 1",
-                |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                |        }
-                |      },
-                |      {
-                |        "attachToAllItems" : false,
-                |        "type" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 2"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 2",
-                |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                |        }
-                |      }
-                |    ]
-                |  }
-                |}
-                |""".stripMargin)
+                     |{
+                     |  "documents" : {
+                     |    "addDocumentsYesNo" : true,
+                     |    "documents" : [
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "previousDocumentType" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 1",
+                     |          "description" : "Description 1"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 1",
+                     |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                     |        }
+                     |      },
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "type" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 2"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 2",
+                     |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                     |        }
+                     |      }
+                     |    ]
+                     |  }
+                     |}
+                     |""".stripMargin)
             .as[JsObject]
 
           val userAnswers = emptyUserAnswers.copy(data = json)
@@ -1144,37 +1190,37 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
         "when documents present in user answers and no documents selected" in {
           val json = Json
             .parse("""
-                |{
-                |  "documents" : {
-                |    "addDocumentsYesNo" : true,
-                |    "documents" : [
-                |      {
-                |        "attachToAllItems" : false,
-                |        "previousDocumentType" : {
-                |          "type" : "Previous",
-                |          "code" : "Code 1",
-                |          "description" : "Description 1"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 1",
-                |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
-                |        }
-                |      },
-                |      {
-                |        "attachToAllItems" : false,
-                |        "type" : {
-                |          "type" : "Transport",
-                |          "code" : "Code 2"
-                |        },
-                |        "details" : {
-                |          "documentReferenceNumber" : "Ref no. 2",
-                |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
-                |        }
-                |      }
-                |    ]
-                |  }
-                |}
-                |""".stripMargin)
+                     |{
+                     |  "documents" : {
+                     |    "addDocumentsYesNo" : true,
+                     |    "documents" : [
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "previousDocumentType" : {
+                     |          "type" : "Previous",
+                     |          "code" : "Code 1",
+                     |          "description" : "Description 1"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 1",
+                     |          "uuid" : "1794d93b-17d5-44fe-a18d-aaa2059d06fe"
+                     |        }
+                     |      },
+                     |      {
+                     |        "attachToAllItems" : false,
+                     |        "type" : {
+                     |          "type" : "Transport",
+                     |          "code" : "Code 2"
+                     |        },
+                     |        "details" : {
+                     |          "documentReferenceNumber" : "Ref no. 2",
+                     |          "uuid" : "a573bfd3-6470-40c4-a290-ea2d8d43c02a"
+                     |        }
+                     |      }
+                     |    ]
+                     |  }
+                     |}
+                     |""".stripMargin)
             .as[JsObject]
 
           val userAnswers = emptyUserAnswers.copy(data = json)
@@ -1206,16 +1252,16 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
         "when data is in an invalid shape" in {
           val json = Json
             .parse("""
-                |{
-                |  "documents" : {
-                |    "documents" : [
-                |      {
-                |        "foo" : "bar"
-                |      }
-                |    ]
-                |  }
-                |}
-                |""".stripMargin)
+                     |{
+                     |  "documents" : {
+                     |    "documents" : [
+                     |      {
+                     |        "foo" : "bar"
+                     |      }
+                     |    ]
+                     |  }
+                     |}
+                     |""".stripMargin)
             .as[JsObject]
 
           val userAnswers = emptyUserAnswers.copy(data = json)
@@ -1227,4 +1273,5 @@ class DocumentsServiceSpec extends SpecBase with ScalaCheckPropertyChecks with G
       }
     }
   }
+
 }

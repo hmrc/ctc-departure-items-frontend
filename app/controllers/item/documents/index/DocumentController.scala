@@ -36,17 +36,17 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class DocumentController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigatorProvider: DocumentNavigatorProvider,
-  actions: Actions,
-  formProvider: DocumentFormProvider,
-  service: DocumentsService,
-  val controllerComponents: MessagesControllerComponents,
-  documentsAvailableView: DocumentView,
-  noDocumentsAvailableView: NoDocumentsToAttachView,
-  mustAttachPreviousDocumentView: MustAttachPreviousDocumentView,
-  config: FrontendAppConfig
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigatorProvider: DocumentNavigatorProvider,
+    actions: Actions,
+    formProvider: DocumentFormProvider,
+    service: DocumentsService,
+    val controllerComponents: MessagesControllerComponents,
+    documentsAvailableView: DocumentView,
+    noDocumentsAvailableView: NoDocumentsToAttachView,
+    mustAttachPreviousDocumentView: MustAttachPreviousDocumentView,
+    config: FrontendAppConfig
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
@@ -54,8 +54,8 @@ class DocumentController @Inject() (
 
   private val prefix: String = "item.documents.index.document"
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn) { implicit request =>
       service.isPreviousDocumentRequired(request.userAnswers, itemIndex, documentIndex) match {
         case true =>
           val documentList = service.getPreviousDocuments(request.userAnswers, itemIndex, documentIndex)
@@ -74,17 +74,22 @@ class DocumentController @Inject() (
               buildView(lrn, mode, request.userAnswers, itemIndex, documentIndex, documentList)
           }
       }
-  }
+    }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, itemIndex: Index, documentIndex: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       val documentList       = service.getDocuments(request.userAnswers, itemIndex, Some(documentIndex))
       val itemLevelDocuments = service.getItemLevelDocuments(request.userAnswers, itemIndex, Some(documentIndex))
       val form               = formProvider(prefix, documentList, itemLevelDocuments)(config)
       form
         .bindFromRequest()
         .fold(
-          formWithErrors => Future.successful(BadRequest(documentsAvailableView(formWithErrors, lrn, documentList.values, mode, itemIndex, documentIndex))),
+          formWithErrors =>
+            Future.successful(
+              BadRequest(
+                documentsAvailableView(formWithErrors, lrn, documentList.values, mode, itemIndex, documentIndex)
+              )
+            ),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, itemIndex, documentIndex)
             DocumentPage(itemIndex, documentIndex)
@@ -94,15 +99,15 @@ class DocumentController @Inject() (
               .navigateWith(navigator)
           }
         )
-  }
+    }
 
   private def buildView(
-    lrn: LocalReferenceNumber,
-    mode: Mode,
-    userAnswers: UserAnswers,
-    itemIndex: Index,
-    documentIndex: Index,
-    documentList: SelectableList[Document]
+      lrn: LocalReferenceNumber,
+      mode: Mode,
+      userAnswers: UserAnswers,
+      itemIndex: Index,
+      documentIndex: Index,
+      documentList: SelectableList[Document]
   )(implicit request: DataRequest[?]): Result = {
     val itemLevelDocuments = service.getItemLevelDocuments(userAnswers, itemIndex, Some(documentIndex))
     val form               = formProvider(prefix, documentList, itemLevelDocuments)(config)
@@ -116,4 +121,5 @@ class DocumentController @Inject() (
     }
     Ok(documentsAvailableView(preparedForm, lrn, documentList.values, mode, itemIndex, documentIndex))
   }
+
 }

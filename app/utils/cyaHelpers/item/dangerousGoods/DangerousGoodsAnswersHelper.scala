@@ -26,19 +26,18 @@ import play.api.i18n.Messages
 import utils.cyaHelpers.AnswersHelper
 import viewmodels.ListItem
 
-class DangerousGoodsAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class DangerousGoodsAnswersHelper(userAnswers: UserAnswers, mode: Mode, itemIndex: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(DangerousGoodsListSection(itemIndex)) {
-      dangerousGoodsIndex =>
-        buildListItem[DangerousGoodsDomain](
-          nameWhenComplete = _.toString,
-          nameWhenInProgress = userAnswers.get(UNNumberPage(itemIndex, dangerousGoodsIndex)),
-          removeRoute = Option(routes.RemoveUNNumberController.onPageLoad(lrn, mode, itemIndex, dangerousGoodsIndex))
-        )(DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil))
+    buildListItems(DangerousGoodsListSection(itemIndex)) { dangerousGoodsIndex =>
+      buildListItem[DangerousGoodsDomain](
+        nameWhenComplete = _.toString,
+        nameWhenInProgress = userAnswers.get(UNNumberPage(itemIndex, dangerousGoodsIndex)),
+        removeRoute = Option(routes.RemoveUNNumberController.onPageLoad(lrn, mode, itemIndex, dangerousGoodsIndex))
+      )(DangerousGoodsDomain.userAnswersReader(itemIndex, dangerousGoodsIndex).apply(Nil))
     }
 
 }
